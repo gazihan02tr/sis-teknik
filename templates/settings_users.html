@@ -1,0 +1,101 @@
+{% extends "inc/base.html" %}
+{% block title %}Kullanıcı Yönetimi{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-4xl px-4 py-10">
+    <div class="mb-6 rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-6 py-6 shadow-lg shadow-[var(--md3-primary)]/10">
+        <div class="mb-4 flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.35em] text-[var(--md3-on-surface-variant)]">Sistem Ayarları</p>
+                <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">Kullanıcı Yönetimi</h1>
+                <p class="text-sm text-[var(--md3-on-surface-variant)]">Seviye 1 (Admin) ve Seviye 2 (Teknisyen) kullanıcıları buradan oluşturun.</p>
+            </div>
+            <span class="inline-flex size-12 items-center justify-center rounded-full bg-[var(--md3-primary-container)] text-[var(--md3-on-primary-container)]">
+                <span class="material-symbols-rounded text-2xl">group</span>
+            </span>
+        </div>
+        {% if error %}
+        <div class="mb-4 rounded-2xl border border-[var(--md3-error)]/70 bg-[var(--md3-error-container)]/20 px-4 py-2 text-sm text-[var(--md3-on-error-container)]">{{ error }}</div>
+        {% elif message %}
+        <div class="mb-4 rounded-2xl border border-[var(--md3-primary)]/50 bg-[var(--md3-primary-container)]/30 px-4 py-2 text-sm text-[var(--md3-on-primary-container)]">{{ message }}</div>
+        {% endif %}
+        <form method="post" class="space-y-4">
+            <input type="hidden" name="form_type" value="settings_users">
+            <input type="hidden" name="action" value="create">
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Ad Soyad
+                    <input type="text" name="full_name" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Ör: Zeynep Kaya" required>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Kullanıcı Adı
+                    <input type="text" name="username" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Ör: zeynepk" required>
+                </label>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Şifre
+                    <input type="password" name="password" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="En az 6 karakter" required>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Seviye
+                    <select name="level" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+                        <option value="1">Seviye 1 - Admin</option>
+                        <option value="2" selected>Seviye 2 - Teknisyen</option>
+                        <option value="3">Seviye 3 - Ütü Teknisyeni</option>
+                    </select>
+                </label>
+            </div>
+            <div class="flex justify-end">
+                <button type="submit" class="rounded-full bg-[var(--md3-primary)] px-6 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/30 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]">Kullanıcı Ekle</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-6 py-6 shadow-lg shadow-[var(--md3-primary)]/10">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-[var(--md3-on-surface)]">Kayıtlı Kullanıcılar</h2>
+            <span class="text-xs text-[var(--md3-on-surface-variant)]">Toplam {{ users|length }}</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-[var(--md3-outline)]/30 text-sm">
+                <thead class="bg-[var(--md3-primary-container)]/40 text-left text-xs font-semibold uppercase tracking-wide text-[var(--md3-on-primary-container)]">
+                    <tr>
+                        <th class="px-3 py-2">Ad Soyad</th>
+                        <th class="px-3 py-2">Kullanıcı Adı</th>
+                        <th class="px-3 py-2">Seviye</th>
+                        <th class="px-3 py-2">Oluşturma</th>
+                        <th class="px-3 py-2 text-center">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--md3-outline)]/15 text-[var(--md3-on-surface)]">
+                    {% for user in users %}
+                    <tr>
+                        <td class="px-3 py-2 font-semibold">{{ user.full_name }}</td>
+                        <td class="px-3 py-2">{{ user.username }}</td>
+                        <td class="px-3 py-2">{{ user.level_label }}</td>
+                        <td class="px-3 py-2 text-xs text-[var(--md3-on-surface-variant)]">
+                            {{ user.created_at.strftime('%d.%m.%Y %H:%M') if user.created_at }}
+                        </td>
+                        <td class="px-3 py-2 text-center">
+                            {% set is_self = session.get("user_id") == user._id|string %}
+                            <form method="post" class="inline-flex" onsubmit="return confirm('Bu kullanıcı silinecek. Emin misiniz?');">
+                                <input type="hidden" name="form_type" value="settings_users">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="user_id" value="{{ user._id }}">
+                                <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md3-outline)]/50 text-[var(--md3-on-surface)] transition hover:border-[var(--md3-error)] hover:text-[var(--md3-error)] {% if is_self %}opacity-40 cursor-not-allowed hover:border-[var(--md3-outline)] hover:text-[var(--md3-on-surface)]{% endif %}" title="Kullanıcıyı Sil" {% if is_self %}disabled{% endif %}>
+                                    <span class="material-symbols-rounded text-base" aria-hidden="true">delete</span>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="px-3 py-4 text-center text-[var(--md3-on-surface-variant)]">Henüz kullanıcı eklenmedi.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

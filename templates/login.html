@@ -1,0 +1,76 @@
+{% extends "inc/base.html" %}
+{% block title %}Giriş Yap{% endblock %}
+{% block content %}
+<section class="flex min-h-[70vh] items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-8 py-10 shadow-lg shadow-[var(--md3-primary)]/15">
+        <div class="flex flex-col items-center gap-2 text-center">
+            <span class="material-symbols-rounded text-5xl text-[var(--md3-primary)]">admin_panel_settings</span>
+            <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">Sisteme Giriş</h1>
+            <p class="text-sm text-[var(--md3-on-surface-variant)]">Devam etmek için yönetici bilgilerinizi girin.</p>
+        </div>
+        {% if error %}
+        <div class="mt-4 rounded-2xl border border-[var(--md3-error)]/70 bg-[var(--md3-error-container)]/50 px-4 py-2 text-sm text-[var(--md3-on-error-container)]">
+            {{ error }}
+        </div>
+        {% endif %}
+        <form method="post" class="mt-6 space-y-4">
+            <input type="hidden" name="next" value="{{ next_url }}">
+            <label class="block text-sm font-semibold text-[var(--md3-on-surface)]">
+                Kullanıcı Adı
+                <input type="text" name="username" class="mt-2 w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" required>
+            </label>
+            <label class="block text-sm font-semibold text-[var(--md3-on-surface)]">
+                Şifre
+                <input type="password" name="password" class="mt-2 w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" required>
+            </label>
+            <label class="flex items-center gap-2 text-sm text-[var(--md3-on-surface)]">
+                <input type="checkbox" name="remember_me" class="h-4 w-4 rounded border-[var(--md3-outline)] text-[var(--md3-primary)] focus:ring-[var(--md3-primary)]">
+                Beni hatırla
+            </label>
+            <button type="submit" class="w-full rounded-full bg-[var(--md3-primary)] px-6 py-3 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/30 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]">
+                Giriş Yap
+            </button>
+            <button id="install-app-button" type="button"
+                    class="hidden mt-2 w-full rounded-full border border-[var(--md3-primary)] px-6 py-3 text-sm font-semibold text-[var(--md3-primary)] transition hover:bg-[var(--md3-primary)] hover:text-[var(--md3-on-primary)]">
+                Uygulama Olarak İndir
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const installButton = document.getElementById('install-app-button');
+        let deferredPrompt;
+
+        if (!installButton) {
+            return;
+        }
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredPrompt = event;
+            installButton.classList.remove('hidden');
+        });
+
+        installButton.addEventListener('click', async () => {
+            if (!deferredPrompt) {
+                return;
+            }
+
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                installButton.classList.add('hidden');
+            }
+            deferredPrompt = null;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            installButton.classList.add('hidden');
+        });
+    })();
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "inc/base.html" %}
+{% block title %}Kurulum Konum İzle{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-10">
+
+  <div id="teamGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-2"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('teamGrid');
+    if (!grid) return;
+
+    const formatNumber = (value) => (typeof value === 'number' ? value.toFixed(6) : '—');
+
+    const iframeForCoords = (lat, lng) => `https://www.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+
+    const cardHtml = (tech) => {
+      const hasCoords = typeof tech.latitude === 'number' && typeof tech.longitude === 'number';
+      const updated = tech.created_at ? new Date(tech.created_at).toLocaleString('tr-TR') : 'Kayıt yok';
+      return `
+        <article class="flex flex-col gap-5 rounded-[32px] border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-8 shadow-2xl shadow-[var(--md3-primary)]/20 min-h-[320px]">
+          <div>
+            <p class="text-lg font-semibold text-[var(--md3-on-surface)]">${tech.kurulum_name || 'Teknisyen'}</p>
+            <p class="text-xs text-[var(--md3-on-surface-variant)]">ID: ${tech.kurulum_id}</p>
+          </div>
+          <div class="overflow-hidden rounded-[28px] border border-[var(--md3-outline)]/30 bg-[var(--md3-surface-variant)] h-52">
+            ${hasCoords ? `<iframe src="${iframeForCoords(tech.latitude, tech.longitude)}" class="h-full w-full" loading="lazy"></iframe>` : '<p class="text-base text-center text-[var(--md3-on-surface-variant)] p-12">Konum yok</p>'}
+          </div>
+          <p class="text-xs text-[var(--md3-on-surface-variant)]">Son güncelleme: ${updated}</p>
+        </article>
+      `;
+    };
+
+    fetch('/api/kurulum-konumlar', {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      credentials: 'same-origin',
+    })
+      .then((res) => res.json())
+      .then((payload) => {
+        if (!payload.success) throw new Error('Veri alınamadı');
+        const items = payload.items || [];
+        if (!items.length) {
+          grid.innerHTML = '<p class="col-span-full rounded-3xl border border-[var(--md3-error)]/40 bg-[var(--md3-error-container)]/80 px-4 py-6 text-center text-sm font-semibold text-[var(--md3-error)]">Teknisyen bulunamadı.</p>';
+          return;
+        }
+        grid.innerHTML = items.map(cardHtml).join('');
+      })
+      .catch((err) => {
+        console.error(err);
+        grid.innerHTML = '<p class="col-span-full rounded-3xl border border-[var(--md3-error)]/40 bg-[var(--md3-error-container)]/80 px-4 py-6 text-center text-sm font-semibold text-[var(--md3-error)]">Teknisyenler yüklenemedi.</p>';
+      });
+  });
+</script>
+{% endblock %}

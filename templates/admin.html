@@ -1,0 +1,40 @@
+{% extends "inc/base.html" %}
+{% block title %}Admin Paneli{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-10">
+    <div class="mb-6 text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Yönetim</p>
+        <h1 class="text-3xl font-semibold text-[var(--md3-on-surface)]">Admin Paneli</h1>
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">Kullanıcı yönetimi, tema ayarları ve veri aktarımı işlemlerini buradan yönetin.</p>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="{{ url_for('manage_users') }}" class="group flex flex-col gap-3 rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-5 py-6 shadow-lg shadow-[var(--md3-primary)]/10 transition hover:border-[var(--md3-primary)] hover:-translate-y-1">
+            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-[var(--md3-primary-container)] text-[var(--md3-on-primary-container)]">
+                <span class="material-symbols-rounded text-2xl">group_add</span>
+            </span>
+            <div>
+                <h2 class="text-lg font-semibold text-[var(--md3-on-surface)]">Kullanıcı Yönetimi</h2>
+                <p class="text-sm text-[var(--md3-on-surface-variant)]">Yeni kullanıcı ekleyin, mevcut hesapları görüntüleyin.</p>
+            </div>
+        </a>
+        <button type="button" data-theme-open class="group flex flex-col gap-3 rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-5 py-6 text-left shadow-lg shadow-[var(--md3-primary)]/10 transition hover:border-[var(--md3-primary)] hover:-translate-y-1">
+            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-[var(--md3-primary-container)] text-[var(--md3-on-primary-container)]">
+                <span class="material-symbols-rounded text-2xl">palette</span>
+            </span>
+            <div>
+                <h2 class="text-lg font-semibold text-[var(--md3-on-surface)]">Tema Ayarları</h2>
+                <p class="text-sm text-[var(--md3-on-surface-variant)]">Renk paletini değiştirerek arayüzü özelleştirin.</p>
+            </div>
+        </button>
+        <a href="{{ url_for('admin_montaj_ekip') }}" class="group flex flex-col gap-3 rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-5 py-6 shadow-lg shadow-[var(--md3-primary)]/10 transition hover:border-[var(--md3-primary)] hover:-translate-y-1">
+            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-[var(--md3-primary-container)] text-[var(--md3-on-primary-container)]">
+                <span class="material-symbols-rounded text-2xl">engineering</span>
+            </span>
+            <div>
+                <h2 class="text-lg font-semibold text-[var(--md3-on-surface)]">Montaj Ekip Yönetimi</h2>
+                <p class="text-sm text-[var(--md3-on-surface-variant)]">Teknisyen atamaları ve montaj ekiplerini buradan takip edin.</p>
+            </div>
+        </a>
+    </div>
+</section>
+{% endblock %}

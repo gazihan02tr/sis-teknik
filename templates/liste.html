@@ -1,0 +1,153 @@
+{% extends "inc/base.html" %}
+{% block title %}Kayıt Listesi{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-10">
+    {% if invalid_status %}
+    <div class="mb-4 rounded-2xl border border-[var(--md3-error)]/60 bg-[var(--md3-error-container)]/40 px-4 py-3 text-sm font-semibold text-[var(--md3-on-error-container)]">
+        Geçerli olmayan bir durum bağlantısı seçildi. Tüm kayıtlar gösteriliyor.
+    </div>
+    {% endif %}
+
+    <form id="bulk-move-form" method="post" action="{{ url_for('bulk_move_entries') }}" class="mb-4 flex flex-col gap-3 rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-4 py-3 shadow-sm shadow-[var(--md3-primary)]/10">
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+                <label for="target_status" class="text-sm font-semibold text-[var(--md3-on-surface)]">Hedef Liste</label>
+                <select id="target_status" name="target_status" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+                    {% for status in statuses %}
+                    <option value="{{ status.code }}">{{ status.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" data-bulk-move class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-5 py-2 text-sm font-semibold text-[var(--md3-on-primary)] transition hover:bg-[var(--md3-primary)]/90">
+                <span class="material-symbols-rounded text-base">drive_file_move</span>
+                <span>Seçilenleri Taşı</span>
+            </button>
+            <p class="text-xs text-[var(--md3-on-surface-variant)]">Tümünü seçebilir veya tek tek işaretleyip 10 listedeki herhangi birine taşıyabilirsiniz.</p>
+        </div>
+    </form>
+
+    <div class="overflow-x-auto rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
+        <table class="min-w-full divide-y divide-[var(--md3-outline)]/30 whitespace-nowrap text-sm" data-entry-table data-level="{{ current_user_level }}">
+            <thead class="bg-[var(--md3-primary-container)]/40 text-left text-xs font-semibold uppercase tracking-wide text-[var(--md3-on-primary-container)]">
+                <tr>
+                    <th class="px-4 py-3 text-center">
+                        <input type="checkbox" class="h-4 w-4 accent-[var(--md3-primary)]" data-select-all>
+                    </th>
+                    <th class="px-4 py-3">Ad Soyad</th>
+                    <th class="px-4 py-3">Telefon</th>
+                    <th class="px-4 py-3">Marka / Model</th>
+                    <th class="px-4 py-3">Belgeler</th>
+                    <th class="px-4 py-3">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--md3-outline)]/20 text-sm text-[var(--md3-on-surface)]" data-entry-body>
+                {% for entry in entries %}
+                <tr class="hover:bg-[var(--md3-secondary-container)]/20 transition" data-entry-row data-brand="{{ entry.brand_model | upper }}">
+                    <td class="px-4 py-3 text-center">
+                        <input type="checkbox" class="h-4 w-4 accent-[var(--md3-primary)]" data-entry-checkbox form="bulk-move-form" name="entry_ids" value="{{ entry._id }}">
+                    </td>
+                    <td class="px-4 py-3 font-semibold">
+                        <div class="flex items-center gap-2 text-[var(--md3-on-surface)]">
+                            {% if entry.warranty_status == "garantili" %}
+                            <span class="inline-flex h-2.5 w-2.5 animate-pulse rounded-full bg-green-500"></span>
+                            {% endif %}
+                            {{ entry.full_name or "-" }}
+                        </div>
+                        <div class="text-xs font-normal text-[var(--md3-on-surface-variant)]">
+                            {{ entry.created_at.strftime("%d.%m.%Y %H:%M") if entry.created_at }}
+                            {% if entry.business_days is not none %}
+                            ({{ entry.business_days }} iş günü)
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="px-4 py-3">{{ entry.phone or "-" }}</td>
+                    <td class="px-4 py-3">{{ entry.brand_model or "-" }}</td>
+                    <td class="px-4 py-3">
+                        <div class="flex flex-nowrap gap-1 overflow-x-auto" style="scrollbar-width: none;">
+                            {% for code, label, path in [
+                                ('F', 'Fatura', entry.invoice_image_path),
+                                ('G', 'Garanti Belgesi', entry.warranty_image_path),
+                                ('Ü', 'Üretim Etiketi', entry.production_image_path),
+                                ('A', 'Arıza Fotoğrafı', entry.fault_image_path)
+                            ] %}
+                                {% if path %}
+                                <a href="{{ url_for('static', filename=path) }}" target="_blank" class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--md3-primary-container)] text-[0.7rem] font-semibold text-[var(--md3-on-primary-container)] shadow-sm shadow-[var(--md3-primary)]/30 transition hover:bg-[var(--md3-primary)] hover:text-[var(--md3-on-primary)]" title="{{ label }}">
+                                    {{ code }}
+                                </a>
+                                {% else %}
+                                <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl border border-dashed border-[var(--md3-outline)]/50 text-[0.65rem] font-semibold text-[var(--md3-on-surface-variant)] opacity-70" title="{{ label }}">
+                                    -
+                                </span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                         <a href="{{ url_for('edit_entry', entry_id=entry._id) }}" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md3-outline)]/50 text-[var(--md3-on-surface)] transition hover:border-[var(--md3-primary)] hover:text-[var(--md3-primary)]">
+                            <span class="material-symbols-rounded text-sm" aria-hidden="true">edit</span>
+                        </a>
+                            <form method="post" action="{{ url_for('print_entry', entry_id=entry._id) }}">
+                                <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md3-outline)]/50 text-[var(--md3-on-surface)] transition hover:border-[var(--md3-primary)] hover:text-[var(--md3-primary)]" title="Yazdır">
+                                    <span class="material-symbols-rounded text-base" aria-hidden="true">print</span>
+                                </button>
+                            </form>
+                                                        {% if current_user_level == 1 %}
+                                                        <form method="post" action="{{ url_for('delete_entry', entry_id=entry._id) }}" onsubmit="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md3-error)]/60 text-[var(--md3-on-error-container)] transition hover:bg-[var(--md3-error-container)]" title="Sil">
+                                    <span class="material-symbols-rounded text-base" aria-hidden="true">delete</span>
+                                </button>
+                            </form>
+                            {% endif %}
+                                                    
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="px-4 py-6 text-center text-[var(--md3-on-surface-variant)]">Kayıt bulunamadı.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.invoice-input').forEach(function(input){
+        input.addEventListener('change', function(){
+            if (!input.files || !input.files.length) return;
+            // auto-submit the form
+            const form = input.closest('form');
+            if (form) form.submit();
+        });
+    });
+    const selectAll = document.querySelector('[data-select-all]');
+    const entryCheckboxes = Array.from(document.querySelectorAll('[data-entry-checkbox]'));
+    const bulkForm = document.getElementById('bulk-move-form');
+    selectAll?.addEventListener('change', function(){
+        entryCheckboxes.forEach(cb => {
+            cb.checked = selectAll.checked;
+        });
+    });
+    entryCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+            if (!cb.checked && selectAll) {
+                selectAll.checked = false;
+            }
+        });
+    });
+    bulkForm?.addEventListener('submit', function(e){
+        const hasSelection = entryCheckboxes.some(cb => cb.checked);
+        if (!hasSelection) {
+            e.preventDefault();
+            alert('Lütfen taşımak için kayıt seçin.');
+        }
+    });
+});
+</script>
+{% endblock %}

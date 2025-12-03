@@ -1,0 +1,576 @@
+{% extends "inc/base.html" %}
+{% block title %}Kurulum Listesi{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-10">
+  <style>
+    /* Ensure table cells keep single line with ellipsis when too long */
+    .one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shrink-small { font-size: 0.85rem; }
+    .min-w-0 { min-width: 0; }
+    .action-icon {
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 20px;
+    }
+    .action-icon:hover {
+      background: #f3f4f6;
+    }
+  </style>
+  {% set short_service_map = {
+    "TV Kurulum": "TV Kur.",
+    "Robot Kurulum": "Robot Kur."
+  } %}
+  {% set installed_counter = namespace(count=0) %}
+  {% for entry in entries %}
+    {% set installed_flag = entry.montaj_status or (entry.installation_status and "Kuruldu" in entry.installation_status) %}
+    {% if installed_flag %}
+      {% set installed_counter.count = installed_counter.count + 1 %}
+    {% endif %}
+  {% endfor %}
+  <div class="space-y-3">
+    {% if today_tech_counts %}
+    <div class="flex flex-wrap justify-end gap-4 text-[var(--md3-on-surface-variant)] text-xs">
+      {% for tech in today_tech_counts %}
+        <span class="flex items-baseline gap-1 text-[0.7rem]">
+        <span class="font-semibold">
+          {{ tech.name }}
+        </span>
+        :
+        <span class="text-red-600 font-semibold">{{ tech.count }}</span>
+        <span>Montaj Yaptı</span>
+      </span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="overflow-x-auto rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
+      <table class="min-w-full divide-y divide-[var(--md3-outline)]/30 whitespace-nowrap text-sm">
+      <thead class="bg-[var(--md3-primary-container)]/40 text-left text-xs font-semibold uppercase tracking-wide text-[var(--md3-on-primary-container)]">
+        <tr>
+          <th class="px-4 py-3">Ad Soyad</th>
+          <th class="px-4 py-3">Telefon</th>
+          <th class="px-4 py-3">Model</th>
+          <th class="px-4 py-3">Durum</th>
+          <th class="px-4 py-3">Servis Tipi</th>
+          <th class="px-4 py-3 text-center">İşlem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--md3-outline)]/15 text-[var(--md3-on-surface)]">
+        {% for entry in entries %}
+        {% set installed = entry.montaj_status or (entry.installation_status and "Kuruldu" in entry.installation_status) %}
+        <tr class="transition hover:bg-[var(--md3-secondary-container)]/20 dark:hover:bg-[var(--md3-surface-variant)]/30" data-entry-id="{{ entry._id }}">
+          <td class="px-4 py-3 font-semibold">
+            <div class="flex items-center gap-2">
+              {% if entry.invoice_image_path %}
+              <a href="{{ url_for('static', filename=entry.invoice_image_path) }}" class="text-[var(--md3-secondary)] inline-flex" target="_blank" rel="noopener noreferrer" title="Faturayı görüntüle">
+                <span class="material-symbols-rounded text-base text-green-600">check_circle</span>
+              </a>
+              {% else %}
+              <span class="text-[var(--md3-error)] inline-flex" title="Fatura yok">
+                <span class="material-symbols-rounded text-base text-[var(--md3-error)]">close</span>
+              </span>
+              {% endif %}
+              <div class="min-w-0">
+                <div class="one-line">
+                  <span class="shrink-small" alt="{{ entry.kurulum_note or '' }}" title="{{ entry.kurulum_note or '' }}">{{ entry.full_name or '-' }}</span>
+                </div>
+                <div class="text-xs lowercase text-[var(--md3-on-surface)] mt-0.5">
+                  {% if entry.created_at %}
+                    {{ entry.created_at.strftime('%d.%m.%Y %H:%M') }}
+                  {% else %}
+                    bilinmiyor
+                  {% endif %}
+                </div>
+                <p
+                  data-note-display="{{ entry._id }}"
+                  class="text-[var(--md3-on-surface-variant)] text-[0.7rem] mt-1 italic {{ '' if entry.kurulum_note else 'hidden' }}"
+                >
+              
+                </p>
+              </div>
+            </div>
+          </td>
+          <td class="px-4 py-3">
+            <div class="one-line shrink-small">{{ entry.phone or '-' }}</div>
+            {% if entry.bayi_name %}
+            <div class="text-[0.65rem] lowercase text-[var(--md3-on-surface-variant)] mt-1">
+              {{ entry.bayi_name }}
+            </div>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <div class="one-line shrink-small">
+              {% set model_display = entry.brand_model or '-' %}
+              {% if model_display|length > 10 %}
+                {{ model_display[:10] }}&hellip;
+              {% else %}
+                {{ model_display }}
+              {% endif %}
+            </div>
+            {% if entry.assigned_technician_initials %}
+            <div class="text-[0.65rem] uppercase text-[var(--md3-on-surface-variant)] mt-1">
+              {{ entry.assigned_technician_initials | join(' / ') }}
+            </div>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            {% set install_badge = entry.montaj_type if entry.montaj_type in ['Kuruldu - Duvar', 'Kuruldu - Sehpa'] else None %}
+            {% set status_text = None if entry.status == 'teknisyene_verildi' else (status_titles.get(entry.status, entry.status) if entry.status else 'Durum yok') %}
+            <div class="one-line shrink-small font-semibold">
+              {% if install_badge %}
+              <span class="inline-flex items-center rounded-full border border-[var(--md3-primary)]/30 bg-[var(--md3-primary-container)]/80 px-3 py-1 text-[0.7rem] font-semibold text-[var(--md3-on-primary-container)]">
+                {{ install_badge }}
+              </span>
+              {% elif entry.status == 'teknisyene_verildi' %}
+              <span class="inline-flex items-center rounded-full border border-[var(--md3-outline)]/40 bg-[var(--md3-secondary-container)]/70 px-3 py-1 text-[0.7rem] font-semibold text-[var(--md3-on-secondary-container)]">
+                Kurulmadı
+              </span>
+              {% else %}
+                {{ status_text }}
+              {% endif %}
+            </div>
+            {% if entry.closed_by_name or entry.closed_by_username %}
+            <div class="text-[0.65rem] text-[var(--md3-on-surface-variant)] mt-1">
+              Kapatan: <span class="font-semibold">{{ entry.closed_by_name or entry.closed_by_username }}</span>
+            </div>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3"><div class="one-line shrink-small">{{ short_service_map.get(entry.service_type, entry.service_type or '-') }}</div></td>
+          <td class="px-4 py-3 text-center">
+            <div class="flex items-center justify-center gap-2">
+              <div class="relative inline-flex">
+                <button type="button" class="action-icon dropdown-toggle" aria-haspopup="true" aria-expanded="false" title="İşlemler">
+                  <span class="material-symbols-rounded text-lg">more_vert</span>
+                </button>
+                <div class="dropdown-menu hidden absolute right-0 z-50 mt-2 min-w-[190px] rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] text-left shadow-2xl shadow-[var(--md3-primary)]/20">
+                  <button type="button"
+                    class="action-item flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-primary-container)]/40 hover:text-[var(--md3-primary)]"
+                    data-action="edit"
+                    data-entry-id="{{ entry._id }}"
+                    data-full-name="{{ entry.full_name|e }}"
+                    data-phone="{{ entry.phone|e }}"
+                    data-brand-model="{{ entry.brand_model|e }}"
+                    data-service-type="{{ entry.service_type|e }}"
+                    data-address="{{ entry.address|e }}"
+                    data-assigned="{{ entry.assigned_technicians | join(',') }}"
+                    title="Güncelle">
+                    <span class="material-symbols-rounded text-base">edit</span>
+                    <span>Güncelle</span>
+                  </button>
+                  <button type="button"
+                    class="action-item flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-primary-container)]/40 hover:text-[var(--md3-primary)]"
+                    data-action="upload"
+                    data-entry-id="{{ entry._id }}"
+                    data-invoice-uploaded="{{ 'true' if entry.invoice_image_path else 'false' }}"
+                    title="Fatura Yükle">
+                    <span class="material-symbols-rounded text-base">upload_file</span>
+                    <span>Fatura Yükle</span>
+                  </button>
+                  {% set download_closed = entry.status == 'teslim-edildi' and (entry.closed_by_name or entry.closed_by_username) %}
+                  <button type="button"
+                    class="action-item flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-primary-container)]/40 hover:text-[var(--md3-primary)]{% if not download_closed %} opacity-40 cursor-not-allowed{% endif %}"
+                    data-action="download"
+                    data-download-url="{{ url_for('download_assets', entry_id=entry._id) }}"
+                    {% if not download_closed %}disabled aria-disabled="true"{% endif %}
+                    title="Dosyaları İndir">
+                    <span class="material-symbols-rounded text-base {% if entry.montaj_type in ['Kuruldu - Duvar', 'Kuruldu - Sehpa'] %}text-green-600{% endif %}">download</span>
+                    <span>Dosyaları İndir</span>
+                  </button>
+                  <button type="button"
+                    class="action-item flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-primary-container)]/40 hover:text-[var(--md3-primary)]"
+                     data-note-modal-trigger
+                    data-entry-id="{{ entry._id }}"
+                   data-entry-note="{{ entry.kurulum_note|e }}"
+                    title="Not Ekle / Düzenle">
+                    <span class="material-symbols-rounded text-base {% if entry.montaj_type in ['Kuruldu - Duvar', 'Kuruldu - Sehpa'] %}text-green-600{% endif %}">post_add</span>
+                    <span>Not Ekle / Düzenle</span>
+                  </button>
+              
+                  <button type="button"
+                    class="action-item flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-error-container)]/40 hover:text-[var(--md3-error)]"
+                    data-action="delete"
+                    data-entry-id="{{ entry._id }}"
+                    title="Kaydı Sil">
+                    <span class="material-symbols-rounded text-base text-red-600">delete</span>
+                    <span>Kaydı Sil</span>
+                  </button>
+                </div>
+              </div>
+          
+            </div>
+            <form method="POST" action="/kurulum/{{ entry._id }}/upload_invoice" enctype="multipart/form-data" class="kurulum-invoice-form" style="display:none;">
+              <input type="file" id="kurulum-invoice-{{ entry._id }}" name="invoice_file" class="kurulum-invoice-input" accept=".pdf,image/*">
+            </form>
+            <form method="POST" action="/kurulum/{{ entry._id }}/delete" class="delete-entry-form hidden"
+              data-entry-name="{{ entry.full_name|e }}"
+              data-entry-id="{{ entry._id }}">
+              <input type="hidden" name="return_target" value="kurulum">
+              <button type="submit" class="sr-only" aria-hidden="true">Sil</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="px-4 py-6 text-center text-[var(--md3-on-surface-variant)]">Henüz kayıt yok.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if daily_closures %}
+  <div class="mt-10 space-y-4 rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-6 py-7 shadow-lg shadow-[var(--md3-primary)]/10">
+    <div class="flex flex-col gap-1">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Kurulanlar</p>
+      <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Günlük kapanan montajlar</h3>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+      {% for day in daily_closures %}
+      <article class="rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)]/70 p-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[0.65rem] uppercase tracking-[0.35em] text-[var(--md3-on-surface-variant)]">{{ day.weekday_label }}</p>
+            <p class="text-sm font-semibold text-[var(--md3-on-surface)]">{{ day.date_label }}</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-primary)]">{{ day.count }} kurulum</span>
+        </div>
+        {% if day.entries %}
+        <ul class="mt-3 space-y-1 text-xs text-[var(--md3-on-surface-variant)]">
+          {% for entry in day.entries %}
+          <li class="flex items-center justify-between gap-3 text-[0.7rem]">
+            <span class="truncate">{{ entry.full_name or '-' }}</span>
+            <span class="font-semibold text-[var(--md3-secondary)]">{{ entry.brand_model or '—' }}</span>
+          </li>
+          {% endfor %}
+          {% if day.more_count %}
+          <li class="text-[0.6rem] font-semibold text-[var(--md3-on-surface-variant)]">+{{ day.more_count }} daha</li>
+          {% endif %}
+        </ul>
+        {% else %}
+        <p class="mt-3 text-[0.7rem] text-[var(--md3-on-surface-variant)]">Bu tarih için kapanan montaj yok.</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+<div id="edit-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/50 px-4 py-6">
+  <div class="mx-auto w-full max-w-xl rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] p-6 shadow-2xl shadow-[var(--md3-primary)]/20">
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Montaj Kaydı Güncelle</h3>
+      <button type="button" class="text-[var(--md3-on-surface-variant)] hover:text-[var(--md3-primary)]" data-dismiss-modal aria-label="Kapat">
+        <span class="material-symbols-rounded text-xl">close</span>
+      </button>
+    </div>
+    <form id="modal-edit-form" method="post" class="space-y-4 mt-4">
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          İsim Soyisim
+          <input name="full_name" type="text" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Telefon
+          <input name="phone" type="tel" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)]/70 px-4 py-3 text-sm text-[var(--md3-on-surface)]">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Teknisyen Atama</p>
+        <div class="mt-2 grid gap-2 md:grid-cols-3">
+          {% for tech in techs %}
+          <label class="inline-flex items-center gap-2 rounded-full border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)]/90 px-3 py-1 text-xs font-semibold">
+            <input type="checkbox" name="assigned_technicians" value="{{ tech.id }}" class="h-4 w-4 accent-[var(--md3-primary)]">
+            {{ tech.name }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Model
+          <input name="brand_model" type="text" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Servis Tipi
+          <select name="service_type" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+            {% for type in service_types %}
+            <option value="{{ type }}">{{ type }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        Adres
+        <textarea name="address" rows="2" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"></textarea>
+      </label>
+      <div class="flex justify-end gap-2">
+        <input type="hidden" name="return_target" value="kurulum">
+        <button type="button" class="rounded-full border border-[var(--md3-outline)] px-5 py-2 text-sm font-semibold text-[var(--md3-on-surface)]" data-dismiss-modal>İptal</button>
+        <button type="submit" class="rounded-full bg-[var(--md3-primary)] px-5 py-2 text-sm font-semibold text-[var(--md3-on-primary)]">Güncelle</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% if session.get('logged_in') %}
+  <div
+  id="kurulumNoteModal"
+  class="fixed inset-0 z-[65] hidden items-center justify-center overflow-y-auto bg-black/60 px-4 py-6"
+  aria-hidden="true"
+>
+  <div class="w-full max-w-xl rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] p-6 shadow-2xl shadow-[var(--md3-primary)]/20">
+    <div class="relative flex flex-col items-center gap-2 text-center">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Kurulum Notu</p>
+        <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Not ekle / düzenle</h3>
+      </div>
+      <button type="button" class="absolute right-0 top-0 text-[var(--md3-on-surface-variant)] hover:text-[var(--md3-error)]" data-note-modal-close aria-label="Kapat">
+        <span class="material-symbols-rounded text-lg">close</span>
+      </button>
+    </div>
+    <form id="kurulumNoteForm" class="mt-4 space-y-3 text-center">
+      <p class="text-xs text-[var(--md3-on-surface-variant)]">Yaptığınız not montaj-kapama sayfasında da görünür.</p>
+      <textarea
+        name="kurulum_note"
+        rows="4"
+        class="w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+        placeholder="Notunuzu buraya yazın"
+      ></textarea>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" data-note-modal-clear class="inline-flex items-center justify-center rounded-full border border-[var(--md3-outline)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)]">Temizle</button>
+        <button type="submit" class="inline-flex items-center justify-center rounded-full bg-[var(--md3-primary)] px-5 py-2 text-sm font-semibold text-[var(--md3-on-primary)]">Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% if session.get('logged_in') %}
+<script>
+(() => {
+  const modal = document.getElementById("kurulumNoteModal");
+  const form = document.getElementById("kurulumNoteForm");
+  const textarea = form?.querySelector("textarea[name='kurulum_note']");
+  const closeButtons = modal?.querySelectorAll("[data-note-modal-close]");
+  const clearButton = modal?.querySelector("[data-note-modal-clear]");
+  const triggers = document.querySelectorAll("[data-note-modal-trigger]");
+  let currentEntryId = null;
+
+  const updateNoteDisplay = (entryId, noteText) => {
+    const entryRow = document.querySelector(`[data-entry-id="${entryId}"]`);
+    if (!entryRow) return;
+    const noteElem = entryRow.querySelector(`[data-note-display="${entryId}"]`);
+    if (!noteElem) return;
+    if (noteText) {
+      noteElem.textContent = `Not: ${noteText}`;
+      noteElem.classList.remove("hidden");
+    } else {
+      noteElem.classList.add("hidden");
+    }
+  };
+
+  const openModal = (entryId, note) => {
+    if (!modal || !textarea) return;
+    currentEntryId = entryId;
+    textarea.value = note || "";
+    modal.classList.remove("hidden");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("overflow-hidden");
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("overflow-hidden");
+    currentEntryId = null;
+  };
+
+  triggers.forEach((button) => {
+    button.addEventListener("click", () => {
+      openModal(button.dataset.entryId, button.dataset.entryNote);
+    });
+  });
+
+  closeButtons?.forEach((button) => button.addEventListener("click", () => closeModal()));
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  clearButton?.addEventListener("click", () => {
+    if (textarea) textarea.value = "";
+  });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentEntryId) return;
+    const formData = new FormData(form);
+    try {
+      const response = await fetch(`/kurulum/${currentEntryId}/note`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        body: formData,
+      });
+      if (!response.ok) throw new Error("İstek başarısız");
+      const data = await response.json();
+      updateNoteDisplay(currentEntryId, data.note || "");
+      document.querySelectorAll(`[data-note-modal-trigger][data-entry-id="${currentEntryId}"]`).forEach((btn) => {
+        btn.dataset.entryNote = data.note || "";
+      });
+      closeModal();
+    } catch (err) {
+      Swal.fire({
+        icon: "error",
+        title: "Not kaydedilemedi",
+        text: "Tekrar deneyin.",
+        confirmButtonText: "Tamam",
+      });
+    }
+  });
+})();
+</script>
+{% endif %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".delete-entry-form").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = form.dataset.entryName || "bu kayıt";
+        Swal.fire({
+          title: "Emin misiniz?",
+          text: `${name} silinecek. Devam etmek istiyor musunuz?`,
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonText: "Evet, sil",
+          cancelButtonText: "İptal",
+          focusCancel: true,
+        }).then((result) => {
+          if (result.isConfirmed) {
+            form.submit();
+          }
+        });
+      });
+    });
+    document.querySelectorAll('.dropdown-toggle').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        const menu = btn.nextElementSibling;
+        if(!menu) return;
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
+      });
+    });
+    document.addEventListener('click', function(e){
+      document.querySelectorAll('.dropdown-menu').forEach(function(menu){
+        if(menu.classList.contains('hidden')) return;
+        const toggle = menu.previousElementSibling;
+        if(toggle && (toggle === e.target || toggle.contains(e.target))) return;
+        if(!menu.contains(e.target)) menu.classList.add('hidden');
+      });
+    });
+    const editModal = document.getElementById("edit-modal");
+    const editForm = document.getElementById("modal-edit-form");
+    const assignedCheckboxes = Array.from(editModal?.querySelectorAll("input[name='assigned_technicians']") || []);
+    const closeModal = () => editModal?.classList.add("hidden");
+    document.querySelectorAll("[data-dismiss-modal]").forEach((btn) => btn.addEventListener("click", closeModal));
+    editModal?.addEventListener("click", (event) => {
+      if (event.target === editModal) closeModal();
+    });
+    const setAssignedSelections = (assignedValue) => {
+      const values = (assignedValue || "").split(",").map((v) => v.trim()).filter(Boolean);
+      assignedCheckboxes.forEach((checkbox) => {
+        checkbox.checked = values.includes(checkbox.value);
+      });
+    };
+    document.querySelectorAll('.dropdown-menu .action-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        const action = item.dataset.action;
+        const entryId = item.dataset.entryId;
+        if(action === 'download'){
+          const url = item.dataset.downloadUrl;
+          if(!url) return;
+          window.location.href = url;
+          return;
+        } else if(action === 'upload'){
+          const already = item.dataset.invoiceUploaded === 'true';
+          if(already){
+            Swal.fire({
+              icon: "info",
+              title: "Faturanız zaten var",
+              text: "Bu kayda ait fatura sistemde mevcut. Tekrar yükleme yok.",
+              confirmButtonText: "Tamam",
+            });
+            return;
+          }
+          const id = item.dataset.entryId;
+          const input = document.getElementById('kurulum-invoice-' + id);
+          if(input) input.click();
+        } else if(action === 'edit'){
+          const entryId = item.dataset.entryId || item.getAttribute('data-entry-id');
+          const fullName = item.getAttribute('data-full-name') || '';
+          const phone = item.getAttribute('data-phone') || '';
+          const brandModel = item.getAttribute('data-brand-model') || '';
+          const serviceType = item.getAttribute('data-service-type') || '';
+          const address = item.getAttribute('data-address') || '';
+          const assigned = item.getAttribute('data-assigned') || '';
+          const actionTemplate = "{{ url_for('edit_montaj_entry', entry_id='__ID__') }}";
+          if(editForm){
+            editForm.action = actionTemplate.replace('__ID__', entryId);
+            if(editForm.full_name) editForm.full_name.value = fullName;
+            if(editForm.phone) editForm.phone.value = phone;
+            if(editForm.brand_model) editForm.brand_model.value = brandModel;
+            if(editForm.service_type) editForm.service_type.value = serviceType;
+            if(editForm.address) editForm.address.value = address;
+            setAssignedSelections(assigned);
+            editModal?.classList.remove('hidden');
+          }
+        } else if(action === 'delete'){
+          const form = document.querySelector(`.delete-entry-form[data-entry-id="${entryId}"]`);
+          if(form){
+            if(typeof form.requestSubmit === 'function'){
+              form.requestSubmit();
+            } else {
+              const submitter = form.querySelector('[type="submit"]');
+              if(submitter){
+                submitter.click();
+              } else {
+                form.submit();
+              }
+            }
+          }
+        }
+        const menu = item.closest('.dropdown-menu');
+        if(menu) menu.classList.add('hidden');
+      });
+    });
+    document.querySelectorAll('.kurulum-invoice-input').forEach(function(input){
+      input.addEventListener('change', function(){
+        if (!input.files || !input.files.length) return;
+        const form = input.closest('form');
+        if (form) form.submit();
+      });
+    });
+    document.querySelectorAll(".opens-edit-modal").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const entryId = btn.dataset.entryId;
+        const actionTemplate = "{{ url_for('edit_montaj_entry', entry_id='__ID__') }}";
+        editForm.action = actionTemplate.replace("__ID__", entryId);
+        editForm.full_name.value = btn.dataset.fullName || "";
+        editForm.phone.value = btn.dataset.phone || "";
+        editForm.brand_model.value = btn.dataset.brandModel || "";
+        editForm.service_type.value = btn.dataset.serviceType || "";
+        editForm.address.value = btn.dataset.address || "";
+        setAssignedSelections(btn.dataset.assigned || "");
+        editModal?.classList.remove("hidden");
+      });
+    });
+  });
+</script>
+{% endblock %}

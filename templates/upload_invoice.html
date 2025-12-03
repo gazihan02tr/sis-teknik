@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatura Yükle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --md3-primary: #0288d1;
+      --md3-on-primary: #ffffff;
+      --md3-primary-container: #b3e5fc;
+      --md3-on-primary-container: #002f47;
+      --md3-secondary: #4dd0e1;
+      --md3-on-secondary: #00363a;
+      --md3-background: #f1fafe;
+      --md3-on-background: #1c1b1f;
+      --md3-surface: #ffffff;
+      --md3-on-surface: #1c1b1f;
+      --md3-on-surface-variant: #445963;
+      --md3-outline: #8ea1ad;
+    }
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--md3-background);
+      color: var(--md3-on-background);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--md3-background)] text-[var(--md3-on-background)]">
+  <div class="flex min-h-screen w-full items-center justify-center px-4 py-10">
+    <div class="w-full max-w-lg space-y-6 rounded-3xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-6 shadow-2xl shadow-[var(--md3-primary)]/20">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[var(--md3-on-surface-variant)]">Kurulum</p>
+          <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">Fatura Yükleme</h1>
+          <p class="text-xs text-[var(--md3-on-surface-variant)]">
+            {{ entry.full_name or "Müşteri" }} için PDF veya görüntü dosyası yükleyiniz.
+          </p>
+        </div>
+        <span class="material-symbols-rounded text-4xl text-[var(--md3-primary)]">receipt_long</span>
+      </div>
+      {% if error %}
+        <div class="rounded-2xl border border-[var(--md3-error)]/40 bg-[var(--md3-error-container)]/40 px-4 py-3 text-sm font-semibold text-[var(--md3-on-error-container)]">
+          {{ error }}
+        </div>
+      {% endif %}
+      <form id="invoice-upload-form" method="POST" enctype="multipart/form-data" class="space-y-5">
+        <div class="space-y-2">
+          <label for="invoice_file" class="text-sm font-semibold text-[var(--md3-on-surface)]">Fatura Dosyası</label>
+          <div class="rounded-2xl border border-dashed border-[var(--md3-outline)]/50 bg-[var(--md3-primary-container)]/10 p-4">
+            <input
+              type="file"
+              name="invoice_file"
+              id="invoice_file"
+              accept=".pdf,image/*"
+              class="w-full text-sm text-[var(--md3-on-surface)] file:mr-4 file:rounded-full file:border-0 file:bg-[var(--md3-primary)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[var(--md3-on-primary)]"
+              required
+            />
+            <p class="pt-3 text-xs text-[var(--md3-on-surface-variant)]">PDF, JPG, PNG gibi formatlar desteklenir.</p>
+          </div>
+        </div>
+        <button
+          id="invoice-upload-btn"
+          type="submit"
+          class="w-full rounded-2xl bg-[var(--md3-primary)] px-4 py-3 text-sm font-semibold text-[var(--md3-on-primary)] transition hover:bg-[var(--md3-primary)]/90"
+        >
+          Yükle
+        </button>
+        <p class="text-center text-xs text-[var(--md3-on-surface-variant)]">Faturayı yalnızca bir kez yükleyebilirsiniz.</p>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    (function () {
+      const uploadForm = document.getElementById("invoice-upload-form");
+      const uploadBtn = document.getElementById("invoice-upload-btn");
+      if (uploadForm && uploadBtn) {
+        uploadForm.addEventListener("submit", () => {
+          uploadBtn.disabled = true;
+          uploadBtn.setAttribute("aria-disabled", "true");
+          uploadBtn.classList.add("opacity-60", "cursor-not-allowed");
+        });
+      }
+      {% if message %}
+      document.addEventListener("DOMContentLoaded", function () {
+        Swal.fire({
+          icon: "success",
+          title: "Fatura başarı ile yüklendi",
+          text: {{ message|tojson }},
+          confirmButtonText: "Kapat",
+          allowOutsideClick: false,
+          allowEscapeKey: false,
+        }).then(function () {
+          window.close();
+        });
+      });
+      {% endif %}
+    })();
+  </script>
+</body>
+</html>

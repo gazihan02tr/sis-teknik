@@ -1,0 +1,41 @@
+{% extends "inc/base.html" %}
+{% block title %}Durum Takibi{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-3xl px-4 py-12">
+    <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
+        <div class="border-b border-[var(--md3-outline)]/30 px-6 py-5">
+            <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">Servis Durum Takibi</h1>
+            {% if entry %}
+            <p class="mt-1 text-sm text-[var(--md3-on-surface-variant)]">
+                {{ entry.full_name or "Müşteri" }} – {{ entry.brand_model or "Cihaz" }}
+            </p>
+            <p class="text-xs text-[var(--md3-on-surface-variant)]">Kayıt no: {{ entry._id }}</p>
+            {% endif %}
+        </div>
+        <div class="px-6 py-8">
+            {% if error %}
+            <div class="rounded-2xl border border-[var(--md3-error)]/70 bg-[var(--md3-error-container)]/40 px-4 py-3 text-sm font-semibold text-[var(--md3-on-error-container)]">
+                {{ error }}
+            </div>
+            {% else %}
+            <ol class="space-y-4">
+                {% for status in statuses %}
+                {% set is_active = entry.status == status.code %}
+                <li class="flex items-start gap-4 rounded-2xl border px-4 py-3 {% if is_active %}border-[var(--md3-primary)] bg-[var(--md3-primary-container)]/30{% else %}border-[var(--md3-outline)]/40 bg-[var(--md3-surface)]{% endif %}">
+                    <span class="mt-1 flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold {% if is_active %}bg-[var(--md3-primary)] text-[var(--md3-on-primary)]{% else %}bg-[var(--md3-outline)]/30 text-[var(--md3-on-surface-variant)]{% endif %}">
+                        {{ loop.index }}
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-[var(--md3-on-surface)]">{{ status.title }}</p>
+                        {% if is_active %}
+                        <p class="text-xs text-[var(--md3-on-surface-variant)]">Cihazınız şu an bu aşamada.</p>
+                        {% endif %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

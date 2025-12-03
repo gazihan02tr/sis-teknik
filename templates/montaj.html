@@ -1,0 +1,151 @@
+{% extends "inc/base.html" %}
+{% block title %}Montaj Kabul{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-5xl px-4 py-8">
+  <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/5">
+    <div class="border-b border-[var(--md3-outline)]/40 px-6 py-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col gap-2 text-xs text-[var(--md3-on-surface-variant)] sm:flex-row sm:items-center sm:gap-6">
+          <p class="font-semibold uppercase tracking-[0.35em]">Montaj Kabul</p>
+          <p class="text-[var(--md3-on-surface-variant)]">Montaj işlemleri için gerekli müşteri ve servis bilgilerini kaydedin.</p>
+        </div>
+        <div class="rounded-2xl border border-[var(--md3-outline)]/50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em]">
+          Yeni Form
+        </div>
+      </div>
+    </div>
+    {% if montaj_sms_message %}
+    <div class="rounded-2xl border border-[var(--md3-secondary)]/60 bg-[var(--md3-secondary-container)]/50 px-4 py-3 text-sm text-[var(--md3-on-secondary-container)]">
+      {{ montaj_sms_message }}
+    </div>
+    {% endif %}
+    <form method="post" action="{{ url_for('montaj_kabul') }}" class="space-y-6 px-6 py-6">
+      <input type="hidden" name="form_type" value="montaj" />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Varsa RNU İş Emri No
+          <input type="text" name="rnu_job_no" value="{{ form_values.get('rnu_job_no') }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Örn: RNU-12345">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          İsim Soyisim
+          <input type="text" name="full_name" value="{{ form_values.get('full_name') }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Örn: Mehmet Demir" required>
+        </label>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Model
+          <input type="text" name="brand_model" value="{{ form_values.get('brand_model') }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Örn: Samsung Neo QLED">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Telefon
+          <input type="tel" name="phone" value="{{ form_values.get('phone') }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="+90 5XX XXX XX XX" required>
+        </label>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Varsa 2. Telefon
+          <input type="tel" name="phone_secondary" value="{{ form_values.get('phone_secondary') }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Opsiyonel">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Adres
+          <textarea name="address" rows="2" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Adres bilgisi">{{ form_values.get('address') }}</textarea>
+        </label>
+      </div>
+      {% if montaj_error %}
+      <div class="rounded-2xl border border-[var(--md3-error)]/70 bg-[var(--md3-error-container)]/20 px-4 py-3 text-sm font-semibold text-[var(--md3-error-container)]">
+        {{ montaj_error }}
+      </div>
+      {% endif %}
+      <div class="grid gap-4">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)] w-full">
+          Servis Tipi
+          <select name="service_type" required class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+            <option value="" disabled {% if not form_values.get('service_type') %}selected{% endif %}>Servis tipi seçin</option>
+            {% for type in service_types %}
+            <option value="{{ type }}" {% if form_values.get('service_type') == type %}selected{% endif %}>{{ type }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)] w-full">
+          Cihaz Markası
+          <select name="device_brand" required class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+            <option value="" {% if not form_values.get('device_brand') %}selected{% endif %}>Cihaz markası seçin</option>
+            {% for brand in device_brands %}
+            <option value="{{ brand }}" {% if form_values.get('device_brand') == brand %}selected{% endif %}>{{ brand }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="space-y-3 rounded-2xl border border-dashed border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/60 px-4 py-4">
+        <div class="flex items-center justify-between">
+          <p class="text-sm font-semibold uppercase tracking-wider text-[var(--md3-on-surface-variant)]">Teknisyenler</p>
+          <span class="text-xs text-[var(--md3-on-surface-variant)]">Birden fazla seçebilirsiniz</span>
+        </div>
+        <div class="grid gap-3 md:grid-cols-2">
+          {% set selected_techs = form_values.get('technician_ids') or [] %}
+          {% for tech in technicians %}
+          <label class="inline-flex items-center gap-2 rounded-2xl border border-[var(--md3-outline)]/50 px-3 py-2 text-sm text-[var(--md3-on-surface)]">
+            <input type="checkbox" name="technician_ids" value="{{ tech.id }}" class="h-4 w-4 rounded border-[var(--md3-outline)] text-[var(--md3-primary)] focus:ring-[var(--md3-primary)]" {% if tech.id in selected_techs %}checked{% endif %}>
+            <span>{{ tech.label }} ({{ tech.role }})</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="submit" class="inline-flex items-center gap-2 rounded-3xl bg-[var(--md3-primary)] px-5 py-3 text-sm font-semibold text-[var(--md3-on-primary)] transition hover:bg-[var(--md3-primary)]/90">Kaydet</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const phoneInputs = document.querySelectorAll('input[name="phone"], input[name="phone_secondary"]');
+    const normalizePhoneByLeadingZero = (value) => {
+      if (!value) return value;
+      const trimmed = value.trim();
+      if (!trimmed) return trimmed;
+      if (trimmed.startsWith("+")) {
+        return trimmed;
+      }
+      if (trimmed.startsWith("0")) {
+        return trimmed;
+      }
+      return "0" + trimmed;
+    };
+    const syncPhoneInput = (input) => {
+      const normalized = normalizePhoneByLeadingZero(input.value);
+      if (normalized !== input.value) {
+        const cursor = input.selectionStart;
+        input.value = normalized;
+        input.setSelectionRange(cursor + 1, cursor + 1);
+      }
+    };
+    phoneInputs.forEach((input) => {
+      input.addEventListener("input", () => syncPhoneInput(input));
+      input.addEventListener("blur", () => syncPhoneInput(input));
+    });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const submitted = {{ submitted|tojson }};
+    if (submitted) {
+      Swal.fire({
+        icon: "success",
+        title: "Montaj kaydı alındı",
+        text: "Kurulum listesine yönlendiriliyorsunuz...",
+        timer: 1500,
+        showConfirmButton: false,
+        background: getComputedStyle(document.documentElement).getPropertyValue("--md3-surface").trim() || "#fff",
+        color: getComputedStyle(document.documentElement).getPropertyValue("--md3-on-surface").trim() || "#000",
+      });
+      setTimeout(() => {
+        window.location.href = "{{ url_for('kurulum_listesi') }}";
+      }, 1600);
+    }
+  });
+</script>
+{% endblock %}

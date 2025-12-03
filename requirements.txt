@@ -1,0 +1,9 @@
+flask
+pymongo
+Pillow
+pillow-heif
+python-dotenv
+cryptography
+requests
+urllib3<2
+Flask-Caching

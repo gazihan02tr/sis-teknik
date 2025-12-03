@@ -1,0 +1,50 @@
+2025-11-15 13:07:30,947 [INFO] MongoDB bağlantısı hazır (db=sis_teknik).
+2025-11-15 13:07:30,947 [INFO] Görüntü optimizasyonu başladı. Klasör: /var/www/sisteknik/static | Hedef boyut: 300 KB | Döngü: 60 sn
+2025-11-15 13:07:31,961 [INFO] JPEG optimize edildi: abd-lkeri-m-kirmizida_7437.jpg | 2572.94 KB → 297.05 KB
+2025-11-15 13:07:32,693 [INFO] JPEG optimize edildi: ahmet-ahi-n_9483.jpg | 1490.44 KB → 282.46 KB
+2025-11-15 13:07:33,288 [INFO] JPEG optimize edildi: ari-f-haras_1221.jpg | 1299.82 KB → 297.83 KB
+2025-11-15 13:07:33,315 [INFO] JPEG optimize edildi: ari-f-haras_1449.jpg | 319.42 KB → 258.73 KB
+2025-11-15 13:07:33,889 [INFO] JPEG optimize edildi: ari-f-haras_5201.jpg | 1299.82 KB → 297.83 KB
+2025-11-15 13:07:34,465 [INFO] JPEG optimize edildi: ari-f-haras_5718.jpg | 1299.82 KB → 297.83 KB
+2025-11-15 13:07:34,490 [INFO] JPEG optimize edildi: ari-f-haras_7327.jpg | 319.42 KB → 258.73 KB
+2025-11-15 13:07:34,511 [INFO] JPEG optimize edildi: ari-f-haras_9164.jpg | 319.42 KB → 258.73 KB
+2025-11-15 13:07:35,492 [INFO] JPEG optimize edildi: aydin-konuk_4154.jpg | 2097.03 KB → 286.44 KB
+2025-11-15 13:07:35,606 [INFO] JPEG optimize edildi: fatma-say_8689.jpg | 490.41 KB → 297.79 KB
+2025-11-15 13:07:36,743 [INFO] JPEG optimize edildi: firat-mustafa_1740.jpg | 2771.03 KB → 257.63 KB
+2025-11-15 13:07:37,602 [INFO] JPEG optimize edildi: firat-mustafa_2800.jpg | 1482.00 KB → 299.36 KB
+2025-11-15 13:07:38,276 [INFO] JPEG optimize edildi: firat-mustafa_6927.jpg | 1425.36 KB → 271.45 KB
+2025-11-15 13:07:41,842 [INFO] JPEG optimize edildi: firat-mustafa_7412.jpg | 3270.30 KB → 286.76 KB
+2025-11-15 13:07:41,952 [INFO] JPEG optimize edildi: gamzenur-yal-inda-gamzenur-kaya_7958.jpg | 474.53 KB → 298.39 KB
+2025-11-15 13:07:42,924 [INFO] JPEG optimize edildi: kemal-kubat_1889.jpg | 1754.35 KB → 292.21 KB
+2025-11-15 13:07:43,885 [INFO] JPEG optimize edildi: kemal-kubat_2228.jpg | 2548.98 KB → 299.26 KB
+2025-11-15 13:07:44,838 [INFO] JPEG optimize edildi: kemal-kubat_5057.jpg | 1754.35 KB → 292.21 KB
+2025-11-15 13:07:45,652 [INFO] JPEG optimize edildi: kemal-kubat_5406.jpg | 1532.22 KB → 298.93 KB
+2025-11-15 13:07:46,518 [INFO] JPEG optimize edildi: mehmet-canli_8333.jpg | 1637.55 KB → 258.50 KB
+2025-11-15 13:07:47,139 [INFO] JPEG optimize edildi: mehmet-edi-p-g-rb-zcan_8070.jpg | 673.77 KB → 296.05 KB
+2025-11-15 13:07:47,757 [INFO] JPEG optimize edildi: mehmet-edi-p-g-rb-zcan_9578.jpg | 673.77 KB → 296.05 KB
+2025-11-15 13:07:47,780 [INFO] JPEG optimize edildi: mehmet-ti-ti-z_8738.jpg | 313.69 KB → 274.37 KB
+2025-11-15 13:07:48,602 [INFO] JPEG optimize edildi: se-i-l-sevi-ndi_1658.jpg | 1815.77 KB → 286.37 KB
+2025-11-15 13:07:48,916 [INFO] JPEG optimize edildi: sena-g-l_9547.jpg | 922.00 KB → 298.27 KB
+2025-11-15 13:07:49,997 [INFO] JPEG optimize edildi: yunus-erdengi_3175.jpg | 2457.37 KB → 296.11 KB
+2025-11-15 13:07:52,085 [INFO] JPEG optimize edildi: yunus-erdengi_7257.jpg | 2156.64 KB → 267.82 KB
+2025-11-15 13:07:52,863 [INFO] JPEG optimize edildi: yunus-erdengi_7368.jpg | 1809.29 KB → 292.19 KB
+2025-11-15 13:07:52,864 [INFO] Tarama tamamlandı: 1255 dosya | 0 dönüştürüldü | 28 optimize edildi | 1227 atlandı
+2025-11-15 13:08:30,963 [INFO] Tarama tamamlandı: 1255 dosya | 0 dönüştürüldü | 0 optimize edildi | 1255 atlandı
+2025-11-15 13:09:30,962 [INFO] Tarama tamamlandı: 1255 dosya | 0 dönüştürüldü | 0 optimize edildi | 1255 atlandı
+2025-11-15 13:10:23,285 [INFO] Görüntü optimizasyonu manuel olarak durduruldu.
+2025-11-16 20:59:00,267 [INFO] MongoDB bağlantısı hazır (db=sis_teknik).
+2025-11-16 20:59:00,267 [INFO] Görüntü optimizasyonu başladı. Klasör: /var/www/sisteknik/static | Hedef boyut: 300 KB | Döngü: 60 sn
+2025-11-16 20:59:00,789 [INFO] JPEG optimize edildi: abd-lkeri-m-kirmizida_8307.jpg | 617.38 KB → 299.13 KB
+2025-11-16 20:59:00,898 [INFO] JPEG optimize edildi: burak-i-m-ek_1461.jpg | 457.07 KB → 294.96 KB
+2025-11-16 20:59:01,966 [INFO] JPEG optimize edildi: ferhat-k-rd-m_7639.jpg | 2621.66 KB → 277.07 KB
+2025-11-16 20:59:02,683 [INFO] JPEG optimize edildi: mustafa-dost_2672.jpg | 1927.53 KB → 294.91 KB
+2025-11-16 20:59:03,490 [INFO] JPEG optimize edildi: mustafa-dost_9788.jpg | 2180.81 KB → 288.99 KB
+2025-11-16 20:59:05,638 [INFO] JPEG optimize edildi: nurten-akkurt_8998.jpg | 2431.00 KB → 274.52 KB
+2025-11-16 20:59:09,273 [INFO] JPEG optimize edildi: nurten-akkurt_9019.jpg | 3415.49 KB → 297.38 KB
+2025-11-16 20:59:09,276 [INFO] Tarama tamamlandı: 1273 dosya | 0 dönüştürüldü | 7 optimize edildi | 1266 atlandı
+2025-11-16 20:59:11,692 [INFO] Görüntü optimizasyonu manuel olarak durduruldu.
+2025-11-17 08:49:17,426 [INFO] MongoDB bağlantısı hazır (db=sis_teknik).
+2025-11-17 08:49:17,427 [INFO] Görüntü optimizasyonu başladı. Klasör: /var/www/sisteknik/static | Hedef boyut: 300 KB | Döngü: 60 sn
+2025-11-17 08:49:17,990 [INFO] JPEG optimize edildi: mehmet-ti-ti-z_6001.jpg | 1472.48 KB → 275.81 KB
+2025-11-17 08:49:17,993 [INFO] Tarama tamamlandı: 1274 dosya | 0 dönüştürüldü | 1 optimize edildi | 1273 atlandı
+2025-11-17 08:49:27,340 [INFO] Görüntü optimizasyonu manuel olarak durduruldu.

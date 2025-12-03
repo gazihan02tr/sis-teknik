@@ -1,0 +1,67 @@
+{% extends "inc/base.html" %}
+{% block title %}SMS Sırası{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-8">
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">Bekleyen SMS Kayıtları</h1>
+            <p class="text-sm text-[var(--md3-on-surface-variant)]">Eşik: {{ threshold_minutes }} dk. altında kalanlar listelenmez.</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <label class="flex items-center gap-2 rounded-full border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-3 py-1 text-sm text-[var(--md3-on-surface-variant)]">
+                <span class="material-symbols-rounded text-base">search</span>
+                <input id="sms-search" type="text" placeholder="Ara..." class="w-40 bg-transparent text-[var(--md3-on-surface)] focus:outline-none" oninput="filterSmsQueue(this.value)">
+            </label>
+        </div>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-sm shadow-[var(--md3-primary)]/10">
+        <div class="grid grid-cols-12 gap-4 bg-[var(--md3-secondary-container)] px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[var(--md3-on-secondary-container)]">
+            <span class="col-span-3 sm:col-span-2">Ad</span>
+            <span class="col-span-3 sm:col-span-2">Telefon</span>
+            <span class="col-span-2 sm:col-span-2">Durum</span>
+            <span class="col-span-2 sm:col-span-3">Son Durum Değişimi</span>
+            <span class="col-span-2 sm:col-span-3">SMS Durumu</span>
+        </div>
+        <div id="sms-rows" class="divide-y divide-[var(--md3-outline)]/40">
+            {% if pending_entries %}
+            {% for entry in pending_entries %}
+            <div class="sms-row grid grid-cols-12 gap-4 px-4 py-3 text-sm text-[var(--md3-on-surface)] hover:bg-[var(--md3-primary-container)]/20" data-text="{{ (entry.full_name ~ ' ' ~ entry.phone ~ ' ' ~ entry.status_title ~ ' ' ~ (entry.brand_model or '')) | lower }}">
+                <div class="col-span-3 sm:col-span-2">
+                    <p class="font-semibold">{{ entry.full_name or 'İsimsiz' }}</p>
+                    <p class="text-xs text-[var(--md3-on-surface-variant)]">{{ entry.brand_model or '-' }}</p>
+                </div>
+                <div class="col-span-3 sm:col-span-2">
+                    {{ entry.phone or '-' }}
+                </div>
+                <div class="col-span-2 sm:col-span-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-[var(--md3-primary-container)] px-3 py-1 text-xs font-semibold text-[var(--md3-on-primary-container)]">
+                        {{ entry.status_title or entry.status_code }}
+                    </span>
+                </div>
+                <div class="col-span-2 sm:col-span-3 text-xs text-[var(--md3-on-surface-variant)]">
+                    {{ entry.last_status_change_at.strftime('%d.%m.%Y %H:%M') if entry.last_status_change_at else '-' }}
+                </div>
+                <div class="col-span-2 sm:col-span-3 text-xs text-[var(--md3-on-surface-variant)]">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-[var(--md3-secondary-container)] px-3 py-1 text-[var(--md3-on-secondary-container)]">
+                        Gönderilmedi
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="px-4 py-4 text-sm text-[var(--md3-on-surface-variant)]">Bekleyen SMS kaydı yok.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+<script>
+function filterSmsQueue(query) {
+  const q = (query || "").toLowerCase();
+  document.querySelectorAll(".sms-row").forEach(row => {
+    const text = row.dataset.text || "";
+    row.style.display = text.includes(q) ? "" : "none";
+  });
+}
+</script>
+{% endblock %}

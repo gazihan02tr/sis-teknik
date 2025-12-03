@@ -1,0 +1,170 @@
+{% extends "inc/base.html" %}
+{% block title %}Müşteri Kabul{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-5xl px-4 py-8">
+    <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/5">
+        <div class="border-b border-[var(--md3-outline)]/40 px-6 py-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col gap-2 text-xs text-[var(--md3-on-surface-variant)] sm:flex-row sm:items-center sm:gap-6">
+                    <p class="font-semibold uppercase tracking-[0.35em]">Müşteri Kabul</p>
+                    <p class="text-[var(--md3-on-surface-variant)]">Cihaz teslim alınırken aşağıdaki alanları doldurun.</p>
+                </div>
+                <div class="inline-flex items-center gap-3 rounded-full border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)]/70 px-3 py-1.5">
+                    <span id="warranty-label" class="text-xs font-semibold uppercase tracking-wider text-[var(--md3-on-surface-variant)]">Garanti Dışı</span>
+                    <button type="button" data-toggle="warranty" class="relative inline-flex h-7 w-12 items-center rounded-full bg-[var(--md3-outline)]/40 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--md3-primary)]">
+                        <span class="sr-only">Garanti durumunu değiştir</span>
+                        <span class="toggle-knob inline-flex size-5 items-center justify-center rounded-full bg-[var(--md3-primary-container)] text-[var(--md3-on-primary-container)] transition" style="transform: translateX(0.25rem);">
+                            <span class="material-symbols-rounded text-[0.9rem] leading-4">close</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="space-y-5 px-6 py-6">
+            <input type="hidden" name="warranty_status" id="warranty-input" value="garanti-disi">
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Ad Soyad
+                    <input type="text" name="full_name" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] placeholder:text-[var(--md3-on-surface-variant)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Ör: Ayşe Yılmaz" required>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Telefon
+                    <input type="tel" name="phone" inputmode="numeric" pattern="[0-9\\s+()\\-]*" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] placeholder:text-[var(--md3-on-surface-variant)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="+90 5XX XXX XX XX" required>
+                </label>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Marka / Model
+                    <input type="text" name="brand_model" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] placeholder:text-[var(--md3-on-surface-variant)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Ör: Samsung Galaxy S22" required>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Aksesuarlar
+                    <input type="text" name="accessories" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] placeholder:text-[var(--md3-on-surface-variant)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Kutu, şarj aleti, kalem vb.">
+                </label>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs text-[var(--md3-on-surface-variant)]">
+                    <p class="font-semibold text-[var(--md3-on-surface)]">Fatura Yükleme</p>
+                </div>
+                <div class="rounded-3xl px-1 py-4 text-center text-[var(--md3-on-surface-variant)]">
+                    <input type="file" name="invoice_image" accept="image/*,application/pdf" class="mt-2 w-full cursor-pointer rounded-xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-4 py-2 text-sm text-[var(--md3-on-surface)] file:mr-3 file:rounded-full file:border-none file:bg-[var(--md3-primary)] file:px-4 file:py-2 file:text-xs file:font-semibold file:uppercase file:tracking-wider file:text-[var(--md3-on-primary)] hover:border-[var(--md3-primary)]" />
+                </div>
+            </div>
+
+            <div class="grid gap-4">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Müşteri Şikayeti
+                    <textarea name="customer_issue" rows="4" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] placeholder:text-[var(--md3-on-surface-variant)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Cihazın yaşadığı problemi detaylıca yazın." required></textarea>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Not (Varsa)
+                    <textarea name="extra_notes" rows="3" class="rounded-2xl border border-dashed border-[var(--md3-outline)]/60 bg-[var(--md3-surface)]/70 px-4 py-3 text-sm text-[var(--md3-on-surface)] placeholder:text-[var(--md3-on-surface-variant)] focus:border-[var(--md3-secondary)] focus:outline-none" placeholder="Ek bilgi veya hatırlatmalar."></textarea>
+                </label>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-end">
+                <button type="submit" class="rounded-full bg-[var(--md3-primary)] px-6 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/40 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]">
+                    Formu Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+<script>
+  (function () {
+    const toggleBtn = document.querySelector('[data-toggle="warranty"]');
+    const knob = toggleBtn?.querySelector(".toggle-knob");
+    const label = document.getElementById("warranty-label");
+    const input = document.getElementById("warranty-input");
+
+    if (!toggleBtn || !knob || !label || !input) return;
+
+    const setState = (isWarranty) => {
+      label.textContent = isWarranty ? "Garantili" : "Garanti Dışı";
+      input.value = isWarranty ? "garantili" : "garanti-disi";
+      toggleBtn.classList.toggle("bg-[var(--md3-primary)]", isWarranty);
+      toggleBtn.classList.toggle("bg-[var(--md3-outline)]/40", !isWarranty);
+      knob.style.transform = isWarranty ? "translateX(1.5rem)" : "translateX(0.25rem)";
+      knob.innerHTML = isWarranty ? '<span class="material-symbols-rounded text-[0.9rem] leading-4">check</span>' : '<span class="material-symbols-rounded text-[0.9rem] leading-4">close</span>';
+    };
+
+    let isWarranty = false;
+    setState(isWarranty);
+
+    toggleBtn.addEventListener("click", () => {
+      isWarranty = !isWarranty;
+      setState(isWarranty);
+    });
+  })();
+</script>
+{% if submitted %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+  .md3-swal {
+    border-radius: 24px !important;
+    border: 1px solid var(--md3-outline) !important;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.15) !important;
+    padding: 1.75rem 1.5rem !important;
+  }
+  .md3-swal-title {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+  }
+  .md3-swal-text {
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+  }
+  .swal2-timer-progress-bar {
+    background: var(--md3-primary) !important;
+  }
+</style>
+<script>
+  (function () {
+    const styles = getComputedStyle(document.documentElement);
+    const primary = styles.getPropertyValue('--md3-primary').trim();
+    const onSurface = styles.getPropertyValue('--md3-on-surface').trim();
+    const onSurfaceVariant = styles.getPropertyValue('--md3-on-surface-variant').trim();
+    const surface = styles.getPropertyValue('--md3-surface').trim();
+    const smsStatus = "{{ sms_status or '' }}";
+    const smsMessage = "{{ sms_message or '' }}";
+
+    let alertIcon = 'success';
+    let title = 'Kayıt tamamlandı';
+    let body = 'Bilgiler alındı. Ana sayfaya yönlendirileceksiniz.';
+    if (smsStatus === 'error') {
+      alertIcon = 'warning';
+      title = 'Kayıt tamamlandı, SMS başarısız';
+      body = smsMessage || 'SMS servisinden yanıt alınamadı.';
+    } else if (smsStatus === 'success') {
+      body = smsMessage || 'SMS gönderildi, ana sayfaya yönlendiriliyorsunuz.';
+    } else {
+      body = 'Bilgiler alındı. Ana sayfaya yönlendiriliyorsunuz.';
+    }
+
+    Swal.fire({
+      icon: alertIcon,
+      title,
+      html: `<p class="md3-swal-text">${body}</p>`,
+      timer: 1800,
+      timerProgressBar: true,
+      showConfirmButton: false,
+      backdrop: true,
+      background: surface || '#fff',
+      color: onSurface || '#111',
+      iconColor: primary || '#0288D1',
+      customClass: {
+        popup: 'md3-swal',
+        title: 'md3-swal-title'
+      }
+    }).then(() => {
+      window.location.href = "{{ url_for('home') }}";
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

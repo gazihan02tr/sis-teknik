@@ -1,0 +1,168 @@
+{% extends "inc/base.html" %}
+{% block title %}Kayıt Güncelle{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-5xl px-4 py-10">
+            {% if error %}
+        <div class="mb-1 rounded-2xl border border-[var(--md3-error)]/70 bg-[var(--md3-error-container)]/40 px-4 py-2 text-sm text-[var(--md3-on-error-container)]">
+            {{ error }}
+        </div>
+        {% endif %}
+        {% if not entry %}
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">Kayıt bulunamadı.</p>
+        {% else %}
+        {% set doc_status = [
+            ('F', entry.invoice_image_path, 'Fatura'),
+            ('G', entry.warranty_image_path, 'Garanti Belgesi'),
+            ('Ü', entry.production_image_path, 'Üretim Etiketi'),
+            ('A', entry.fault_image_path, 'Arıza Fotoğrafı')
+        ] %}
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-[-2%] mb-2">
+            {% for code, path, label in doc_status %}
+                {% if path %}
+                <a href="{{ url_for('static', filename=path) }}" target="_blank" class="flex size-10 items-center justify-center rounded-full border border-[var(--md3-primary)]/70 bg-[var(--md3-primary)]/10 text-sm font-semibold text-[var(--md3-primary)] transition hover:bg-[var(--md3-primary)]/20" title="{{ label }}">
+                    {{ code }}
+                </a>
+                {% else %}
+                <span class="flex size-10 items-center justify-center rounded-full border border-dashed border-[var(--md3-outline)]/50 text-sm font-semibold text-[var(--md3-on-surface-variant)]">
+                    {{ code }}
+                </span>
+                {% endif %}
+            {% endfor %}
+        </div>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-8 py-8 shadow-lg shadow-[var(--md3-primary)]/10">
+        <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)] mb-4">Kayıt Bilgilerini Güncelle</h1>
+
+        <form method="post" enctype="multipart/form-data" class="space-y-5">
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Ad Soyad
+                    <input type="text" name="full_name" value="{{ entry.full_name }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" required>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Telefon
+                    <input type="tel" name="phone" value="{{ entry.phone }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" required>
+                </label>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Marka / Model
+                    <input type="text" name="brand_model" value="{{ entry.brand_model }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Aksesuarlar
+                    <input type="text" name="accessories" value="{{ entry.accessories }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+                </label>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <label class="flex flex-col gap-2 rounded-2xl border border-[var(--md3-outline)]/60 px-3 py-3 text-sm text-[var(--md3-on-surface)]">
+                    Fatura Resmi
+                    <input type="file" name="invoice_image" accept="image/*,application/pdf" class="w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-3 py-2 text-sm text-[var(--md3-on-surface)] file:mr-3 file:rounded-full file:border-none file:bg-[var(--md3-primary)] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[var(--md3-on-primary)] hover:border-[var(--md3-primary)]" />
+                </label>
+                <label class="flex flex-col gap-2 rounded-2xl border border-[var(--md3-outline)]/60 px-3 py-3 text-sm text-[var(--md3-on-surface)]">
+                    Garanti Belgesi
+                    <input type="file" name="warranty_image" accept="image/*,application/pdf" class="w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-3 py-2 text-sm text-[var(--md3-on-surface)] file:mr-3 file:rounded-full file:border-none file:bg-[var(--md3-primary)] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[var(--md3-on-primary)] hover:border-[var(--md3-primary)]" />
+                </label>
+                <label class="flex flex-col gap-2 rounded-2xl border border-[var(--md3-outline)]/60 px-3 py-3 text-sm text-[var(--md3-on-surface)]">
+                    Üretim Etiketi
+                    <input type="file" name="production_image" accept="image/*" class="w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-3 py-2 text-sm text-[var(--md3-on-surface)] file:mr-3 file:rounded-full file:border-none file:bg-[var(--md3-primary)] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[var(--md3-on-primary)] hover:border-[var(--md3-primary)]" />
+                </label>
+                <label class="flex flex-col gap-2 rounded-2xl border border-[var(--md3-outline)]/60 px-3 py-3 text-sm text-[var(--md3-on-surface)]">
+                    Arıza Fotoğrafı
+                    <input type="file" name="fault_image" accept="image/*" class="w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-3 py-2 text-sm text-[var(--md3-on-surface)] file:mr-3 file:rounded-full file:border-none file:bg-[var(--md3-primary)] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[var(--md3-on-primary)] hover:border-[var(--md3-primary)]" />
+                </label>
+            </div>
+            
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Müşteri Şikayeti
+                    <textarea name="customer_issue" rows="6" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">{{ entry.customer_issue }}</textarea>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Teknisyen Açıklaması
+                    <textarea name="extra_notes" rows="6" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">{{ entry.extra_notes }}</textarea>
+                </label>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Durum
+                    <select name="status" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+                        {% for status in statuses %}
+                        <option value="{{ status.code }}" {% if entry.status == status.code %}selected{% endif %}>{{ status.title }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+                    Tamir Fişi No
+                    <input type="text" name="repair_ticket_no" value="{{ entry.repair_ticket_no or '' }}" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Örn: TF-1024">
+                </label>
+    </div>
+    <div class="flex justify-end pt-4">
+        <div class="flex items-center gap-3">
+            {% if current_user_level == 1 %}
+            <form method="post" action="{{ url_for('delete_entry', entry_id=entry._id) }}" onsubmit="return confirm('Bu kaydı kalıcı olarak silmek istediğinize emin misiniz?');">
+                <button type="submit" class="rounded-full border border-[var(--md3-error)]/60 px-6 py-2 text-sm font-semibold text-[var(--md3-on-error-container)] shadow-md shadow-[var(--md3-error)]/10 transition hover:bg-[var(--md3-error-container)]">
+                    Sil
+                </button>
+            </form>
+            {% endif %}
+            <button type="submit" class="rounded-full bg-[var(--md3-primary)] px-6 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/30 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]">Kaydet</button>
+        </div>
+    </div>
+</form>
+        {% endif %}
+    </div>
+    {% if audit_logs %}
+    <div class="mt-8 rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-6 py-6 shadow-lg shadow-[var(--md3-primary)]/10">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-[var(--md3-on-surface)]">İşlem Günlüğü</h2>
+            <div class="flex items-center gap-3 text-xs text-[var(--md3-on-surface-variant)]">
+                {% set sms_statuses = entry.notified_statuses or [] %}
+                <span>{{ audit_logs|length }} kayıt</span>
+                {% if sms_statuses %}
+                <span class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-secondary-container)] px-3 py-1 font-semibold text-[var(--md3-on-secondary-container)]">
+                    SMS Gönderildi: {{ sms_statuses|join(', ') }}
+                </span>
+                {% else %}
+                <span class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-outline)]/20 px-3 py-1 font-semibold text-[var(--md3-on-surface-variant)]">
+                    SMS gönderilmedi
+                </span>
+                {% endif %}
+            </div>
+        </div>
+        <ol class="space-y-3">
+            {% for log in audit_logs %}
+            <li class="rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)]/60 px-4 py-3 text-xs">
+                <div class="flex items-center justify-between text-xs text-[var(--md3-on-surface-variant)]">
+                    <span>{{ log.user_name or "Sistem" }}</span>
+                    <span>{{ log.created_at.strftime('%d.%m.%Y %H:%M:%S') if log.created_at }}</span>
+                </div>
+                {% set action_labels = {
+                    "entry_created": "Kayıt Oluşturuldu",
+                    "entry_updated": "Kayıt Güncellendi",
+                    "invoice_uploaded": "Belge Yüklendi",
+                    "entry_deleted": "Kayıt Silindi"
+                } %}
+                {% set detail_text = (log.details|humanize_status or "").strip() %}
+                {% if detail_text %}
+                    {% for raw_line in detail_text.split(';') %}
+                        {% set detail_line = raw_line.strip() %}
+                        {% if detail_line %}
+                            {% set display_line = detail_line %}
+                            {% if display_line.startswith("Ad Soyad:") %}
+                                {% set display_line = display_line.split(":", 1)[1].strip() %}
+                            {% endif %}
+                            <p class="text-xs font-normal normal-case text-[var(--md3-on-surface)]">{{ display_line }}</p>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <p class="text-sm font-semibold text-[var(--md3-on-surface)]">
+                        {{ action_labels.get(log.action, log.action|replace('_', ' ')|title) }}
+                    </p>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

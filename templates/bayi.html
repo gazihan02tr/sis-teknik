@@ -1,0 +1,120 @@
+{% extends "inc/base.html" %}
+{% block title %}Bayi Montaj Kaydı{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-2xl px-4 py-10">
+  <div class="mb-6 text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Bayi | Montaj Kayıt</p>
+    <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">Montaj Kaydı (Bayi)</h1>
+    <p class="text-sm text-[var(--md3-on-surface-variant)]">Lütfen bilgileri eksiksiz doldurun.</p>
+  </div>
+
+  {% if message %}
+  <div class="rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-4 text-sm text-[var(--md3-on-surface)] shadow-md mb-4">
+    {{ message }}
+  </div>
+  {% endif %}
+  {% if error %}
+  <div class="rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-4 text-sm text-[var(--md3-error)] shadow-md mb-4">
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('bayi') }}" enctype="multipart/form-data" class="space-y-4 rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-6">
+    <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+      Ad Soyad
+      <input type="text" name="full_name" required class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]" />
+    </label>
+    <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+      Telefon
+      <input type="tel" name="phone" required class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]" />
+    </label>
+    <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+      Bayi Adı
+      <input type="text" name="bayi_name" required class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)] tracking-[0.15em]" />
+    </label>
+    <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+      Marka / Model
+      <input type="text" name="brand_model" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]" />
+    </label>
+    <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+      Adres
+      <textarea name="address" rows="2" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]"></textarea>
+    </label>
+    <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+      Servis Tipi
+      <select name="service_type" required class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]">
+        <option value="">-- Seçiniz --</option>
+        {% for type in service_types %}
+        <option value="{{ type }}">{{ type }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+      Fatura (Zorunlu)
+      <input type="file" required name="invoice_file" accept="image/*,.pdf" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]" />
+    </label>
+    <div class="space-y-2">
+      <p class="text-xs text-[var(--md3-on-surface-variant)]">Butona bir kez tıkladığınızda kayıt alınır.</p>
+      <div class="flex justify-end">
+        <button type="submit" class="rounded-full bg-[var(--md3-primary)] px-6 py-2 text-sm font-semibold text-white">Kaydı Gönder</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<script>
+// Client-side password gate: stores in localStorage; password is literal '30202tr'
+document.addEventListener('DOMContentLoaded', function(){
+  const required = '30202tr';
+  try{
+    const stored = localStorage.getItem('bayi_pass');
+    if(stored === required) return; // allowed
+    let ok = false;
+    for(let i=0;i<3;i++){
+      const p = prompt('Bayi erişim şifresini girin:');
+      if(p === required){ localStorage.setItem('bayi_pass', p); ok = true; break; }
+    }
+    if(!ok){ alert('Yetkisiz erişim. Ana sayfaya yönlendiriliyorsunuz.'); window.location.href = '/'; }
+  }catch(e){ /* ignore */ }
+});
+</script>
+
+<!-- SweetAlert2 feedback -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // message and invoice_uploaded are provided by server
+  const msg = {{ (message is not none) | tojson }};
+  const error = {{ (error is not none) | tojson }};
+  const invoiceUploaded = {{ invoice_uploaded | tojson }};
+  // If server indicated a successful creation (message) and no invoice uploaded, show SweetAlert2
+  if(msg && !error && !invoiceUploaded){
+    Swal.fire({
+      icon: 'success',
+      title: 'Kayıt Oluşturuldu',
+      text: 'Kaydınız oluşturuldu. Fatura yüklenmedi.',
+      confirmButtonText: 'Tamam'
+    });
+  }
+  // If message and invoice uploaded, show a different notice
+  if(msg && !error && invoiceUploaded){
+    Swal.fire({
+      icon: 'success',
+      title: 'Kayıt ve Fatura Yüklendi',
+      text: 'Kaydınız oluşturuldu ve fatura yüklendi.',
+      confirmButtonText: 'Tamam'
+    });
+  }
+  // If there was a file error, show it
+  if(error){
+    Swal.fire({
+      icon: 'error',
+      title: 'Hata',
+      text: {{ error|tojson }} || 'Bir hata oluştu.',
+      confirmButtonText: 'Tamam'
+    });
+  }
+});
+</script>
+
+{% endblock %}

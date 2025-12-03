@@ -1,0 +1,421 @@
+{% extends "inc/base.html" %}
+
+{% block title %}Montaj Kapama Paneli{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-6 space-y-8 pb-20">
+  
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.5);
+    }
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--md3-outline-variant, rgba(0,0,0,0.1));
+    }
+    /* Kritik Uyarı Animasyonu */
+    .urgent-pulse {
+      animation: softPulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { border-color: rgba(var(--md3-error-rgb), 0.3); background-color: rgba(var(--md3-error-rgb), 0.02); }
+      50% { border-color: rgba(var(--md3-error-rgb), 0.6); background-color: rgba(var(--md3-error-rgb), 0.08); }
+    }
+    /* Özel Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: var(--md3-outline); border-radius: 4px; }
+    /* Adres alanı için özel sınırlama */
+    .address-clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+
+  <div class="glass-panel rounded-3xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-4 w-full md:w-auto">
+      <div class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--md3-primary)]/10 text-[var(--md3-primary)]">
+        <span class="material-symbols-rounded text-2xl">assignment_turned_in</span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-bold text-[var(--md3-on-surface)] leading-tight">Montaj Listesi</h1>
+          <span class="rounded-full border border-[var(--md3-outline)]/30 bg-[var(--md3-surface)] px-2.5 py-1 text-[0.65rem] font-semibold text-[var(--md3-on-surface-variant)]" data-today-badge>
+            Bugün --.--.--
+          </span>
+        </div>
+        <p class="text-xs font-medium text-[var(--md3-on-surface-variant)] uppercase tracking-wide">
+          Merhaba, <span class="text-[var(--md3-primary)]">{{ session.get("user_name") or session.get("username") or "Teknisyen" }}</span>
+        </p>
+      </div>
+    </div>
+    <div class="flex w-full md:w-auto items-center justify-center gap-2 rounded-full border border-[var(--md3-outline)]/20 bg-[var(--md3-surface)] px-5 py-2">
+      <span class="relative flex h-3 w-3">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+        <span class="relative inline-flex h-3 w-3 rounded-full bg-red-500"></span>
+      </span>
+      <span class="text-sm font-semibold text-[var(--md3-on-surface)]">
+        {{ entries|length }} <span class="font-normal text-[var(--md3-on-surface-variant)]">Bekleyen İş</span>
+      </span>
+    </div>
+  </div>
+
+  {% if entries %}
+  <div class="grid gap-6">
+    {% for entry in entries %}
+    <article id="entry-{{ entry._id }}" class="glass-panel group relative flex flex-col gap-5 rounded-3xl p-5 sm:p-6 transition-all hover:shadow-lg">
+      
+      <header class="flex flex-col gap-4 border-b border-[var(--md3-outline)]/10 pb-4 md:flex-row md:items-start md:justify-between">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h2 class="text-lg sm:text-xl font-bold text-[var(--md3-on-surface)]">{{ entry.full_name or 'İsimsiz Müşteri' }}</h2>
+            {% if entry.rnu or entry.rnu_job_no %}
+            <span class="rounded-md bg-[var(--md3-surface-variant)] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-[var(--md3-on-surface-variant)]">
+              #{{ entry.rnu or entry.rnu_job_no }}
+            </span>
+            {% endif %}
+          </div>
+          <p class="flex items-center gap-1 text-sm font-medium text-[var(--md3-on-surface-variant)]">
+            <span class="material-symbols-rounded text-base">category</span>
+            {{ entry.brand_model or 'Model Belirtilmemiş' }}
+            {% if 'PHILIPS' in (entry.brand_model or '')|upper and entry.philips_optimized_at %}
+              <span class="ml-2 flex items-center gap-0.5 text-[0.65rem] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full border border-green-100">
+                <span class="material-symbols-rounded text-[10px]">check</span> OPTİMİZE
+              </span>
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2">
+          {% if entry.invoice_image_path %}
+          <a href="{{ url_for('static', filename=entry.invoice_image_path) }}" target="_blank" 
+             class="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-3 py-1.5 text-xs font-bold text-green-700 hover:bg-green-500/20 transition-colors">
+            <span class="material-symbols-rounded text-sm">receipt_long</span>
+            Fatura Var
+          </a>
+          {% else %}
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-red-500/10 px-3 py-1.5 text-xs font-bold text-red-700">
+            <span class="material-symbols-rounded text-sm">money_off</span>
+            Fatura Yok
+          </span>
+          {% endif %}
+        </div>
+      </header>
+
+      {% set notes = entry.kurulum_notes_sorted or [] %}
+      {% set latest_note = entry.kurulum_last_note %}
+      <div class="urgent-pulse relative overflow-hidden rounded-xl border-l-4 border-[var(--md3-error)] bg-red-50/30 p-4 {% if not latest_note %}hidden{% endif %}" data-latest-note="{{ entry._id }}">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-rounded mt-0.5 text-[var(--md3-error)]">warning</span>
+          <div class="flex-1 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--md3-error)]">Son Uyarı / Not</span>
+              <span class="text-[0.7rem] text-[var(--md3-on-surface-variant)] opacity-70" data-latest-note-time>
+                {% if latest_note and latest_note.created_at %}
+                   {{ latest_note.created_at.strftime('%d.%m.%Y %H:%M') if latest_note.created_at.strftime else latest_note.created_at }}
+                {% endif %}
+              </span>
+            </div>
+            <p class="text-sm font-medium text-[var(--md3-on-surface)]" data-latest-note-text>{{ latest_note.text if latest_note else '' }}</p>
+            <p class="text-[0.7rem] italic text-[var(--md3-on-surface-variant)]" data-latest-note-author>
+               {% if latest_note and latest_note.author %}- {{ latest_note.author }}{% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        
+        <a href="tel:{{ entry.phone }}" class="flex items-center gap-3 rounded-2xl border border-[var(--md3-outline)]/20 bg-[var(--md3-surface)]/50 p-3 transition hover:bg-[var(--md3-surface)] hover:border-[var(--md3-primary)]/30">
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--md3-secondary-container)] text-[var(--md3-on-secondary-container)]">
+            <span class="material-symbols-rounded">call</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[0.65rem] font-bold uppercase tracking-wider text-[var(--md3-on-surface-variant)]">Telefon</p>
+            <p class="truncate font-semibold text-[var(--md3-on-surface)]">{{ entry.phone or '-' }}</p>
+          </div>
+        </a>
+
+        {% set raw_address = (entry.address or "").strip() %}
+        {% set needs_center = raw_address and "adıyaman merkez" not in raw_address|lower %}
+        {% set display_address = raw_address ~ (", Adıyaman Merkez" if needs_center else "") if raw_address else "Adıyaman Merkez" %}
+        
+        <a href="https://www.google.com/maps/dir/?api=1&destination={{ display_address|urlencode }}" target="_blank" 
+           class="group col-span-1 flex items-center gap-3 rounded-2xl border border-[var(--md3-outline)]/20 bg-[var(--md3-surface)]/50 p-3 transition hover:bg-[var(--md3-surface)] hover:border-[var(--md3-primary)]/30 sm:col-span-1 lg:col-span-2">
+          
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--md3-tertiary-container)] text-[var(--md3-on-tertiary-container)] group-hover:scale-110 transition-transform">
+            <span class="material-symbols-rounded">location_on</span>
+          </div>
+          
+          <div class="min-w-0 flex-1">
+            <p class="text-[0.65rem] font-bold uppercase tracking-wider text-[var(--md3-on-surface-variant)]">Adres</p>
+            <p class="address-clamp text-xs font-semibold leading-tight text-[var(--md3-on-surface)] sm:text-sm sm:leading-snug" title="{{ display_address }}">
+              {{ display_address }}
+            </p>
+          </div>
+          
+          <span class="hidden shrink-0 text-[var(--md3-on-surface-variant)] opacity-50 sm:block">
+            <span class="material-symbols-rounded text-lg">open_in_new</span>
+          </span>
+        </a>
+
+      </div>
+
+      <footer class="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--md3-outline)]/10 pt-4">
+        <span class="text-[0.7rem] font-medium text-[var(--md3-on-surface-variant)]">
+          Kayıt: {{ entry.created_at.strftime('%d.%m.%y %H:%M') if entry.created_at else '---' }}
+        </span>
+        <div class="flex items-center gap-3 ml-auto">
+          <button type="button" 
+                  class="group flex h-10 w-10 items-center justify-center rounded-full border border-[var(--md3-outline)]/30 bg-transparent text-[var(--md3-on-surface-variant)] hover:border-[var(--md3-primary)] hover:text-[var(--md3-primary)] focus:outline-none"
+                  data-note-modal-open data-entry-id="{{ entry._id }}" title="Not Ekle/Görüntüle">
+            <span class="material-symbols-rounded">sticky_note_2</span>
+          </button>
+          
+          <a href="{{ url_for('montaj_end', entry_id=entry._id) }}" 
+             class="flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-5 py-2.5 text-sm font-bold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition-transform hover:scale-[1.02] active:scale-95">
+            <span>Montajı Bitir</span>
+            <span class="material-symbols-rounded text-lg">arrow_forward</span>
+          </a>
+        </div>
+      </footer>
+    </article>
+
+    <dialog class="fixed inset-0 z-50 h-full w-full bg-black/60 backdrop-blur-sm p-4 hidden items-center justify-center transition-opacity" data-note-modal="{{ entry._id }}">
+      <div class="w-full max-w-lg scale-100 transform overflow-hidden rounded-3xl bg-[var(--md3-surface)] shadow-2xl transition-all">
+        <div class="flex items-center justify-between border-b border-[var(--md3-outline)]/10 px-6 py-4 bg-[var(--md3-surface-container)]">
+          <div>
+            <h3 class="text-lg font-bold text-[var(--md3-on-surface)]">Notlar</h3>
+            <p class="text-xs text-[var(--md3-on-surface-variant)] truncate max-w-[200px]">{{ entry.full_name }}</p>
+          </div>
+          <button type="button" class="rounded-full p-2 text-[var(--md3-on-surface-variant)] hover:bg-[var(--md3-on-surface)]/5" data-note-modal-close>
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+        
+        <div class="px-6 py-4 space-y-4">
+          <div class="custom-scroll max-h-60 space-y-3 overflow-y-auto pr-2" data-note-list="{{ entry._id }}">
+            {% if notes %}
+              {% for note in notes %}
+              <div class="relative rounded-2xl bg-[var(--md3-surface-variant)]/30 p-3 text-sm">
+                <p class="font-medium text-[var(--md3-on-surface)]">{{ note.text }}</p>
+                <div class="mt-2 flex items-center justify-between text-[0.7rem] text-[var(--md3-on-surface-variant)] opacity-80">
+                  <span class="font-bold">{{ note.author or 'Bilinmiyor' }}</span>
+                  <span>
+                    {{ note.created_at.strftime('%d.%m.%Y %H:%M') if note.created_at and note.created_at.strftime else note.created_at }}
+                  </span>
+                </div>
+              </div>
+              {% endfor %}
+            {% else %}
+              <div class="flex flex-col items-center justify-center py-6 text-[var(--md3-on-surface-variant)] opacity-60">
+                <span class="material-symbols-rounded text-3xl mb-2">note_stack</span>
+                <p class="text-xs">Henüz kayıtlı not yok.</p>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="bg-[var(--md3-surface-container-low)] px-6 py-4">
+          <form class="flex gap-2" data-kurulum-note-form data-entry-id="{{ entry._id }}">
+            <input 
+              type="text" 
+              name="kurulum_note" 
+              class="w-full rounded-full border-none bg-[var(--md3-surface)] px-5 py-3 text-sm font-medium text-[var(--md3-on-surface)] shadow-inner ring-1 ring-[var(--md3-outline)]/20 focus:ring-2 focus:ring-[var(--md3-primary)] placeholder:text-[var(--md3-on-surface-variant)]/50"
+              placeholder="Yeni not yaz..." 
+              autocomplete="off"
+            >
+            <button type="submit" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--md3-primary)] text-[var(--md3-on-primary)] shadow-lg transition hover:bg-[var(--md3-primary)]/90 active:scale-95">
+              <span class="material-symbols-rounded">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-[var(--md3-outline)]/40 p-12 text-center opacity-60">
+    <div class="rounded-full bg-[var(--md3-surface-variant)] p-4">
+      <span class="material-symbols-rounded text-4xl text-[var(--md3-on-surface-variant)]">inbox</span>
+    </div>
+    <p class="text-lg font-medium text-[var(--md3-on-surface-variant)]">Şu an atanmış montaj kaydı yok.</p>
+  </div>
+  {% endif %}
+</section>
+
+<div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  
+  // --- Bugünün Tarihini Göster ---
+  const todayBadge = document.querySelector("[data-today-badge]");
+  if (todayBadge) {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, "0");
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const year = String(now.getFullYear()).slice(-2);
+    todayBadge.textContent = `Bugün ${day}.${month}.${year}`;
+  }
+  
+  // --- Yardımcı: Toast Bildirim ---
+  const createToast = (message, type = 'success') => {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    const bgClass = type === 'success' ? 'bg-green-600' : 'bg-red-600';
+    const icon = type === 'success' ? 'check_circle' : 'error';
+    
+    // pointer-events-auto ekledik ki üstüne tıklanabilsin ama container tıklanamasın
+    toast.className = `pointer-events-auto flex items-center gap-3 rounded-xl ${bgClass} px-4 py-3 text-white shadow-lg shadow-black/20 transform transition-all duration-300 translate-y-10 opacity-0`;
+    toast.innerHTML = `
+      <span class="material-symbols-rounded text-xl">${icon}</span>
+      <span class="text-sm font-semibold">${message}</span>
+    `;
+    
+    container.appendChild(toast);
+    
+    requestAnimationFrame(() => {
+      toast.classList.remove('translate-y-10', 'opacity-0');
+    });
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-2');
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  };
+
+  // --- Yardımcı: Notları Güncelle ---
+  const renderNotes = (entryId, notes = []) => {
+    const listEl = document.querySelector(`[data-note-list="${entryId}"]`);
+    const latestBox = document.querySelector(`[data-latest-note="${entryId}"]`);
+    
+    // Modal içindeki listeyi güncelle
+    if (listEl) {
+      if (!notes.length) {
+        listEl.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-6 text-[var(--md3-on-surface-variant)] opacity-60">
+            <span class="material-symbols-rounded text-3xl mb-2">note_stack</span>
+            <p class="text-xs">Henüz kayıtlı not yok.</p>
+          </div>`;
+      } else {
+        listEl.innerHTML = notes.map(note => `
+          <div class="relative rounded-2xl bg-[var(--md3-surface-variant)]/30 p-3 text-sm animate-[fadeIn_0.3s_ease-out]">
+            <p class="font-medium text-[var(--md3-on-surface)]">${note.text || ""}</p>
+            <div class="mt-2 flex items-center justify-between text-[0.7rem] text-[var(--md3-on-surface-variant)] opacity-80">
+              <span class="font-bold">${note.author || "Bilinmiyor"}</span>
+              <span>${note.created_display || "Şimdi"}</span>
+            </div>
+          </div>
+        `).join("");
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+    }
+
+    // Ana karttaki uyarı kutusunu güncelle
+    if (latestBox) {
+      if (!notes.length) {
+        latestBox.classList.add("hidden");
+      } else {
+        const latest = notes[0]; 
+        latestBox.classList.remove("hidden");
+        const textEl = latestBox.querySelector("[data-latest-note-text]");
+        const authorEl = latestBox.querySelector("[data-latest-note-author]");
+        const timeEl = latestBox.querySelector("[data-latest-note-time]");
+        
+        if (textEl) textEl.textContent = latest.text || "";
+        if (authorEl) authorEl.textContent = latest.author ? `- ${latest.author}` : "";
+        if (timeEl) timeEl.textContent = latest.created_display || "Az önce";
+      }
+    }
+  };
+
+  // --- Modal Yönetimi ---
+  const toggleModal = (entryId, show) => {
+    const modal = document.querySelector(`[data-note-modal="${entryId}"]`);
+    if (!modal) return;
+    
+    if (show) {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden"; // Arka plan scroll kilit
+      // Inputa odaklan
+      setTimeout(() => {
+        const input = modal.querySelector("input");
+        if(input) input.focus();
+      }, 100);
+    } else {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+  };
+
+  document.querySelectorAll("[data-note-modal-open]").forEach(btn => {
+    btn.addEventListener("click", () => toggleModal(btn.dataset.entryId, true));
+  });
+
+  document.querySelectorAll("[data-note-modal]").forEach(modal => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) toggleModal(modal.dataset.noteModal, false);
+    });
+    modal.querySelectorAll("[data-note-modal-close]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const parentModal = btn.closest('[data-note-modal]');
+        if(parentModal) toggleModal(parentModal.dataset.noteModal, false);
+      });
+    });
+  });
+
+  // --- Form Gönderimi ---
+  document.querySelectorAll("[data-kurulum-note-form]").forEach(form => {
+    const entryId = form.dataset.entryId;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = form.querySelector("input[name='kurulum_note']");
+      const btn = form.querySelector("button");
+      const noteText = (input?.value || "").trim();
+      
+      if (!noteText) return;
+
+      btn.disabled = true;
+      const originalIcon = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-rounded animate-spin text-sm">progress_activity</span>';
+
+      const formData = new FormData();
+      formData.append("kurulum_note", noteText);
+
+      try {
+        const response = await fetch(`/kurulum/${entryId}/note`, {
+          method: "POST",
+          headers: { "X-Requested-With": "XMLHttpRequest" },
+          body: formData,
+        });
+
+        if (!response.ok) throw new Error("Ağ hatası");
+        const data = await response.json();
+        
+        if (!data.success) throw new Error(data.message || "Hata oluştu");
+
+        input.value = "";
+        input.focus();
+        if (data.notes) renderNotes(entryId, data.notes);
+        createToast("Not kaydedildi");
+
+      } catch (err) {
+        console.error(err);
+        createToast("Hata: Not eklenemedi", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalIcon;
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

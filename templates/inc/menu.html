@@ -1,0 +1,648 @@
+<!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> -->
+<nav class="relative border-b border-[var(--md3-outline)] bg-[var(--md3-surface)] text-[var(--md3-on-surface)] shadow-sm">
+  <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+    <div class="relative flex h-20 items-center justify-center">
+      <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
+        <!-- Mobile menu button-->
+        <button type="button" data-menu-toggle="mobile-menu" aria-controls="mobile-menu" aria-expanded="false" class="relative inline-flex items-center justify-center rounded-full p-2 text-[var(--md3-on-surface-variant)] transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)] focus:outline-2 focus:-outline-offset-1 focus:outline-[var(--md3-primary)]">
+          <span class="absolute -inset-0.5"></span>
+          <span class="sr-only">Open main menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 in-aria-expanded:hidden">
+            <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 not-in-aria-expanded:hidden">
+            <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex w-full flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center justify-center rounded-full px-4 py-2 sm:px-6">
+          <span style="font-size: 38px;" class="material-symbols-rounded text-5xl text-[var(--md3-primary)] sm:text-6xl" aria-hidden="true">build</span>
+        </div>
+        <div class="hidden flex-1 items-center justify-center sm:flex">
+          {% set desktop_active = "flex items-center gap-2 rounded-full bg-[var(--md3-primary-container)] px-4 py-2 text-sm font-medium text-[var(--md3-on-primary-container)] shadow-sm transition hover:bg-[var(--md3-primary)] hover:text-[var(--md3-on-primary)]" %}
+          {% set desktop_default = "flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-[var(--md3-on-surface-variant)] transition hover:bg-[var(--md3-secondary-container)] hover:text-[var(--md3-on-secondary-container)]" %}
+          {% if request.path == '/montaj-kapama' %}
+            <div class="flex flex-wrap justify-center gap-2">
+              <a href="/" aria-current="{{ 'page' if request.path == '/' else 'false' }}" class="{{ desktop_active if request.path == '/' else desktop_default }}">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">home</span>
+                Anasayfa
+              </a>
+              {% if session.get('logged_in') %}
+              <a href="{{ url_for('logout') }}" class="{{ desktop_default }}">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">logout</span>
+                Çıkış
+              </a>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="flex flex-wrap justify-center gap-2">
+              <a href="/" aria-current="{{ 'page' if request.path == '/' else 'false' }}" class="{{ desktop_active if request.path == '/' else desktop_default }}">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">home</span>
+                Anasayfa
+              </a>
+              {% if current_user_level == 4 %}
+              <a href="/montaj-kapama" class="{{ desktop_default }}">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">handyman</span>
+                Montaj Kapama
+              </a>
+              {% endif %}
+            <a href="/musterikabul" class="{{ desktop_active if request.path.startswith('/musterikabul') else desktop_default }}">
+              <span class="material-symbols-rounded text-base" aria-hidden="true">how_to_reg</span>
+              Müşteri Kabul
+            </a>
+            <div class="relative" data-dropdown-container>
+              <button type="button" data-dropdown-toggle="montaj-dropdown-desktop" class="{{ desktop_active if request.path.startswith('/montaj') or request.path.startswith('/kurulum') else desktop_default }} cursor-pointer">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">construction</span>
+                Montaj
+                <span class="material-symbols-rounded text-base" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="montaj-dropdown-desktop" class="absolute right-0 z-20 mt-2 hidden min-w-[220px] rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-2 shadow-lg">
+                <a href="/montaj" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                  <span class="material-symbols-rounded text-base">post_add</span>
+                  Montaj Kaydı Ekle
+                </a>
+                <a href="/kurulum" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                  <span class="material-symbols-rounded text-base">format_list_bulleted</span>
+                  Kurulum Listesi
+                </a>
+              </div>
+            </div>
+            {% if current_user_level == 1 %}
+            <a href="#" class="{{ desktop_default }}">
+              <span class="material-symbols-rounded text-base" aria-hidden="true">inventory_2</span>
+              İrsaliye
+            </a>
+            {% endif %}
+            {% if session.get('logged_in') and current_user_level in [2, 3] %}
+            <button type="button" data-theme-open class="{{ desktop_default }} cursor-pointer">
+              <span class="material-symbols-rounded text-base" aria-hidden="true">brush</span>
+              Renk
+            </button>
+            {% endif %}
+            {% if current_user_level == 1 %}
+            <div class="relative" data-dropdown-container>
+              <button type="button" data-dropdown-toggle="admin-dropdown-desktop" class="{{ desktop_default }} cursor-pointer">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">widgets</span>
+                Diğer
+                <span class="material-symbols-rounded text-base" aria-hidden="true">expand_more</span>
+              </button>
+            <div id="admin-dropdown-desktop" class="absolute right-0 z-20 mt-2 hidden min-w-[200px] rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-2 shadow-lg">
+              <a href="{{ url_for('admin_panel') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                <span class="material-symbols-rounded text-base">admin_panel_settings</span>
+                Admin Paneli
+              </a>
+       
+                          <a href="#" data-calculator-open class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                <span class="material-symbols-rounded text-base">calculate</span>
+                Hesap Makinesi
+              </a>
+              <a href="{{ url_for('sms_queue') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                <span class="material-symbols-rounded text-base">sms</span>
+                SMS Sırası
+              </a>
+            </div>
+          </div>
+          {% endif %}
+            {% if session.get('logged_in') %}
+            <a href="{{ url_for('logout') }}" class="{{ desktop_default }}">
+              <span class="material-symbols-rounded text-base" aria-hidden="true">logout</span>
+              Çıkış
+            </a>
+            {% endif %}
+            </div>
+          {% endif %}
+        </div>
+        </div>
+        <div class="hidden items-center gap-4 sm:flex">
+          <button type="button" data-search-open class="flex items-center gap-2 rounded-full border border-[var(--md3-outline)]/60 px-4 py-2 text-sm font-medium text-[var(--md3-on-surface)] transition hover:border-[var(--md3-primary)] hover:text-[var(--md3-primary)]">
+            <span class="material-symbols-rounded text-base">search</span>
+            Ara
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <el-disclosure id="mobile-menu" hidden class="block sm:hidden">
+    {% set mobile_active = "flex items-center gap-2 rounded-xl bg-[var(--md3-primary-container)] px-3 py-2 text-base font-medium text-[var(--md3-on-primary-container)]" %}
+    {% set mobile_default = "flex items-center gap-2 rounded-xl px-3 py-2 text-base font-medium text-[var(--md3-on-surface-variant)] hover:bg-[var(--md3-secondary-container)] hover:text-[var(--md3-on-secondary-container)]" %}
+    <div class="space-y-2 px-4 pt-2 pb-3 text-left">
+      {% if request.path == '/montaj-kapama' %}
+        <a href="/" aria-current="{{ 'page' if request.path == '/' else 'false' }}" class="{{ mobile_active if request.path == '/' else mobile_default }}">
+          <span class="material-symbols-rounded text-base" aria-hidden="true">home</span>
+          Anasayfa
+        </a>
+        {% if session.get('logged_in') %}
+        <a href="{{ url_for('logout') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-base font-semibold text-[var(--md3-on-error-container)] hover:bg-[var(--md3-error-container)] hover:text-[var(--md3-on-error-container)]">
+          <span class="material-symbols-rounded text-base" aria-hidden="true">logout</span>
+          Çıkış Yap
+        </a>
+        {% endif %}
+      {% else %}
+      <a href="/" aria-current="{{ 'page' if request.path == '/' else 'false' }}" class="{{ mobile_active if request.path == '/' else mobile_default }}">
+        <span class="material-symbols-rounded text-base" aria-hidden="true">home</span>
+        Anasayfa
+      </a>
+      {% if current_user_level == 4 %}
+      <a href="/montaj-kapama" class="{{ mobile_default }}">
+        <span class="material-symbols-rounded text-base" aria-hidden="true">handyman</span>
+        Montaj Kapama
+      </a>
+      {% endif %}
+      <a href="/musterikabul" class="{{ mobile_active if request.path.startswith('/musterikabul') else mobile_default }}">
+        <span class="material-symbols-rounded text-base" aria-hidden="true">how_to_reg</span>
+        Müşteri Kabul
+      </a>
+          <div class="rounded-xl border border-[var(--md3-outline)]/30 px-2 py-2">
+            <button type="button" data-dropdown-toggle="montaj-dropdown-mobile" class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-base font-medium text-[var(--md3-on-surface)]">
+              <span class="flex items-center gap-2">
+                <span class="material-symbols-rounded text-base">construction</span>
+                Montaj
+              </span>
+              <span class="material-symbols-rounded text-base">expand_more</span>
+            </button>
+            <div id="montaj-dropdown-mobile" class="mt-2 hidden flex-col gap-2 rounded-xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-2">
+              <a href="/montaj" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                <span class="material-symbols-rounded text-base">post_add</span>
+                Montaj Kaydı Ekle
+              </a>
+              <a href="/kurulum" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                <span class="material-symbols-rounded text-base">format_list_bulleted</span>
+                Kurulum Listesi
+              </a>
+            </div>
+          </div>
+      {% if current_user_level == 1 %}
+      <a href="#" class="{{ mobile_default }}">
+        <span class="material-symbols-rounded text-base" aria-hidden="true">inventory_2</span>
+        İrsaliye
+      </a>
+      {% endif %}
+      {% if session.get('logged_in') and current_user_level in [2, 3] %}
+      <button type="button" data-theme-open class="{{ mobile_default }}">
+        <span class="material-symbols-rounded text-base" aria-hidden="true">brush</span>
+        Renk
+      </button>
+      {% endif %}
+      {% if current_user_level == 1 %}
+      <div class="rounded-xl border border-[var(--md3-outline)]/30 px-2 py-2">
+        <button type="button" data-dropdown-toggle="admin-dropdown-mobile" class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-base font-medium text-[var(--md3-on-surface)]">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-rounded text-base">widgets</span>
+            Diğer
+          </span>
+          <span class="material-symbols-rounded text-base">expand_more</span>
+        </button>
+          <div id="admin-dropdown-mobile" class="mt-2 hidden flex-col gap-2 rounded-xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-2">
+            <a href="{{ url_for('admin_panel') }}" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+              <span class="material-symbols-rounded text-base">admin_panel_settings</span>
+              Admin Paneli
+            </a>
+            <a href="#" data-calculator-open class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+              <span class="material-symbols-rounded text-base">calculate</span>
+              <span class="font-semibold">Hesap Makinası</span>
+            </a>
+            <a href="{{ url_for('sms_queue') }}" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+              <span class="material-symbols-rounded text-base">sms</span>
+              <span class="font-semibold">SMS Sırası</span>
+            </a>
+          </div>
+      </div>
+      {% endif %}
+      <button type="button" data-search-open class="flex w-full items-center gap-2 rounded-xl border border-[var(--md3-outline)]/50 px-3 py-2 text-base font-medium text-[var(--md3-on-surface)]">
+        <span class="material-symbols-rounded text-base">search</span>
+        Arama
+      </button>
+      {% if session.get('logged_in') %}
+      <a href="{{ url_for('logout') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-base font-semibold text-[var(--md3-on-error-container)] hover:bg-[var(--md3-error-container)] hover:text-[var(--md3-on-error-container)]">
+        <span class="material-symbols-rounded text-base" aria-hidden="true">logout</span>
+        Çıkış Yap
+      </a>
+      {% endif %}
+      {% endif %}
+    </div>
+  </el-disclosure>
+</nav>
+<div id="search-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/65 backdrop-blur-md">
+  <div class="mx-auto my-8 w-[min(1100px,92vw)] rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] p-6 text-[var(--md3-on-surface)] shadow-2xl">
+    <div class="flex items-center justify-between border-b border-[var(--md3-outline)]/40 pb-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Hızlı Arama</p>
+        <h2 class="text-2xl font-semibold">Servis kaydı bul</h2>
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">Yazmaya başladığınız anda sonuçlar listelenir.</p>
+      </div>
+      <button type="button" data-search-close class="inline-flex size-11 items-center justify-center rounded-full text-[var(--md3-on-surface-variant)] hover:bg-[var(--md3-secondary-container)] hover:text-[var(--md3-on-secondary-container)]">
+        <span class="material-symbols-rounded text-xl">close</span>
+      </button>
+    </div>
+    <div class="mt-4 space-y-3">
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        <span>Ad, telefon veya kayıt numarası</span>
+        <input id="global-search-input" type="text" class="rounded-3xl border border-[var(--md3-outline)]/60 bg-transparent px-5 py-4 text-base text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Örn: Ayşe Yılmaz, +90 5XX, TF-1024">
+      </label>
+      <p class="text-xs text-[var(--md3-on-surface-variant)]">Türkçe karakterler otomatik normalize edilir.</p>
+      <div id="search-results" class="max-h-[60vh] space-y-2 overflow-y-auto rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-3">
+        <div id="search-empty-state" class="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--md3-outline)]/40 px-6 py-8 text-center text-sm text-[var(--md3-on-surface-variant)]">
+          <span class="material-symbols-rounded text-3xl text-[var(--md3-primary)]/80">travel_explore</span>
+          <p>Sonuçlar burada görüntülenecek.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="theme-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/65 backdrop-blur-md">
+  <div class="mx-auto my-8 w-[min(1000px,92vw)] rounded-3xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-6 text-[var(--md3-on-surface)] shadow-2xl">
+    <div class="flex items-center justify-between border-b border-[var(--md3-outline)]/30 pb-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Renk Ayarları</p>
+        <h2 class="text-2xl font-semibold">Tema Seç</h2>
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">Tüm kullanıcılar kendi renk temalarını özelleştirebilir.</p>
+      </div>
+      <button type="button" data-theme-close class="inline-flex size-11 items-center justify-center rounded-full text-[var(--md3-on-surface-variant)] hover:bg-[var(--md3-secondary-container)] hover:text-[var(--md3-on-secondary-container)]">
+        <span class="material-symbols-rounded text-xl">close</span>
+      </button>
+    </div>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {% for theme in theme_choices %}
+      <button type="button" data-theme-option="{{ theme.code }}" class="flex w-full items-center gap-3 rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] px-4 py-3 text-left transition hover:border-[var(--md3-primary)] hover:bg-[var(--md3-primary-container)]/20">
+        <span class="inline-flex size-12 items-center justify-center rounded-2xl text-xl font-semibold text-white" style="background-image: linear-gradient(135deg, {{ theme.preview }}, #ffffff10); background-color: {{ theme.preview }};">🎨</span>
+        <div class="flex-1">
+          <p class="text-sm font-semibold text-[var(--md3-on-surface)]">{{ theme.label }}</p>
+          <p class="text-xs text-[var(--md3-on-surface-variant)]">{{ theme.description }}</p>
+        </div>
+        <span class="material-symbols-rounded text-lg text-[var(--md3-primary)] hidden" data-theme-selected>check_circle</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<div id="calculator-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/70 backdrop-blur-md">
+  <div class="mx-auto my-10 w-[min(700px,92vw)] rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] p-6 text-[var(--md3-on-surface)] shadow-2xl">
+    <div class="flex items-center justify-between border-b border-[var(--md3-outline)]/30 pb-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Hesap Makinesi</p>
+        <h2 class="text-2xl font-semibold">Servis Fiyatı Hesapla</h2>
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">KDV dahil fiyatı gir, sistem senin için net fiyatı ve kar payını hesaplasın.</p>
+      </div>
+      <button type="button" data-calculator-close class="inline-flex size-11 items-center justify-center rounded-full text-[var(--md3-on-surface-variant)] hover:bg-[var(--md3-secondary-container)] hover:text-[var(--md3-on-secondary-container)]">
+        <span class="material-symbols-rounded text-xl">close</span>
+      </button>
+    </div>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        Ürün Fiyatı (KDV dahil)
+        <input type="number" id="calc-product-price" min="0" step="0.01" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Örn: 2500">
+      </label>
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        KDV Oranı (%)
+        <input type="number" id="calc-kdv-rate" value="20" min="0" step="0.1" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+      </label>
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        İşçilik Ücreti
+        <input type="number" id="calc-labor" min="0" step="0.01" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" placeholder="Örn: 300">
+      </label>
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        Kar Oranı (%)
+        <input type="number" id="calc-profit-rate" value="25" min="0" step="0.1" class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+      </label>
+    </div>
+    <div class="mt-5 flex items-center gap-3">
+      <button type="button" id="calc-calc-btn" class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-5 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/30 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]">
+        <span class="material-symbols-rounded text-base">calculate</span>
+        Hesapla
+      </button>
+      <span id="calc-error" class="text-sm text-[var(--md3-error)]"></span>
+    </div>
+    <div id="calc-results" class="mt-5 rounded-3xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] px-5 py-4 text-sm text-[var(--md3-on-surface)] hidden">
+      <h3 class="mb-2 text-base font-semibold">Sonuç Özeti</h3>
+      <ul class="space-y-1 text-[var(--md3-on-surface-variant)]">
+        <li>Net Ürün Fiyatı (KDV hariç): <span id="calc-net-price" class="font-semibold text-[var(--md3-on-surface)]"></span></li>
+        <li>KDV Tutarı: <span id="calc-kdv-amount" class="font-semibold text-[var(--md3-on-surface)]"></span></li>
+        <li>%25 Kar Eklenmiş Fiyat: <span id="calc-profit-price" class="font-semibold text-[var(--md3-on-surface)]"></span></li>
+        <li>İşçilik Hariç Ara Toplam: <span id="calc-subtotal" class="font-semibold text-[var(--md3-on-surface)]"></span></li>
+        <li>Son KDV Tutarı: <span id="calc-final-kdv" class="font-semibold text-[var(--md3-on-surface)]"></span></li>
+      </ul>
+      <p class="mt-4 text-lg font-semibold text-[var(--md3-primary)]">KDV Dahil Satış Fiyatı: <span id="calc-final-total"></span></p>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const body = document.body;
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const menuToggleBtn = document.querySelector("[data-menu-toggle]");
+    const mobileMenuId = menuToggleBtn?.getAttribute("data-menu-toggle");
+    const mobileMenu = mobileMenuId ? document.getElementById(mobileMenuId) : null;
+
+    const applyTheme = () => {
+      if (mediaQuery.matches) {
+        body.classList.add("dark");
+      } else {
+        body.classList.remove("dark");
+      }
+    };
+
+    const toggleMobileMenu = () => {
+      if (!mobileMenu || !menuToggleBtn) return;
+      const isHidden = mobileMenu.hasAttribute("hidden");
+      if (isHidden) {
+        mobileMenu.removeAttribute("hidden");
+      } else {
+        mobileMenu.setAttribute("hidden", "");
+      }
+      menuToggleBtn.setAttribute("aria-expanded", String(isHidden));
+    };
+
+    const searchModal = document.getElementById("search-modal");
+    const openButtons = document.querySelectorAll("[data-search-open]");
+    const closeButton = document.querySelector("[data-search-close]");
+    const searchInput = document.getElementById("global-search-input");
+    const resultsContainer = document.getElementById("search-results");
+    const emptyState = document.getElementById("search-empty-state");
+    let searchAbortController = null;
+    let searchTimer = null;
+
+    const clearResults = () => {
+      if (resultsContainer && emptyState) {
+        resultsContainer.innerHTML = "";
+        resultsContainer.appendChild(emptyState);
+        emptyState.classList.remove("hidden");
+      }
+    };
+
+    const renderResults = (items) => {
+      if (!resultsContainer) return;
+      resultsContainer.innerHTML = "";
+      if (!items.length) {
+        if (emptyState) {
+          emptyState.classList.remove("hidden");
+          resultsContainer.appendChild(emptyState);
+        }
+        return;
+      }
+      if (emptyState) {
+        emptyState.classList.add("hidden");
+      }
+      items.forEach((item) => {
+        const link = document.createElement("a");
+        link.href = `/liste/${item.id}/edit`;
+        link.className = "flex flex-col gap-1 rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] px-4 py-3 transition hover:border-[var(--md3-primary)] hover:bg-[var(--md3-primary-container)]/20";
+        link.innerHTML = `
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-semibold text-[var(--md3-on-surface)]">${item.full_name || 'İsimsiz'}</p>
+            <span class="text-xs font-semibold text-[var(--md3-on-surface-variant)]">${item.status_title || ''}</span>
+          </div>
+          <p class="text-xs text-[var(--md3-on-surface-variant)]">${item.phone || ''} • ${item.brand_model || ''}</p>
+          ${item.repair_ticket_no ? `<p class="text-xs text-[var(--md3-on-surface-variant)]">Fiş No: ${item.repair_ticket_no}</p>` : ''}
+        `;
+        resultsContainer.appendChild(link);
+      });
+    };
+
+    const performSearch = (term) => {
+      if (!searchModal || !resultsContainer) return;
+      if (searchAbortController) {
+        searchAbortController.abort();
+      }
+      if (!term.trim()) {
+        clearResults();
+        return;
+      }
+      searchAbortController = new AbortController();
+      fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: searchAbortController.signal })
+        .then((response) => response.ok ? response.json() : { results: [] })
+        .then((data) => {
+          renderResults(data.results || []);
+        })
+        .catch((error) => {
+          if (error.name !== "AbortError") {
+            console.warn("Search failed", error);
+          }
+        });
+    };
+
+    const handleInput = (event) => {
+      const value = event.target.value;
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+      }
+      searchTimer = setTimeout(() => performSearch(value), 200);
+    };
+
+    const toggleSearchModal = (show) => {
+      if (!searchModal) return;
+      if (show) {
+        searchModal.classList.remove("hidden");
+        searchModal.classList.add("block");
+        document.body.classList.add("overflow-hidden");
+        setTimeout(() => searchInput?.focus(), 50);
+      } else {
+        searchModal.classList.remove("block");
+        searchModal.classList.add("hidden");
+        document.body.classList.remove("overflow-hidden");
+        if (searchInput) {
+          searchInput.value = "";
+        }
+        if (searchAbortController) {
+          searchAbortController.abort();
+          searchAbortController = null;
+        }
+        clearResults();
+      }
+    };
+
+    openButtons.forEach((btn) => btn.addEventListener("click", () => toggleSearchModal(true)));
+    closeButton?.addEventListener("click", () => toggleSearchModal(false));
+    searchModal?.addEventListener("click", (event) => {
+      if (event.target === searchModal) {
+        toggleSearchModal(false);
+      }
+    });
+    searchInput?.addEventListener("input", handleInput);
+
+    const themeModal = document.getElementById("theme-modal");
+    const themeOpenButtons = document.querySelectorAll("[data-theme-open]");
+    const themeCloseButton = themeModal?.querySelector("[data-theme-close]");
+    const themeOptionButtons = themeModal?.querySelectorAll("[data-theme-option]");
+    const calculatorModal = document.getElementById("calculator-modal");
+    const calculatorOpenButtons = document.querySelectorAll("[data-calculator-open]");
+    const calculatorCloseButton = calculatorModal?.querySelector("[data-calculator-close]");
+    const calcPriceInput = document.getElementById("calc-product-price");
+    const calcKdvInput = document.getElementById("calc-kdv-rate");
+    const calcLaborInput = document.getElementById("calc-labor");
+    const calcProfitInput = document.getElementById("calc-profit-rate");
+    const calcBtn = document.getElementById("calc-calc-btn");
+    const calcError = document.getElementById("calc-error");
+    const calcResults = document.getElementById("calc-results");
+    const calcNetPrice = document.getElementById("calc-net-price");
+    const calcKdvAmount = document.getElementById("calc-kdv-amount");
+    const calcProfitPrice = document.getElementById("calc-profit-price");
+    const calcSubtotal = document.getElementById("calc-subtotal");
+    const calcFinalKdv = document.getElementById("calc-final-kdv");
+    const calcFinalTotal = document.getElementById("calc-final-total");
+
+    const setThemeSelectionUI = (themeCode) => {
+      themeOptionButtons?.forEach((btn) => {
+        const icon = btn.querySelector("[data-theme-selected]");
+        if (btn.dataset.themeOption === themeCode) {
+          btn.classList.add("border-[var(--md3-primary)]", "bg-[var(--md3-primary-container)]/20");
+          icon?.classList.remove("hidden");
+        } else {
+          btn.classList.remove("border-[var(--md3-primary)]", "bg-[var(--md3-primary-container)]/20");
+          icon?.classList.add("hidden");
+        }
+      });
+    };
+
+    const applyThemeClass = (themeCode) => {
+      const previous = body.dataset.theme;
+      if (previous) {
+        body.classList.remove(previous);
+      }
+      body.classList.add(themeCode);
+      body.dataset.theme = themeCode;
+    };
+
+    const toggleThemeModal = (show) => {
+      if (!themeModal) return;
+      if (show) {
+        themeModal.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+        setThemeSelectionUI(document.body.dataset.theme || "{{ current_theme_class }}");
+      } else {
+        themeModal.classList.add("hidden");
+        document.body.classList.remove("overflow-hidden");
+      }
+    };
+
+    const updateThemeRequest = (themeCode) => {
+      fetch("/settings/theme", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ theme: themeCode }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            applyThemeClass(data.theme);
+            setThemeSelectionUI(data.theme);
+          }
+        })
+        .catch((error) => console.warn("Tema değiştirilemedi", error));
+    };
+
+    themeOpenButtons.forEach((btn) =>
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        toggleThemeModal(true);
+      })
+    );
+    themeCloseButton?.addEventListener("click", () => toggleThemeModal(false));
+    themeModal?.addEventListener("click", (event) => {
+      if (event.target === themeModal) {
+        toggleThemeModal(false);
+      }
+    });
+    themeOptionButtons?.forEach((btn) =>
+      btn.addEventListener("click", () => updateThemeRequest(btn.dataset.themeOption))
+    );
+
+    const toggleCalculatorModal = (show) => {
+      if (!calculatorModal) return;
+      if (show) {
+        calculatorModal.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+        calcError.textContent = "";
+        calcResults?.classList.add("hidden");
+        setTimeout(() => calcPriceInput?.focus(), 50);
+      } else {
+        calculatorModal.classList.add("hidden");
+        document.body.classList.remove("overflow-hidden");
+      }
+    };
+
+    calculatorOpenButtons.forEach((btn) =>
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        toggleCalculatorModal(true);
+      })
+    );
+    calculatorCloseButton?.addEventListener("click", () => toggleCalculatorModal(false));
+    calculatorModal?.addEventListener("click", (event) => {
+      if (event.target === calculatorModal) {
+        toggleCalculatorModal(false);
+      }
+    });
+
+    const formatCurrency = (value) =>
+      new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(value);
+
+    const calculateQuote = () => {
+      const price = parseFloat(calcPriceInput?.value || "0");
+      const kdvRate = parseFloat(calcKdvInput?.value || "0");
+      const labor = parseFloat(calcLaborInput?.value || "0");
+      const profitRate = parseFloat(calcProfitInput?.value || "0");
+
+      if (!price || price <= 0) {
+        calcError.textContent = "Ürün fiyatını girin.";
+        calcResults?.classList.add("hidden");
+        return;
+      }
+
+      const kdvMultiplier = 1 + kdvRate / 100;
+      const netPrice = price / kdvMultiplier;
+      const kdvAmount = price - netPrice;
+      const profitPrice = netPrice * (1 + profitRate / 100);
+      const subtotal = profitPrice + (labor || 0);
+      const finalTotal = subtotal * kdvMultiplier;
+      const finalKdv = finalTotal - subtotal;
+
+      calcError.textContent = "";
+      if (calcResults) {
+        calcNetPrice.textContent = formatCurrency(netPrice);
+        calcKdvAmount.textContent = formatCurrency(kdvAmount);
+        calcProfitPrice.textContent = formatCurrency(profitPrice);
+        calcSubtotal.textContent = formatCurrency(subtotal);
+        calcFinalKdv.textContent = formatCurrency(finalKdv);
+        calcFinalTotal.textContent = formatCurrency(finalTotal);
+        calcResults.classList.remove("hidden");
+      }
+    };
+
+    calcBtn?.addEventListener("click", calculateQuote);
+
+    const dropdownButtons = document.querySelectorAll("[data-dropdown-toggle]");
+    const dropdownMenus = {};
+    dropdownButtons.forEach((btn) => {
+      const targetId = btn.getAttribute("data-dropdown-toggle");
+      if (!targetId) return;
+      const menu = document.getElementById(targetId);
+      if (!menu) return;
+      dropdownMenus[targetId] = menu;
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        Object.entries(dropdownMenus).forEach(([id, element]) => {
+          if (id !== targetId) {
+            element.classList.add("hidden");
+          }
+        });
+        menu.classList.toggle("hidden");
+      });
+      menu.addEventListener("click", (event) => event.stopPropagation());
+    });
+    document.addEventListener("click", () => {
+      Object.values(dropdownMenus).forEach((menu) => menu.classList.add("hidden"));
+    });
+
+    menuToggleBtn?.addEventListener("click", toggleMobileMenu);
+
+    applyTheme();
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener("change", applyTheme);
+    } else if (mediaQuery.addListener) {
+      mediaQuery.addListener(applyTheme);
+    }
+  });
+</script>
