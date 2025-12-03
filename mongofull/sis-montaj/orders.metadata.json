@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"job_no":{"$numberInt":"1"}},"name":"job_no_1","unique":true},{"v":{"$numberInt":"2"},"key":{"created_at":{"$numberInt":"-1"}},"name":"created_at_-1"}],"uuid":"007ac50536db4f07a44c11eb4ec1ef59","collectionName":"orders","type":"collection"}

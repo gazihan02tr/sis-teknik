@@ -19141,3 +19141,26 @@ jinja2.exceptions.UndefinedError: 'installed_counter' is undefined
 [2025-12-03 11:20:49 +0300] [200207] [INFO] Booting worker with pid: 200207
 [2025-12-03 11:20:49 +0300] [200208] [INFO] Booting worker with pid: 200208
 [2025-12-03 11:20:49 +0300] [200215] [INFO] Booting worker with pid: 200215
+[2025-12-03 15:37:37 +0300] [200200] [INFO] Worker exiting (pid: 200200)
+[2025-12-03 15:37:37 +0300] [200202] [INFO] Worker exiting (pid: 200202)
+[2025-12-03 15:37:37 +0300] [200199] [INFO] Handling signal: term
+[2025-12-03 15:37:37 +0300] [200203] [INFO] Worker exiting (pid: 200203)
+[2025-12-03 15:37:37 +0300] [200205] [INFO] Worker exiting (pid: 200205)
+[2025-12-03 15:37:37 +0300] [200206] [INFO] Worker exiting (pid: 200206)
+[2025-12-03 15:37:37 +0300] [200207] [INFO] Worker exiting (pid: 200207)
+[2025-12-03 15:37:37 +0300] [200208] [INFO] Worker exiting (pid: 200208)
+[2025-12-03 15:37:37 +0300] [200215] [INFO] Worker exiting (pid: 200215)
+[2025-12-03 15:37:37 +0300] [200204] [INFO] Worker exiting (pid: 200204)
+[2025-12-03 15:37:37 +0300] [200199] [INFO] Shutting down: Master
+[2025-12-03 15:37:37 +0300] [206768] [INFO] Starting gunicorn 23.0.0
+[2025-12-03 15:37:37 +0300] [206768] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (206768)
+[2025-12-03 15:37:37 +0300] [206768] [INFO] Using worker: sync
+[2025-12-03 15:37:37 +0300] [206769] [INFO] Booting worker with pid: 206769
+[2025-12-03 15:37:37 +0300] [206770] [INFO] Booting worker with pid: 206770
+[2025-12-03 15:37:37 +0300] [206771] [INFO] Booting worker with pid: 206771
+[2025-12-03 15:37:38 +0300] [206772] [INFO] Booting worker with pid: 206772
+[2025-12-03 15:37:38 +0300] [206773] [INFO] Booting worker with pid: 206773
+[2025-12-03 15:37:38 +0300] [206774] [INFO] Booting worker with pid: 206774
+[2025-12-03 15:37:38 +0300] [206775] [INFO] Booting worker with pid: 206775
+[2025-12-03 15:37:38 +0300] [206776] [INFO] Booting worker with pid: 206776
+[2025-12-03 15:37:38 +0300] [206777] [INFO] Booting worker with pid: 206777
