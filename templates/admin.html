@@ -35,6 +35,15 @@
                 <p class="text-sm text-[var(--md3-on-surface-variant)]">Teknisyen atamaları ve montaj ekiplerini buradan takip edin.</p>
             </div>
         </a>
+        <a href="{{ url_for('admin_irsaliye_adresleri') }}" class="group flex flex-col gap-3 rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-5 py-6 shadow-lg shadow-[var(--md3-primary)]/10 transition hover:border-[var(--md3-primary)] hover:-translate-y-1">
+            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-[var(--md3-primary-container)] text-[var(--md3-on-primary-container)]">
+                <span class="material-symbols-rounded text-2xl">location_home</span>
+            </span>
+            <div>
+                <h2 class="text-lg font-semibold text-[var(--md3-on-surface)]">İrsaliye Adresleri</h2>
+                <p class="text-sm text-[var(--md3-on-surface-variant)]">İrsaliye formunda çıkacak adres seçeneklerini tanımlayın.</p>
+            </div>
+        </a>
     </div>
 </section>
 {% endblock %}

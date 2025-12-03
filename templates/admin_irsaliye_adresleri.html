@@ -1,0 +1,124 @@
+{% extends "inc/base.html" %}
+{% block title %}İrsaliye Adresleri Tanımlama{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-10">
+  <div class="mb-6 text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Yönetim</p>
+    <h1 class="text-3xl font-semibold text-[var(--md3-on-surface)]">İrsaliye Adresleri Tanımlama</h1>
+    <p class="text-sm text-[var(--md3-on-surface-variant)]">İrsaliye formunda seçenek olarak kullanılacak adresleri ekleyin ya da silin.</p>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
+      <div class="border-b border-[var(--md3-outline)]/40 px-5 py-4">
+        <p class="text-sm font-semibold text-[var(--md3-on-surface)]">Yeni Adres Ekle</p>
+        <p class="text-xs text-[var(--md3-on-surface-variant)]">Şirket bilgilerini doldurun, adres listesine eklensin.</p>
+      </div>
+      {% if error %}
+      <div class="mx-5 mt-4 rounded-2xl border border-[var(--md3-error)]/60 bg-[var(--md3-error-container)]/30 px-4 py-3 text-sm text-[var(--md3-on-error-container)]">
+        {{ error }}
+      </div>
+      {% endif %}
+      {% if message %}
+      <div class="mx-5 mt-4 rounded-2xl border border-[var(--md3-secondary)]/60 bg-[var(--md3-secondary-container)]/50 px-4 py-3 text-sm text-[var(--md3-on-secondary-container)]">
+        {{ message }}
+      </div>
+      {% endif %}
+      <form method="post" action="{{ url_for('admin_irsaliye_adresleri') }}" class="space-y-4 px-5 py-5">
+        <input type="hidden" name="action" value="add" />
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Şirket Adı
+          <input
+            type="text"
+            name="company_name"
+            value="{{ form_values.get('company_name') }}"
+            required
+            class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+            placeholder="Örn: SIS Teknik Elektronik"
+          >
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Şirket Adresi
+          <textarea
+            name="company_address"
+            rows="3"
+            required
+            class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+            placeholder="Adres bilgisi"
+          >{{ form_values.get('company_address') }}</textarea>
+        </label>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+            Vergi Dairesi
+            <input
+              type="text"
+              name="tax_office"
+              value="{{ form_values.get('tax_office') }}"
+              class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+              placeholder="Örn: Şahinbey VD"
+            >
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+            Vergi No
+            <input
+              type="text"
+              name="tax_no"
+              value="{{ form_values.get('tax_no') }}"
+              class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+              placeholder="Örn: 1234567890"
+            >
+          </label>
+        </div>
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 rounded-3xl bg-[var(--md3-primary)] px-5 py-3 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/25 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]"
+          >
+            <span class="material-symbols-rounded text-base">add_circle</span>
+            Adres Ekle
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
+      <div class="border-b border-[var(--md3-outline)]/40 px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-semibold text-[var(--md3-on-surface)]">Kayıtlı Adresler</p>
+          <p class="text-xs text-[var(--md3-on-surface-variant)]">İrsaliye formunda listelenen mevcut adresler.</p>
+        </div>
+        <span class="rounded-full bg-[var(--md3-primary-container)] px-3 py-1 text-xs font-semibold text-[var(--md3-on-primary-container)]">{{ addresses|length }}</span>
+      </div>
+      <div class="divide-y divide-[var(--md3-outline)]/40">
+        {% if not addresses %}
+        <div class="px-5 py-6 text-sm text-[var(--md3-on-surface-variant)]">
+          Henüz adres eklenmemiş. Soldaki formdan ekleyin.
+        </div>
+        {% else %}
+          {% for adres in addresses %}
+          <div class="flex flex-col gap-2 px-5 py-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-[var(--md3-on-surface)]">{{ adres.company_name or 'Şirket' }}</p>
+                <p class="text-sm text-[var(--md3-on-surface-variant)] whitespace-pre-line">{{ adres.company_address }}</p>
+                <p class="text-xs text-[var(--md3-on-surface-variant)]">
+                  {{ adres.tax_office or 'Vergi Dairesi yok' }}{% if adres.tax_no %} / {{ adres.tax_no }}{% endif %}
+                </p>
+              </div>
+              <form method="post" action="{{ url_for('admin_irsaliye_adresleri') }}">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="delete_id" value="{{ adres.id }}">
+                <button type="submit" class="inline-flex items-center gap-1 rounded-full bg-[var(--md3-error-container)]/30 px-3 py-2 text-xs font-semibold text-[var(--md3-on-error-container)] hover:bg-[var(--md3-error-container)]/50">
+                  <span class="material-symbols-rounded text-base">delete</span>
+                  Sil
+                </button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

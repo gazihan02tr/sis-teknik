@@ -1,0 +1,119 @@
+{% extends "inc/base.html" %}
+{% block title %}İrsaliye Oluştur{% endblock %}
+{% block content %}
+<style>
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+</style>
+<section class="mx-auto max-w-4xl px-4 py-8">
+  <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
+    <div class="border-b border-[var(--md3-outline)]/40 px-6 py-4">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.35em] text-[var(--md3-on-surface-variant)]">İrsaliye</p>
+          <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">İrsaliye Oluştur</h1>
+          <p class="text-sm text-[var(--md3-on-surface-variant)]">İrsaliye numarası, malzeme ve adres bilgilerini eksiksiz doldurun.</p>
+        </div>
+        <span class="rounded-2xl border border-[var(--md3-outline)]/50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">
+          Yeni Kayıt
+        </span>
+      </div>
+    </div>
+    {% if submitted %}
+    <div class="mx-6 mt-4 rounded-2xl border border-[var(--md3-secondary)]/60 bg-[var(--md3-secondary-container)]/60 px-4 py-3 text-sm text-[var(--md3-on-secondary-container)]">
+      Form bilgileri alındı. Kaydetmeden önce içeriği kontrol edebilirsiniz.
+    </div>
+    {% endif %}
+    <form method="post" action="{{ url_for('irsaliye_olustur') }}" class="space-y-6 px-6 py-6">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          İrsaliye No
+          <input
+            type="text"
+            name="irsaliye_no"
+            value="{{ form_values.get('irsaliye_no') }}"
+            class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+            placeholder="Örn: IRS-2024-001"
+            required
+          >
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Adet
+          <input
+            type="number"
+            name="adet"
+            value="{{ form_values.get('adet') }}"
+            min="1"
+            class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+            placeholder="Örn: 10"
+            required
+          >
+        </label>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Malzeme Bilgisi
+          <input
+            type="text"
+            name="malzeme_bilgisi"
+            value="{{ form_values.get('malzeme_bilgisi') }}"
+            class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+            placeholder="Örn: Duvar askı aparatı"
+            required
+          >
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Seri No
+          <input
+            type="text"
+            name="seri_no"
+            value="{{ form_values.get('seri_no') }}"
+            class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+            placeholder="Örn: SN123456789"
+          >
+        </label>
+      </div>
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        Adresler
+        <select
+          name="adres"
+          class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+          {% if address_options %}required{% else %}disabled{% endif %}
+        >
+          <option value="" disabled {% if not form_values.get('adres') %}selected{% endif %}>Adres seçin</option>
+          {% for adres in address_options %}
+          <option value="{{ adres.id }}" {% if form_values.get('adres') == adres.id %}selected{% endif %}>
+            {{ adres.company_name or 'Şirket' }}
+          </option>
+          {% endfor %}
+        </select>
+        {% if not address_options %}
+        <span class="text-xs text-[var(--md3-on-surface-variant)]">Adres tanımlı değil. Admin &gt; İrsaliye Adresleri Tanımlama bölümünden ekleyin.</span>
+        {% endif %}
+      </label>
+      <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+        Açıklama
+        <textarea
+          name="aciklama"
+          rows="4"
+          class="rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
+          placeholder="Ek bilgileri yazın"
+        >{{ form_values.get('aciklama') }}</textarea>
+      </label>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="submit"
+          class="inline-flex items-center gap-2 rounded-3xl bg-[var(--md3-primary)] px-5 py-3 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/25 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]"
+        >
+          <span class="material-symbols-rounded text-base">inventory_2</span>
+          İrsaliyeyi Kaydet
+        </button>
+      </div>
+    </form>
+  </div>
+
+</section>
+{% endblock %}

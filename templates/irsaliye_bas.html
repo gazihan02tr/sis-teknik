@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>İrsaliye Yazdır</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 10mm 15mm 10mm;
+    }
+    body {
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      height: 100%;
+    }
+    @media screen {
+      .irsaliye_yazdir {
+        width: 190mm;
+        font-family: Tahoma, sans-serif;
+        font-size: 12px;
+        padding-top: 12mm;
+        padding-right: 8mm;
+        padding-bottom: 12mm;
+        padding-left: 10mm;
+        color: #000;
+        box-sizing: border-box;
+      }
+    }
+    @media print {
+      body { margin: 0; padding: 0; }
+      .irsaliye_yazdir {
+        width: 190mm;
+        font-family: Tahoma, sans-serif;
+        font-size: 12px;
+        padding-top: 30%;
+        padding-right: 8mm;
+        padding-bottom: 12mm;
+        padding-left: 10mm;
+        color: #000;
+        box-sizing: border-box;
+      }
+      .no-print { display: none !important; }
+    }
+    .style1 { width: 48px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; vertical-align: top; padding: 4px 6px 4px 0; }
+    footer { margin-top: 12mm; }
+    .yazdir { display: none; }
+  </style>
+</head>
+<body>
+  <div class="irsaliye_yazdir">
+    <div style="margin-bottom: 10px;">
+      <strong>Sevk Adresi</strong><br />
+      {{ irsaliye.adres.company_name or '-' }}<br />
+      {{ (irsaliye.adres.company_address or '') | replace('\n','<br />') | safe }}<br />
+      Vergi Daire / No : {{ irsaliye.adres.tax_office or '-' }} / {{ irsaliye.adres.tax_no or '-' }}
+    </div>
+    <div style="margin-bottom: 10px; line-height: 1.5;">
+      <div><strong>İrsaliye No :</strong> {{ irsaliye.irsaliye_no or '-' }}</div>
+      <div><strong>Tanzim Tarihi / Fiili Sevk Tarihi :</strong> {{ irsaliye.created_at or '-' }} / {{ irsaliye.created_at or '-' }}</div>
+    </div>
+    <br /><br />
+    <table style="margin-top: 4px;">
+      <thead>
+        <tr>
+          <th style="width: 50px;">Adet</th>
+          <th style="width: 200px;">Malzeme Bilgisi</th>
+          <th style="width: 300px;">Açıklama</th>
+          <th style="width: 175px;">Seri No</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="style1">{{ irsaliye.adet or '-' }}</td>
+          <td>{{ irsaliye.malzeme_bilgisi or '-' }}</td>
+          <td>{{ irsaliye.aciklama or '-' }}</td>
+          <td>{{ irsaliye.seri_no or '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="padding-top: 40px;">
+      *ONARIMA TABİ OLAN/OLMAYAN ÜRÜNDÜR. BEDELİ TAHSİL EDİLMEYECEKTİR.
+    </div>
+    <footer class="no-print">
+      <input type="submit" value="Yazdır" onclick="window.print(); return false;" class="yazdir" />
+    </footer>
+  </div>
+</body>
+</html>

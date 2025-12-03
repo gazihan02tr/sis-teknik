@@ -70,10 +70,23 @@
               </div>
             </div>
             {% if current_user_level == 1 %}
-            <a href="#" class="{{ desktop_default }}">
-              <span class="material-symbols-rounded text-base" aria-hidden="true">inventory_2</span>
-              İrsaliye
-            </a>
+            <div class="relative" data-dropdown-container>
+              <button type="button" data-dropdown-toggle="irsaliye-dropdown-desktop" class="{{ desktop_active if request.path.startswith('/irsaliye') else desktop_default }} cursor-pointer">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">inventory_2</span>
+                İrsaliye
+                <span class="material-symbols-rounded text-base" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="irsaliye-dropdown-desktop" class="absolute right-0 z-20 mt-2 hidden min-w-[220px] rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-2 shadow-lg">
+                <a href="{{ url_for('irsaliye_olustur') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                  <span class="material-symbols-rounded text-base">post_add</span>
+                  İrsaliye Oluştur
+                </a>
+                <a href="{{ url_for('irsaliye_list') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+                  <span class="material-symbols-rounded text-base">format_list_bulleted</span>
+                  İrsaliye Listesi
+                </a>
+              </div>
+            </div>
             {% endif %}
             {% if session.get('logged_in') and current_user_level in [2, 3] %}
             <button type="button" data-theme-open class="{{ desktop_default }} cursor-pointer">
@@ -175,10 +188,25 @@
             </div>
           </div>
       {% if current_user_level == 1 %}
-      <a href="#" class="{{ mobile_default }}">
-        <span class="material-symbols-rounded text-base" aria-hidden="true">inventory_2</span>
-        İrsaliye
-      </a>
+      <div class="rounded-xl border border-[var(--md3-outline)]/30 px-2 py-2">
+        <button type="button" data-dropdown-toggle="irsaliye-dropdown-mobile" class="flex w-full items-center justify-between rounded-lg px-2 py-2 text-base font-medium text-[var(--md3-on-surface)]">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-rounded text-base">inventory_2</span>
+            İrsaliye
+          </span>
+          <span class="material-symbols-rounded text-base">expand_more</span>
+        </button>
+        <div id="irsaliye-dropdown-mobile" class="mt-2 hidden flex-col gap-2 rounded-xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-2">
+          <a href="{{ url_for('irsaliye_olustur') }}" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+            <span class="material-symbols-rounded text-base">post_add</span>
+            İrsaliye Oluştur
+          </a>
+          <a href="{{ url_for('irsaliye_list') }}" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-secondary-container)]">
+            <span class="material-symbols-rounded text-base">format_list_bulleted</span>
+            İrsaliye Listesi
+          </a>
+        </div>
+      </div>
       {% endif %}
       {% if session.get('logged_in') and current_user_level in [2, 3] %}
       <button type="button" data-theme-open class="{{ mobile_default }}">

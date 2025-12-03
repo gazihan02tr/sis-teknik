@@ -63,6 +63,7 @@ montaj_entries = db["montaj_entries"]
 kurulum_location_collection = db["kurulum_locations"]
 settings_collection = db["settings"]
 audit_collection = db["audit_logs"]
+irsaliye_collection = db["irsaliyeler"]
 IMAGE_SUBDIR = ""
 IMPORT_SUBDIR = ""
 IMAGE_DIR = Path(app.static_folder)
@@ -111,6 +112,7 @@ DEVICE_BRANDS = [
     "THOMSON",
     "XİAOMİ",
 ]
+IRSALIYE_ADDRESS_FIELDS = ("company_name", "company_address", "tax_office", "tax_no")
 
 USER_LEVEL_LABELS = {
     1: "Admin",
@@ -196,6 +198,54 @@ def _wrap_label_value(label: str, value: str, max_chars: int) -> List[str]:
     text = f"{label} {value}".strip()
     wrapped = textwrap.wrap(text, width=max_chars)
     return wrapped or [label.strip()]
+
+
+def get_irsaliye_addresses() -> List[Dict[str, Any]]:
+    """Return configured delivery note addresses."""
+    settings_doc = settings_collection.find_one() or {}
+    raw_items = settings_doc.get("irsaliye_addresses") or []
+    addresses: List[Dict[str, Any]] = []
+    for item in raw_items:
+        addr_id = str(item.get("id") or item.get("_id") or item.get("uuid") or "")
+        if not addr_id:
+            addr_id = str(ObjectId())
+        addresses.append(
+            {
+                "id": addr_id,
+                "company_name": item.get("company_name", "").strip(),
+                "company_address": item.get("company_address", "").strip(),
+                "tax_office": item.get("tax_office", "").strip(),
+                "tax_no": item.get("tax_no", "").strip(),
+                "created_at": item.get("created_at"),
+            }
+        )
+    addresses.sort(key=lambda x: x.get("created_at") or datetime.min, reverse=True)
+    return addresses
+
+
+def add_irsaliye_address(company_name: str, company_address: str, tax_office: str, tax_no: str):
+    payload = {
+        "id": str(ObjectId()),
+        "company_name": company_name.strip(),
+        "company_address": company_address.strip(),
+        "tax_office": tax_office.strip(),
+        "tax_no": tax_no.strip(),
+        "created_at": get_local_now(),
+    }
+    settings_collection.update_one(
+        {},
+        {"$push": {"irsaliye_addresses": payload}},
+        upsert=True,
+    )
+
+
+def delete_irsaliye_address(address_id: str):
+    if not address_id:
+        return
+    settings_collection.update_one(
+        {},
+        {"$pull": {"irsaliye_addresses": {"id": address_id}}},
+    )
 
 
 def format_receipt_payload(entry: Dict[str, Any]) -> str:
@@ -1312,6 +1362,190 @@ def admin_montaj_ekip():
         user_error=user_context["error"],
         **montaj_context,
     )
+
+
+@app.route('/admin/irsaliye-adresleri', methods=['GET', 'POST'])
+@login_required
+def admin_irsaliye_adresleri():
+    if session.get("user_level") != 1:
+        return redirect(url_for("home"))
+    form_values = {field: "" for field in IRSALIYE_ADDRESS_FIELDS}
+    error = None
+    message = None
+    if request.method == "POST":
+        action = request.form.get("action", "add")
+        if action == "delete":
+            delete_id = request.form.get("delete_id", "").strip()
+            if delete_id:
+                delete_irsaliye_address(delete_id)
+                flash("Adres silindi.", "success")
+                return redirect(url_for("admin_irsaliye_adresleri"))
+            error = "Silinecek adres bulunamadı."
+        else:
+            for field in IRSALIYE_ADDRESS_FIELDS:
+                form_values[field] = request.form.get(field, "").strip()
+            if not form_values["company_name"] or not form_values["company_address"]:
+                error = "Şirket adı ve adres zorunludur."
+            else:
+                add_irsaliye_address(
+                    form_values["company_name"],
+                    form_values["company_address"],
+                    form_values["tax_office"],
+                    form_values["tax_no"],
+                )
+                message = "Adres eklendi."
+                flash(message, "success")
+                return redirect(url_for("admin_irsaliye_adresleri"))
+    addresses = get_irsaliye_addresses()
+    return render_template(
+        "admin_irsaliye_adresleri.html",
+        addresses=addresses,
+        form_values=form_values,
+        error=error,
+        message=message,
+    )
+
+
+@app.route('/irsaliye-olustur', methods=['GET', 'POST'])
+@login_required
+def irsaliye_olustur():
+    if session.get("user_level") != 1:
+        return redirect(url_for("home"))
+    form_values = {
+        "irsaliye_no": "",
+        "adet": "",
+        "malzeme_bilgisi": "",
+        "aciklama": "",
+        "seri_no": "",
+        "adres": "",
+    }
+    submitted = False
+    selected_address = None
+    inserted_id = None
+    if request.method == "POST":
+        for key in form_values.keys():
+            form_values[key] = request.form.get(key, "").strip()
+        submitted = True
+        submitted_at = get_local_now()
+        form_values["created_at"] = submitted_at.strftime("%d.%m.%Y %H:%M")
+        address_options = get_irsaliye_addresses()
+        if form_values.get("adres"):
+            selected_address = next((a for a in address_options if str(a.get("id")) == form_values.get("adres")), None)
+        address_snapshot = selected_address or {}
+        try:
+            irsaliye_doc = {
+                "irsaliye_no": form_values.get("irsaliye_no"),
+                "adet": form_values.get("adet"),
+                "malzeme_bilgisi": form_values.get("malzeme_bilgisi"),
+                "aciklama": form_values.get("aciklama"),
+                "seri_no": form_values.get("seri_no"),
+                "adres_id": form_values.get("adres"),
+                "adres": address_snapshot,
+                "created_at": submitted_at,
+            }
+            result = irsaliye_collection.insert_one(irsaliye_doc)
+            inserted_id = str(result.inserted_id)
+        except Exception as exc:
+            print("Irsaliye kaydedilemedi:", exc)
+        flash({"title": "İrsaliye formu alındı", "text": "Bilgileri kaydetmek için hazır."}, "success")
+        return redirect(url_for("irsaliye_list"))
+    address_options = get_irsaliye_addresses()
+    if form_values.get("adres") and not selected_address:
+        selected_address = next((a for a in address_options if str(a.get("id")) == form_values.get("adres")), None)
+    return render_template(
+        "irsaliye_olustur.html",
+        form_values=form_values,
+        submitted=submitted,
+        address_options=address_options,
+        selected_address=selected_address,
+        inserted_id=inserted_id,
+    )
+
+
+@app.route('/irsaliye-list')
+@login_required
+def irsaliye_list():
+    if session.get("user_level") != 1:
+        return redirect(url_for("home"))
+    entries = []
+    try:
+        cursor = irsaliye_collection.find().sort("created_at", -1)
+        for item in cursor:
+            created_at = item.get("created_at")
+            created_display = ""
+            if created_at:
+                if getattr(created_at, "strftime", None):
+                    created_display = created_at.strftime("%d.%m.%Y %H:%M")
+                else:
+                    try:
+                        created_display = str(created_at)
+                    except Exception:
+                        created_display = ""
+            entries.append(
+                {
+                    "_id": str(item.get("_id")),
+                    "irsaliye_no": item.get("irsaliye_no", ""),
+                    "adet": item.get("adet", ""),
+                    "malzeme_bilgisi": item.get("malzeme_bilgisi", ""),
+                    "aciklama": item.get("aciklama", ""),
+                    "seri_no": item.get("seri_no", ""),
+                    "created_at": created_display,
+                    "adres": item.get("adres") or {},
+                }
+            )
+    except Exception as exc:
+        print("Irsaliye listeleme hatası:", exc)
+    return render_template("irsaliye_list.html", entries=entries)
+
+
+@app.route('/irsaliye/<irsaliye_id>/bas')
+@login_required
+def irsaliye_bas(irsaliye_id):
+    if session.get("user_level") != 1:
+        return redirect(url_for("home"))
+    try:
+        doc = irsaliye_collection.find_one({"_id": ObjectId(irsaliye_id)})
+    except Exception:
+        doc = None
+    if not doc:
+        flash("İrsaliye bulunamadı.", "error")
+        return redirect(url_for("irsaliye_list"))
+    created_at = doc.get("created_at")
+    created_display = ""
+    if created_at:
+        try:
+            created_display = created_at.strftime("%d.%m.%Y %H:%M")
+        except Exception:
+            created_display = str(created_at)
+    irsaliye_view = {
+        "id": str(doc.get("_id")),
+        "irsaliye_no": doc.get("irsaliye_no", ""),
+        "adet": doc.get("adet", ""),
+        "malzeme_bilgisi": doc.get("malzeme_bilgisi", ""),
+        "aciklama": doc.get("aciklama", ""),
+        "seri_no": doc.get("seri_no", ""),
+        "adres": doc.get("adres") or {},
+        "created_at": created_display,
+    }
+    return render_template("irsaliye_bas.html", irsaliye=irsaliye_view)
+
+
+@app.route('/irsaliye/<irsaliye_id>/delete', methods=['POST'])
+@login_required
+def delete_irsaliye(irsaliye_id):
+    if session.get("user_level") != 1:
+        flash("Bu işlem için yetkiniz yok.", "error")
+        return redirect(url_for("irsaliye_list"))
+    try:
+        result = irsaliye_collection.delete_one({"_id": ObjectId(irsaliye_id)})
+        if result.deleted_count:
+            flash("İrsaliye silindi.", "success")
+        else:
+            flash("İrsaliye bulunamadı.", "error")
+    except Exception as exc:
+        print("Irsaliye silinemedi:", exc)
+        flash("İrsaliye silinirken hata oluştu.", "error")
+    return redirect(url_for("irsaliye_list"))
 
 
 @app.route('/montaj', methods=['GET', 'POST'])
