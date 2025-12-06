@@ -1,7 +1,7 @@
 {% extends "inc/base.html" %}
 {% block title %}Kurulum Listesi{% endblock %}
 {% block content %}
-<section class="mx-auto max-w-6xl px-4 py-10">
+<section class="mx-auto max-w-7xl px-4 py-3">
   <style>
     /* Ensure table cells keep single line with ellipsis when too long */
     .one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -61,27 +61,24 @@
       {% set installed_counter.count = installed_counter.count + 1 %}
     {% endif %}
   {% endfor %}
-  <div class="space-y-3">
-    {% if today_tech_counts %}
-    <div class="flex flex-wrap justify-end gap-4 text-[var(--md3-on-surface-variant)] text-xs">
-      {% for tech in today_tech_counts %}
-        <span class="flex items-baseline gap-1 text-[0.7rem]">
-        <span class="font-semibold">
-          {{ tech.name }}
-        </span>
-        :
-        <span class="text-red-600 font-semibold">{{ tech.count }}</span>
-        <span>Montaj Yaptı</span>
-      </span>
-      {% endfor %}
-    </div>
-    {% endif %}
+  <div class="space-y-3 items-end">
     {% set entry_count = entries|length %}
-    <div class="flex justify-between items-center text-sm text-[var(--md3-on-surface-variant)]">
-      <span class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-surface-variant)]/50 px-3 py-2 font-semibold">
-        <span class="material-symbols-rounded text-base text-[var(--md3-primary)]">list_alt</span>
-        {{ entry_count }} adet iş listelendi
-      </span>
+    {% set pending_count = entry_count - installed_counter.count if entry_count >= installed_counter.count else 0 %}
+    <div class="flex justify-end-safe items-end text-sm text-[var(--md3-on-surface-variant)]">
+      <div class="inline-flex items-center gap-1.5 text-[0.9rem]">
+        <span class="inline-flex items-end gap-1.5 rounded-full bg-[var(--md3-surface-variant)]/50 px-2.5 py-1.5 font-semibold">
+          <span class="material-symbols-rounded text-base text-[var(--md3-primary)]">list_alt</span>
+          <span class="font-semibold text-red-600">{{ entry_count }}</span> Adet İş Emri Listelendi.
+        </span>
+        <span class="inline-flex items-end gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1.5 font-semibold text-emerald-700 border border-emerald-200">
+          <span class="material-symbols-rounded text-base text-emerald-600">check_circle</span>
+          <span class="font-semibold">{{ installed_counter.count }}</span> Adet Kuruldu.
+        </span>
+        <span class="inline-flex items-end gap-1.5 rounded-full bg-red-50 px-2.5 py-1.5 font-semibold text-red-700 border border-red-200">
+          <span class="material-symbols-rounded text-base text-red-600">cancel</span>
+          <span class="font-semibold">{{ pending_count }}</span> Adet Kurulmadı.
+        </span>
+      </div>
     </div>
     <div class="overflow-x-auto rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
       <table class="min-w-full divide-y divide-[var(--md3-outline)]/30 whitespace-nowrap text-sm">

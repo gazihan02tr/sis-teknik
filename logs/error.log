@@ -20766,3 +20766,394 @@ jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'endif'. Jinja wa
 [2025-12-06 17:09:24 +0300] [333159] [INFO] Booting worker with pid: 333159
 [2025-12-06 17:09:24 +0300] [333160] [INFO] Booting worker with pid: 333160
 [2025-12-06 17:09:24 +0300] [333164] [INFO] Booting worker with pid: 333164
+[2025-12-06 17:11:22 +0300] [333141] [INFO] Worker exiting (pid: 333141)
+[2025-12-06 17:11:22 +0300] [333140] [INFO] Handling signal: term
+[2025-12-06 17:11:22 +0300] [333143] [INFO] Worker exiting (pid: 333143)
+[2025-12-06 17:11:22 +0300] [333144] [INFO] Worker exiting (pid: 333144)
+[2025-12-06 17:11:22 +0300] [333149] [INFO] Worker exiting (pid: 333149)
+[2025-12-06 17:11:22 +0300] [333158] [INFO] Worker exiting (pid: 333158)
+[2025-12-06 17:11:22 +0300] [333159] [INFO] Worker exiting (pid: 333159)
+[2025-12-06 17:11:22 +0300] [333164] [INFO] Worker exiting (pid: 333164)
+[2025-12-06 17:11:22 +0300] [333152] [INFO] Worker exiting (pid: 333152)
+[2025-12-06 17:11:22 +0300] [333160] [INFO] Worker exiting (pid: 333160)
+[2025-12-06 17:11:23 +0300] [333140] [INFO] Shutting down: Master
+[2025-12-06 17:11:23 +0300] [333657] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:11:23 +0300] [333657] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (333657)
+[2025-12-06 17:11:23 +0300] [333657] [INFO] Using worker: sync
+[2025-12-06 17:11:23 +0300] [333658] [INFO] Booting worker with pid: 333658
+[2025-12-06 17:11:23 +0300] [333660] [INFO] Booting worker with pid: 333660
+[2025-12-06 17:11:23 +0300] [333661] [INFO] Booting worker with pid: 333661
+[2025-12-06 17:11:23 +0300] [333665] [INFO] Booting worker with pid: 333665
+[2025-12-06 17:11:23 +0300] [333669] [INFO] Booting worker with pid: 333669
+[2025-12-06 17:11:23 +0300] [333670] [INFO] Booting worker with pid: 333670
+[2025-12-06 17:11:23 +0300] [333671] [INFO] Booting worker with pid: 333671
+[2025-12-06 17:11:23 +0300] [333672] [INFO] Booting worker with pid: 333672
+[2025-12-06 17:11:23 +0300] [333673] [INFO] Booting worker with pid: 333673
+[2025-12-06 17:11:43 +0300] [333657] [INFO] Handling signal: term
+[2025-12-06 17:11:43 +0300] [333665] [INFO] Worker exiting (pid: 333665)
+[2025-12-06 17:11:43 +0300] [333658] [INFO] Worker exiting (pid: 333658)
+[2025-12-06 17:11:43 +0300] [333660] [INFO] Worker exiting (pid: 333660)
+[2025-12-06 17:11:43 +0300] [333670] [INFO] Worker exiting (pid: 333670)
+[2025-12-06 17:11:43 +0300] [333672] [INFO] Worker exiting (pid: 333672)
+[2025-12-06 17:11:43 +0300] [333671] [INFO] Worker exiting (pid: 333671)
+[2025-12-06 17:11:43 +0300] [333661] [INFO] Worker exiting (pid: 333661)
+[2025-12-06 17:11:43 +0300] [333669] [INFO] Worker exiting (pid: 333669)
+[2025-12-06 17:11:43 +0300] [333673] [INFO] Worker exiting (pid: 333673)
+[2025-12-06 17:11:44 +0300] [333657] [INFO] Shutting down: Master
+[2025-12-06 17:11:44 +0300] [333805] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:11:44 +0300] [333805] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (333805)
+[2025-12-06 17:11:44 +0300] [333805] [INFO] Using worker: sync
+[2025-12-06 17:11:44 +0300] [333806] [INFO] Booting worker with pid: 333806
+[2025-12-06 17:11:44 +0300] [333808] [INFO] Booting worker with pid: 333808
+[2025-12-06 17:11:44 +0300] [333809] [INFO] Booting worker with pid: 333809
+[2025-12-06 17:11:44 +0300] [333810] [INFO] Booting worker with pid: 333810
+[2025-12-06 17:11:44 +0300] [333811] [INFO] Booting worker with pid: 333811
+[2025-12-06 17:11:44 +0300] [333812] [INFO] Booting worker with pid: 333812
+[2025-12-06 17:11:44 +0300] [333818] [INFO] Booting worker with pid: 333818
+[2025-12-06 17:11:44 +0300] [333819] [INFO] Booting worker with pid: 333819
+[2025-12-06 17:11:44 +0300] [333826] [INFO] Booting worker with pid: 333826
+[2025-12-06 17:11:55 +0300] [333806] [INFO] Worker exiting (pid: 333806)
+[2025-12-06 17:11:55 +0300] [333805] [INFO] Handling signal: term
+[2025-12-06 17:11:55 +0300] [333808] [INFO] Worker exiting (pid: 333808)
+[2025-12-06 17:11:55 +0300] [333810] [INFO] Worker exiting (pid: 333810)
+[2025-12-06 17:11:55 +0300] [333809] [INFO] Worker exiting (pid: 333809)
+[2025-12-06 17:11:55 +0300] [333811] [INFO] Worker exiting (pid: 333811)
+[2025-12-06 17:11:55 +0300] [333826] [INFO] Worker exiting (pid: 333826)
+[2025-12-06 17:11:55 +0300] [333812] [INFO] Worker exiting (pid: 333812)
+[2025-12-06 17:11:55 +0300] [333819] [INFO] Worker exiting (pid: 333819)
+[2025-12-06 17:11:55 +0300] [333818] [INFO] Worker exiting (pid: 333818)
+[2025-12-06 17:11:55 +0300] [333805] [INFO] Shutting down: Master
+[2025-12-06 17:11:55 +0300] [333941] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:11:55 +0300] [333941] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (333941)
+[2025-12-06 17:11:55 +0300] [333941] [INFO] Using worker: sync
+[2025-12-06 17:11:55 +0300] [333942] [INFO] Booting worker with pid: 333942
+[2025-12-06 17:11:56 +0300] [333944] [INFO] Booting worker with pid: 333944
+[2025-12-06 17:11:56 +0300] [333945] [INFO] Booting worker with pid: 333945
+[2025-12-06 17:11:56 +0300] [333946] [INFO] Booting worker with pid: 333946
+[2025-12-06 17:11:56 +0300] [333947] [INFO] Booting worker with pid: 333947
+[2025-12-06 17:11:56 +0300] [333948] [INFO] Booting worker with pid: 333948
+[2025-12-06 17:11:56 +0300] [333960] [INFO] Booting worker with pid: 333960
+[2025-12-06 17:11:56 +0300] [333966] [INFO] Booting worker with pid: 333966
+[2025-12-06 17:11:56 +0300] [333967] [INFO] Booting worker with pid: 333967
+[2025-12-06 17:12:07 +0300] [333942] [INFO] Worker exiting (pid: 333942)
+[2025-12-06 17:12:07 +0300] [333941] [INFO] Handling signal: term
+[2025-12-06 17:12:07 +0300] [333944] [INFO] Worker exiting (pid: 333944)
+[2025-12-06 17:12:07 +0300] [333945] [INFO] Worker exiting (pid: 333945)
+[2025-12-06 17:12:07 +0300] [333947] [INFO] Worker exiting (pid: 333947)
+[2025-12-06 17:12:07 +0300] [333960] [INFO] Worker exiting (pid: 333960)
+[2025-12-06 17:12:07 +0300] [333966] [INFO] Worker exiting (pid: 333966)
+[2025-12-06 17:12:07 +0300] [333967] [INFO] Worker exiting (pid: 333967)
+[2025-12-06 17:12:07 +0300] [333948] [INFO] Worker exiting (pid: 333948)
+[2025-12-06 17:12:07 +0300] [333946] [INFO] Worker exiting (pid: 333946)
+[2025-12-06 17:12:07 +0300] [333941] [INFO] Shutting down: Master
+[2025-12-06 17:12:08 +0300] [334082] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:12:08 +0300] [334082] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (334082)
+[2025-12-06 17:12:08 +0300] [334082] [INFO] Using worker: sync
+[2025-12-06 17:12:08 +0300] [334083] [INFO] Booting worker with pid: 334083
+[2025-12-06 17:12:08 +0300] [334085] [INFO] Booting worker with pid: 334085
+[2025-12-06 17:12:08 +0300] [334086] [INFO] Booting worker with pid: 334086
+[2025-12-06 17:12:08 +0300] [334087] [INFO] Booting worker with pid: 334087
+[2025-12-06 17:12:08 +0300] [334088] [INFO] Booting worker with pid: 334088
+[2025-12-06 17:12:08 +0300] [334089] [INFO] Booting worker with pid: 334089
+[2025-12-06 17:12:08 +0300] [334090] [INFO] Booting worker with pid: 334090
+[2025-12-06 17:12:08 +0300] [334091] [INFO] Booting worker with pid: 334091
+[2025-12-06 17:12:08 +0300] [334098] [INFO] Booting worker with pid: 334098
+[2025-12-06 17:12:27 +0300] [334083] [INFO] Worker exiting (pid: 334083)
+[2025-12-06 17:12:27 +0300] [334085] [INFO] Worker exiting (pid: 334085)
+[2025-12-06 17:12:27 +0300] [334082] [INFO] Handling signal: term
+[2025-12-06 17:12:27 +0300] [334087] [INFO] Worker exiting (pid: 334087)
+[2025-12-06 17:12:27 +0300] [334086] [INFO] Worker exiting (pid: 334086)
+[2025-12-06 17:12:27 +0300] [334088] [INFO] Worker exiting (pid: 334088)
+[2025-12-06 17:12:27 +0300] [334089] [INFO] Worker exiting (pid: 334089)
+[2025-12-06 17:12:27 +0300] [334091] [INFO] Worker exiting (pid: 334091)
+[2025-12-06 17:12:27 +0300] [334090] [INFO] Worker exiting (pid: 334090)
+[2025-12-06 17:12:27 +0300] [334098] [INFO] Worker exiting (pid: 334098)
+[2025-12-06 17:12:28 +0300] [334082] [INFO] Shutting down: Master
+[2025-12-06 17:12:28 +0300] [334227] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:12:28 +0300] [334227] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (334227)
+[2025-12-06 17:12:28 +0300] [334227] [INFO] Using worker: sync
+[2025-12-06 17:12:28 +0300] [334228] [INFO] Booting worker with pid: 334228
+[2025-12-06 17:12:28 +0300] [334230] [INFO] Booting worker with pid: 334230
+[2025-12-06 17:12:28 +0300] [334231] [INFO] Booting worker with pid: 334231
+[2025-12-06 17:12:28 +0300] [334235] [INFO] Booting worker with pid: 334235
+[2025-12-06 17:12:28 +0300] [334239] [INFO] Booting worker with pid: 334239
+[2025-12-06 17:12:28 +0300] [334245] [INFO] Booting worker with pid: 334245
+[2025-12-06 17:12:28 +0300] [334246] [INFO] Booting worker with pid: 334246
+[2025-12-06 17:12:28 +0300] [334252] [INFO] Booting worker with pid: 334252
+[2025-12-06 17:12:28 +0300] [334253] [INFO] Booting worker with pid: 334253
+[2025-12-06 17:13:06 +0300] [334228] [INFO] Worker exiting (pid: 334228)
+[2025-12-06 17:13:06 +0300] [334227] [INFO] Handling signal: term
+[2025-12-06 17:13:06 +0300] [334230] [INFO] Worker exiting (pid: 334230)
+[2025-12-06 17:13:06 +0300] [334231] [INFO] Worker exiting (pid: 334231)
+[2025-12-06 17:13:06 +0300] [334235] [INFO] Worker exiting (pid: 334235)
+[2025-12-06 17:13:06 +0300] [334245] [INFO] Worker exiting (pid: 334245)
+[2025-12-06 17:13:06 +0300] [334239] [INFO] Worker exiting (pid: 334239)
+[2025-12-06 17:13:06 +0300] [334252] [INFO] Worker exiting (pid: 334252)
+[2025-12-06 17:13:06 +0300] [334253] [INFO] Worker exiting (pid: 334253)
+[2025-12-06 17:13:06 +0300] [334246] [INFO] Worker exiting (pid: 334246)
+[2025-12-06 17:13:07 +0300] [334227] [INFO] Shutting down: Master
+[2025-12-06 17:13:07 +0300] [334374] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:13:07 +0300] [334374] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (334374)
+[2025-12-06 17:13:07 +0300] [334374] [INFO] Using worker: sync
+[2025-12-06 17:13:07 +0300] [334375] [INFO] Booting worker with pid: 334375
+[2025-12-06 17:13:07 +0300] [334377] [INFO] Booting worker with pid: 334377
+[2025-12-06 17:13:07 +0300] [334378] [INFO] Booting worker with pid: 334378
+[2025-12-06 17:13:07 +0300] [334379] [INFO] Booting worker with pid: 334379
+[2025-12-06 17:13:07 +0300] [334380] [INFO] Booting worker with pid: 334380
+[2025-12-06 17:13:07 +0300] [334388] [INFO] Booting worker with pid: 334388
+[2025-12-06 17:13:07 +0300] [334387] [INFO] Booting worker with pid: 334387
+[2025-12-06 17:13:07 +0300] [334394] [INFO] Booting worker with pid: 334394
+[2025-12-06 17:13:07 +0300] [334395] [INFO] Booting worker with pid: 334395
+[2025-12-06 17:13:46 +0300] [334375] [INFO] Worker exiting (pid: 334375)
+[2025-12-06 17:13:46 +0300] [334374] [INFO] Handling signal: term
+[2025-12-06 17:13:46 +0300] [334377] [INFO] Worker exiting (pid: 334377)
+[2025-12-06 17:13:46 +0300] [334378] [INFO] Worker exiting (pid: 334378)
+[2025-12-06 17:13:46 +0300] [334379] [INFO] Worker exiting (pid: 334379)
+[2025-12-06 17:13:46 +0300] [334388] [INFO] Worker exiting (pid: 334388)
+[2025-12-06 17:13:46 +0300] [334387] [INFO] Worker exiting (pid: 334387)
+[2025-12-06 17:13:46 +0300] [334394] [INFO] Worker exiting (pid: 334394)
+[2025-12-06 17:13:46 +0300] [334380] [INFO] Worker exiting (pid: 334380)
+[2025-12-06 17:13:46 +0300] [334395] [INFO] Worker exiting (pid: 334395)
+[2025-12-06 17:13:47 +0300] [334374] [INFO] Shutting down: Master
+[2025-12-06 17:13:47 +0300] [334539] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:13:47 +0300] [334539] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (334539)
+[2025-12-06 17:13:47 +0300] [334539] [INFO] Using worker: sync
+[2025-12-06 17:13:47 +0300] [334540] [INFO] Booting worker with pid: 334540
+[2025-12-06 17:13:47 +0300] [334542] [INFO] Booting worker with pid: 334542
+[2025-12-06 17:13:47 +0300] [334543] [INFO] Booting worker with pid: 334543
+[2025-12-06 17:13:47 +0300] [334544] [INFO] Booting worker with pid: 334544
+[2025-12-06 17:13:47 +0300] [334545] [INFO] Booting worker with pid: 334545
+[2025-12-06 17:13:47 +0300] [334546] [INFO] Booting worker with pid: 334546
+[2025-12-06 17:13:47 +0300] [334547] [INFO] Booting worker with pid: 334547
+[2025-12-06 17:13:47 +0300] [334554] [INFO] Booting worker with pid: 334554
+[2025-12-06 17:13:47 +0300] [334555] [INFO] Booting worker with pid: 334555
+[2025-12-06 17:14:12 +0300] [334540] [INFO] Worker exiting (pid: 334540)
+[2025-12-06 17:14:12 +0300] [334542] [INFO] Worker exiting (pid: 334542)
+[2025-12-06 17:14:12 +0300] [334539] [INFO] Handling signal: term
+[2025-12-06 17:14:12 +0300] [334547] [INFO] Worker exiting (pid: 334547)
+[2025-12-06 17:14:12 +0300] [334555] [INFO] Worker exiting (pid: 334555)
+[2025-12-06 17:14:12 +0300] [334545] [INFO] Worker exiting (pid: 334545)
+[2025-12-06 17:14:12 +0300] [334544] [INFO] Worker exiting (pid: 334544)
+[2025-12-06 17:14:12 +0300] [334543] [INFO] Worker exiting (pid: 334543)
+[2025-12-06 17:14:12 +0300] [334554] [INFO] Worker exiting (pid: 334554)
+[2025-12-06 17:14:12 +0300] [334546] [INFO] Worker exiting (pid: 334546)
+[2025-12-06 17:14:13 +0300] [334539] [INFO] Shutting down: Master
+[2025-12-06 17:14:13 +0300] [334711] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:14:13 +0300] [334711] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (334711)
+[2025-12-06 17:14:13 +0300] [334711] [INFO] Using worker: sync
+[2025-12-06 17:14:13 +0300] [334712] [INFO] Booting worker with pid: 334712
+[2025-12-06 17:14:13 +0300] [334714] [INFO] Booting worker with pid: 334714
+[2025-12-06 17:14:13 +0300] [334715] [INFO] Booting worker with pid: 334715
+[2025-12-06 17:14:13 +0300] [334716] [INFO] Booting worker with pid: 334716
+[2025-12-06 17:14:13 +0300] [334717] [INFO] Booting worker with pid: 334717
+[2025-12-06 17:14:13 +0300] [334728] [INFO] Booting worker with pid: 334728
+[2025-12-06 17:14:13 +0300] [334730] [INFO] Booting worker with pid: 334730
+[2025-12-06 17:14:13 +0300] [334736] [INFO] Booting worker with pid: 334736
+[2025-12-06 17:14:13 +0300] [334737] [INFO] Booting worker with pid: 334737
+[2025-12-06 17:14:25 +0300] [334712] [INFO] Worker exiting (pid: 334712)
+[2025-12-06 17:14:25 +0300] [334711] [INFO] Handling signal: term
+[2025-12-06 17:14:25 +0300] [334714] [INFO] Worker exiting (pid: 334714)
+[2025-12-06 17:14:25 +0300] [334716] [INFO] Worker exiting (pid: 334716)
+[2025-12-06 17:14:25 +0300] [334715] [INFO] Worker exiting (pid: 334715)
+[2025-12-06 17:14:25 +0300] [334717] [INFO] Worker exiting (pid: 334717)
+[2025-12-06 17:14:25 +0300] [334728] [INFO] Worker exiting (pid: 334728)
+[2025-12-06 17:14:25 +0300] [334737] [INFO] Worker exiting (pid: 334737)
+[2025-12-06 17:14:25 +0300] [334736] [INFO] Worker exiting (pid: 334736)
+[2025-12-06 17:14:25 +0300] [334730] [INFO] Worker exiting (pid: 334730)
+[2025-12-06 17:14:25 +0300] [334711] [INFO] Shutting down: Master
+[2025-12-06 17:14:25 +0300] [334841] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:14:25 +0300] [334841] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (334841)
+[2025-12-06 17:14:25 +0300] [334841] [INFO] Using worker: sync
+[2025-12-06 17:14:25 +0300] [334842] [INFO] Booting worker with pid: 334842
+[2025-12-06 17:14:25 +0300] [334844] [INFO] Booting worker with pid: 334844
+[2025-12-06 17:14:25 +0300] [334845] [INFO] Booting worker with pid: 334845
+[2025-12-06 17:14:25 +0300] [334846] [INFO] Booting worker with pid: 334846
+[2025-12-06 17:14:25 +0300] [334847] [INFO] Booting worker with pid: 334847
+[2025-12-06 17:14:25 +0300] [334848] [INFO] Booting worker with pid: 334848
+[2025-12-06 17:14:25 +0300] [334849] [INFO] Booting worker with pid: 334849
+[2025-12-06 17:14:26 +0300] [334853] [INFO] Booting worker with pid: 334853
+[2025-12-06 17:14:26 +0300] [334855] [INFO] Booting worker with pid: 334855
+[2025-12-06 17:14:56 +0300] [334841] [INFO] Handling signal: term
+[2025-12-06 17:14:56 +0300] [334844] [INFO] Worker exiting (pid: 334844)
+[2025-12-06 17:14:56 +0300] [334842] [INFO] Worker exiting (pid: 334842)
+[2025-12-06 17:14:56 +0300] [334845] [INFO] Worker exiting (pid: 334845)
+[2025-12-06 17:14:56 +0300] [334847] [INFO] Worker exiting (pid: 334847)
+[2025-12-06 17:14:56 +0300] [334848] [INFO] Worker exiting (pid: 334848)
+[2025-12-06 17:14:56 +0300] [334849] [INFO] Worker exiting (pid: 334849)
+[2025-12-06 17:14:56 +0300] [334853] [INFO] Worker exiting (pid: 334853)
+[2025-12-06 17:14:56 +0300] [334855] [INFO] Worker exiting (pid: 334855)
+[2025-12-06 17:14:56 +0300] [334846] [INFO] Worker exiting (pid: 334846)
+[2025-12-06 17:14:56 +0300] [334841] [INFO] Shutting down: Master
+[2025-12-06 17:14:57 +0300] [335008] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:14:57 +0300] [335008] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (335008)
+[2025-12-06 17:14:57 +0300] [335008] [INFO] Using worker: sync
+[2025-12-06 17:14:57 +0300] [335009] [INFO] Booting worker with pid: 335009
+[2025-12-06 17:14:57 +0300] [335011] [INFO] Booting worker with pid: 335011
+[2025-12-06 17:14:57 +0300] [335012] [INFO] Booting worker with pid: 335012
+[2025-12-06 17:14:57 +0300] [335013] [INFO] Booting worker with pid: 335013
+[2025-12-06 17:14:57 +0300] [335016] [INFO] Booting worker with pid: 335016
+[2025-12-06 17:14:57 +0300] [335021] [INFO] Booting worker with pid: 335021
+[2025-12-06 17:14:57 +0300] [335022] [INFO] Booting worker with pid: 335022
+[2025-12-06 17:14:57 +0300] [335028] [INFO] Booting worker with pid: 335028
+[2025-12-06 17:14:57 +0300] [335029] [INFO] Booting worker with pid: 335029
+[2025-12-06 17:17:01 +0300] [335016] [INFO] Worker exiting (pid: 335016)
+[2025-12-06 17:17:01 +0300] [335029] [INFO] Worker exiting (pid: 335029)
+[2025-12-06 17:17:01 +0300] [335028] [INFO] Worker exiting (pid: 335028)
+[2025-12-06 17:17:01 +0300] [335009] [INFO] Worker exiting (pid: 335009)
+[2025-12-06 17:17:01 +0300] [335011] [INFO] Worker exiting (pid: 335011)
+[2025-12-06 17:17:01 +0300] [335012] [INFO] Worker exiting (pid: 335012)
+[2025-12-06 17:17:01 +0300] [335013] [INFO] Worker exiting (pid: 335013)
+[2025-12-06 17:17:01 +0300] [335021] [INFO] Worker exiting (pid: 335021)
+[2025-12-06 17:17:01 +0300] [335022] [INFO] Worker exiting (pid: 335022)
+[2025-12-06 17:17:01 +0300] [335008] [INFO] Handling signal: term
+[2025-12-06 17:17:01 +0300] [335008] [INFO] Shutting down: Master
+[2025-12-06 17:17:01 +0300] [335272] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:17:01 +0300] [335272] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (335272)
+[2025-12-06 17:17:01 +0300] [335272] [INFO] Using worker: sync
+[2025-12-06 17:17:01 +0300] [335274] [INFO] Booting worker with pid: 335274
+[2025-12-06 17:17:01 +0300] [335276] [INFO] Booting worker with pid: 335276
+[2025-12-06 17:17:01 +0300] [335277] [INFO] Booting worker with pid: 335277
+[2025-12-06 17:17:01 +0300] [335278] [INFO] Booting worker with pid: 335278
+[2025-12-06 17:17:01 +0300] [335279] [INFO] Booting worker with pid: 335279
+[2025-12-06 17:17:01 +0300] [335280] [INFO] Booting worker with pid: 335280
+[2025-12-06 17:17:01 +0300] [335283] [INFO] Booting worker with pid: 335283
+[2025-12-06 17:17:02 +0300] [335285] [INFO] Booting worker with pid: 335285
+[2025-12-06 17:17:02 +0300] [335290] [INFO] Booting worker with pid: 335290
+[2025-12-06 17:18:11 +0300] [335274] [INFO] Worker exiting (pid: 335274)
+[2025-12-06 17:18:11 +0300] [335272] [INFO] Handling signal: term
+[2025-12-06 17:18:11 +0300] [335277] [INFO] Worker exiting (pid: 335277)
+[2025-12-06 17:18:11 +0300] [335280] [INFO] Worker exiting (pid: 335280)
+[2025-12-06 17:18:11 +0300] [335276] [INFO] Worker exiting (pid: 335276)
+[2025-12-06 17:18:11 +0300] [335278] [INFO] Worker exiting (pid: 335278)
+[2025-12-06 17:18:11 +0300] [335279] [INFO] Worker exiting (pid: 335279)
+[2025-12-06 17:18:11 +0300] [335285] [INFO] Worker exiting (pid: 335285)
+[2025-12-06 17:18:11 +0300] [335283] [INFO] Worker exiting (pid: 335283)
+[2025-12-06 17:18:11 +0300] [335290] [INFO] Worker exiting (pid: 335290)
+[2025-12-06 17:18:12 +0300] [335272] [INFO] Shutting down: Master
+[2025-12-06 17:18:12 +0300] [335454] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:18:12 +0300] [335454] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (335454)
+[2025-12-06 17:18:12 +0300] [335454] [INFO] Using worker: sync
+[2025-12-06 17:18:12 +0300] [335455] [INFO] Booting worker with pid: 335455
+[2025-12-06 17:18:12 +0300] [335457] [INFO] Booting worker with pid: 335457
+[2025-12-06 17:18:12 +0300] [335458] [INFO] Booting worker with pid: 335458
+[2025-12-06 17:18:12 +0300] [335459] [INFO] Booting worker with pid: 335459
+[2025-12-06 17:18:12 +0300] [335460] [INFO] Booting worker with pid: 335460
+[2025-12-06 17:18:12 +0300] [335463] [INFO] Booting worker with pid: 335463
+[2025-12-06 17:18:12 +0300] [335477] [INFO] Booting worker with pid: 335477
+[2025-12-06 17:18:12 +0300] [335479] [INFO] Booting worker with pid: 335479
+[2025-12-06 17:18:12 +0300] [335480] [INFO] Booting worker with pid: 335480
+[2025-12-06 17:18:16 +0300] [335454] [INFO] Handling signal: term
+[2025-12-06 17:18:16 +0300] [335455] [INFO] Worker exiting (pid: 335455)
+[2025-12-06 17:18:16 +0300] [335458] [INFO] Worker exiting (pid: 335458)
+[2025-12-06 17:18:16 +0300] [335460] [INFO] Worker exiting (pid: 335460)
+[2025-12-06 17:18:16 +0300] [335459] [INFO] Worker exiting (pid: 335459)
+[2025-12-06 17:18:16 +0300] [335480] [INFO] Worker exiting (pid: 335480)
+[2025-12-06 17:18:16 +0300] [335463] [INFO] Worker exiting (pid: 335463)
+[2025-12-06 17:18:16 +0300] [335457] [INFO] Worker exiting (pid: 335457)
+[2025-12-06 17:18:16 +0300] [335477] [INFO] Worker exiting (pid: 335477)
+[2025-12-06 17:18:16 +0300] [335479] [INFO] Worker exiting (pid: 335479)
+[2025-12-06 17:18:16 +0300] [335454] [INFO] Shutting down: Master
+[2025-12-06 17:18:17 +0300] [335554] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:18:17 +0300] [335554] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (335554)
+[2025-12-06 17:18:17 +0300] [335554] [INFO] Using worker: sync
+[2025-12-06 17:18:17 +0300] [335555] [INFO] Booting worker with pid: 335555
+[2025-12-06 17:18:17 +0300] [335557] [INFO] Booting worker with pid: 335557
+[2025-12-06 17:18:17 +0300] [335558] [INFO] Booting worker with pid: 335558
+[2025-12-06 17:18:17 +0300] [335559] [INFO] Booting worker with pid: 335559
+[2025-12-06 17:18:17 +0300] [335560] [INFO] Booting worker with pid: 335560
+[2025-12-06 17:18:17 +0300] [335563] [INFO] Booting worker with pid: 335563
+[2025-12-06 17:18:17 +0300] [335568] [INFO] Booting worker with pid: 335568
+[2025-12-06 17:18:17 +0300] [335574] [INFO] Booting worker with pid: 335574
+[2025-12-06 17:18:17 +0300] [335575] [INFO] Booting worker with pid: 335575
+[2025-12-06 17:22:26 +0300] [335555] [INFO] Worker exiting (pid: 335555)
+[2025-12-06 17:22:26 +0300] [335554] [INFO] Handling signal: term
+[2025-12-06 17:22:26 +0300] [335558] [INFO] Worker exiting (pid: 335558)
+[2025-12-06 17:22:26 +0300] [335557] [INFO] Worker exiting (pid: 335557)
+[2025-12-06 17:22:26 +0300] [335560] [INFO] Worker exiting (pid: 335560)
+[2025-12-06 17:22:26 +0300] [335559] [INFO] Worker exiting (pid: 335559)
+[2025-12-06 17:22:26 +0300] [335563] [INFO] Worker exiting (pid: 335563)
+[2025-12-06 17:22:26 +0300] [335575] [INFO] Worker exiting (pid: 335575)
+[2025-12-06 17:22:26 +0300] [335568] [INFO] Worker exiting (pid: 335568)
+[2025-12-06 17:22:26 +0300] [335574] [INFO] Worker exiting (pid: 335574)
+[2025-12-06 17:22:26 +0300] [335554] [INFO] Shutting down: Master
+[2025-12-06 17:22:27 +0300] [335985] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:22:27 +0300] [335985] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (335985)
+[2025-12-06 17:22:27 +0300] [335985] [INFO] Using worker: sync
+[2025-12-06 17:22:27 +0300] [335987] [INFO] Booting worker with pid: 335987
+[2025-12-06 17:22:27 +0300] [335989] [INFO] Booting worker with pid: 335989
+[2025-12-06 17:22:27 +0300] [335990] [INFO] Booting worker with pid: 335990
+[2025-12-06 17:22:27 +0300] [335991] [INFO] Booting worker with pid: 335991
+[2025-12-06 17:22:27 +0300] [335992] [INFO] Booting worker with pid: 335992
+[2025-12-06 17:22:27 +0300] [335993] [INFO] Booting worker with pid: 335993
+[2025-12-06 17:22:27 +0300] [335994] [INFO] Booting worker with pid: 335994
+[2025-12-06 17:22:27 +0300] [336002] [INFO] Booting worker with pid: 336002
+[2025-12-06 17:22:27 +0300] [336003] [INFO] Booting worker with pid: 336003
+[2025-12-06 17:23:15 +0300] [335987] [INFO] Worker exiting (pid: 335987)
+[2025-12-06 17:23:15 +0300] [335985] [INFO] Handling signal: term
+[2025-12-06 17:23:15 +0300] [335989] [INFO] Worker exiting (pid: 335989)
+[2025-12-06 17:23:15 +0300] [335990] [INFO] Worker exiting (pid: 335990)
+[2025-12-06 17:23:15 +0300] [335993] [INFO] Worker exiting (pid: 335993)
+[2025-12-06 17:23:15 +0300] [335992] [INFO] Worker exiting (pid: 335992)
+[2025-12-06 17:23:15 +0300] [335994] [INFO] Worker exiting (pid: 335994)
+[2025-12-06 17:23:15 +0300] [336002] [INFO] Worker exiting (pid: 336002)
+[2025-12-06 17:23:15 +0300] [336003] [INFO] Worker exiting (pid: 336003)
+[2025-12-06 17:23:15 +0300] [335991] [INFO] Worker exiting (pid: 335991)
+[2025-12-06 17:23:16 +0300] [335985] [INFO] Shutting down: Master
+[2025-12-06 17:23:16 +0300] [336195] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:23:16 +0300] [336195] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (336195)
+[2025-12-06 17:23:16 +0300] [336195] [INFO] Using worker: sync
+[2025-12-06 17:23:16 +0300] [336196] [INFO] Booting worker with pid: 336196
+[2025-12-06 17:23:16 +0300] [336198] [INFO] Booting worker with pid: 336198
+[2025-12-06 17:23:16 +0300] [336199] [INFO] Booting worker with pid: 336199
+[2025-12-06 17:23:16 +0300] [336200] [INFO] Booting worker with pid: 336200
+[2025-12-06 17:23:16 +0300] [336201] [INFO] Booting worker with pid: 336201
+[2025-12-06 17:23:16 +0300] [336203] [INFO] Booting worker with pid: 336203
+[2025-12-06 17:23:16 +0300] [336214] [INFO] Booting worker with pid: 336214
+[2025-12-06 17:23:16 +0300] [336215] [INFO] Booting worker with pid: 336215
+[2025-12-06 17:23:16 +0300] [336216] [INFO] Booting worker with pid: 336216
+[2025-12-06 17:23:59 +0300] [336196] [INFO] Worker exiting (pid: 336196)
+[2025-12-06 17:23:59 +0300] [336198] [INFO] Worker exiting (pid: 336198)
+[2025-12-06 17:23:59 +0300] [336195] [INFO] Handling signal: term
+[2025-12-06 17:23:59 +0300] [336199] [INFO] Worker exiting (pid: 336199)
+[2025-12-06 17:23:59 +0300] [336200] [INFO] Worker exiting (pid: 336200)
+[2025-12-06 17:23:59 +0300] [336203] [INFO] Worker exiting (pid: 336203)
+[2025-12-06 17:23:59 +0300] [336214] [INFO] Worker exiting (pid: 336214)
+[2025-12-06 17:23:59 +0300] [336216] [INFO] Worker exiting (pid: 336216)
+[2025-12-06 17:23:59 +0300] [336215] [INFO] Worker exiting (pid: 336215)
+[2025-12-06 17:23:59 +0300] [336201] [INFO] Worker exiting (pid: 336201)
+[2025-12-06 17:24:00 +0300] [336195] [INFO] Shutting down: Master
+[2025-12-06 17:24:00 +0300] [336406] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:24:00 +0300] [336406] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (336406)
+[2025-12-06 17:24:00 +0300] [336406] [INFO] Using worker: sync
+[2025-12-06 17:24:00 +0300] [336410] [INFO] Booting worker with pid: 336410
+[2025-12-06 17:24:00 +0300] [336412] [INFO] Booting worker with pid: 336412
+[2025-12-06 17:24:00 +0300] [336413] [INFO] Booting worker with pid: 336413
+[2025-12-06 17:24:00 +0300] [336414] [INFO] Booting worker with pid: 336414
+[2025-12-06 17:24:00 +0300] [336415] [INFO] Booting worker with pid: 336415
+[2025-12-06 17:24:00 +0300] [336418] [INFO] Booting worker with pid: 336418
+[2025-12-06 17:24:00 +0300] [336419] [INFO] Booting worker with pid: 336419
+[2025-12-06 17:24:00 +0300] [336426] [INFO] Booting worker with pid: 336426
+[2025-12-06 17:24:00 +0300] [336430] [INFO] Booting worker with pid: 336430
+[2025-12-06 17:25:42 +0300] [336410] [INFO] Worker exiting (pid: 336410)
+[2025-12-06 17:25:42 +0300] [336406] [INFO] Handling signal: term
+[2025-12-06 17:25:42 +0300] [336412] [INFO] Worker exiting (pid: 336412)
+[2025-12-06 17:25:42 +0300] [336414] [INFO] Worker exiting (pid: 336414)
+[2025-12-06 17:25:42 +0300] [336413] [INFO] Worker exiting (pid: 336413)
+[2025-12-06 17:25:42 +0300] [336415] [INFO] Worker exiting (pid: 336415)
+[2025-12-06 17:25:42 +0300] [336419] [INFO] Worker exiting (pid: 336419)
+[2025-12-06 17:25:42 +0300] [336418] [INFO] Worker exiting (pid: 336418)
+[2025-12-06 17:25:42 +0300] [336426] [INFO] Worker exiting (pid: 336426)
+[2025-12-06 17:25:42 +0300] [336430] [INFO] Worker exiting (pid: 336430)
+[2025-12-06 17:25:42 +0300] [336406] [INFO] Shutting down: Master
+[2025-12-06 17:25:42 +0300] [336642] [INFO] Starting gunicorn 23.0.0
+[2025-12-06 17:25:42 +0300] [336642] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (336642)
+[2025-12-06 17:25:42 +0300] [336642] [INFO] Using worker: sync
+[2025-12-06 17:25:42 +0300] [336643] [INFO] Booting worker with pid: 336643
+[2025-12-06 17:25:42 +0300] [336645] [INFO] Booting worker with pid: 336645
+[2025-12-06 17:25:43 +0300] [336646] [INFO] Booting worker with pid: 336646
+[2025-12-06 17:25:43 +0300] [336652] [INFO] Booting worker with pid: 336652
+[2025-12-06 17:25:43 +0300] [336659] [INFO] Booting worker with pid: 336659
+[2025-12-06 17:25:43 +0300] [336660] [INFO] Booting worker with pid: 336660
+[2025-12-06 17:25:43 +0300] [336661] [INFO] Booting worker with pid: 336661
+[2025-12-06 17:25:43 +0300] [336662] [INFO] Booting worker with pid: 336662
+[2025-12-06 17:25:43 +0300] [336666] [INFO] Booting worker with pid: 336666
