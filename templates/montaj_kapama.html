@@ -35,6 +35,36 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .stale-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(239, 68, 68, 0.1);
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 0.65rem;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      animation: soft-blink 1.2s ease-in-out infinite;
+    }
+    .stale-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+      animation: dot-pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes soft-blink {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(-2px); opacity: 1; box-shadow: 0 8px 30px rgba(239, 68, 68, 0.15); }
+    }
+    @keyframes dot-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
   </style>
 
   <div class="glass-panel rounded-3xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
@@ -68,7 +98,10 @@
   {% if entries %}
   <div class="grid gap-6">
     {% for entry in entries %}
-    <article id="entry-{{ entry._id }}" class="glass-panel group relative flex flex-col gap-5 rounded-3xl p-5 sm:p-6 transition-all hover:shadow-lg">
+    <article
+      id="entry-{{ entry._id }}"
+      class="glass-panel group relative flex flex-col gap-5 rounded-3xl p-5 sm:p-6 transition-all hover:shadow-lg"
+    >
       
       <header class="flex flex-col gap-4 border-b border-[var(--md3-outline)]/10 pb-4 md:flex-row md:items-start md:justify-between">
         <div class="space-y-1">
@@ -167,8 +200,15 @@
       </div>
 
       <footer class="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--md3-outline)]/10 pt-4">
-        <span class="text-[0.7rem] font-medium text-[var(--md3-on-surface-variant)]">
-          Kayıt: {{ entry.created_at.strftime('%d.%m.%y %H:%M') if entry.created_at else '---' }}
+        <span class="text-[0.7rem] font-medium text-[var(--md3-on-surface-variant)] flex items-center gap-2" data-created-at-wrapper data-installed="{{ 'true' if entry.montaj_status else 'false' }}">
+          Kayıt:
+          {% if entry.created_at %}
+            <span data-created-at="{{ entry.created_at.isoformat() }}">
+              {{ entry.created_at.strftime('%d.%m.%y %H:%M') }}
+            </span>
+          {% else %}
+            ---
+          {% endif %}
         </span>
         <div class="flex items-center gap-3 ml-auto">
           <button type="button" 
@@ -253,7 +293,27 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  
+  // 72saat+ uyarısı (kurulmamış kayıtlar)
+  const STALE_THRESHOLD_HOURS = 72;
+  const createdAtBadges = document.querySelectorAll("[data-created-at]");
+  const now = Date.now();
+
+  createdAtBadges.forEach((elem) => {
+    const createdIso = elem.getAttribute("data-created-at");
+    if (!createdIso) return;
+    const wrapper = elem.closest("[data-created-at-wrapper]");
+    if (wrapper?.getAttribute("data-installed") === "true") return;
+    const createdTime = Date.parse(createdIso);
+    if (Number.isNaN(createdTime)) return;
+    const hoursDiff = (now - createdTime) / (1000 * 60 * 60);
+    if (hoursDiff >= STALE_THRESHOLD_HOURS) {
+      const badge = document.createElement("span");
+      badge.className = "stale-badge";
+      badge.innerHTML = '<span class="dot" aria-hidden="true"></span>72saat+';
+      (wrapper || elem.parentElement)?.appendChild(badge);
+    }
+  });
+
   // --- Bugünün Tarihini Göster ---
   const todayBadge = document.querySelector("[data-today-badge]");
   if (todayBadge) {

@@ -1584,6 +1584,8 @@ def bayi():
         elif not bayi_name:
             error = 'Bayi adı zorunludur.'
         else:
+            # Varsayılan olarak tüm teknisyenlere ata
+            assigned_techs = [tech["_id"] for tech in kurulum_ekip_collection.find({}, {"_id": 1})]
             now = get_local_now()
             payload = {
                 'full_name': full_name,
@@ -1592,7 +1594,7 @@ def bayi():
                 'bayi_name': bayi_name,
                 'address': address,
                 'service_type': service_type,
-                'assigned_technicians': [],
+                'assigned_technicians': assigned_techs,
                 'installation_status': INSTALLATION_STATUSES[-1] if INSTALLATION_STATUSES else '',
                 'status': 'teknisyene_verildi',
                 'created_at': now,
@@ -1714,6 +1716,37 @@ def kurulum_listesi():
         today_tech_counts=today_tech_counts,
         status_titles=STATUS_TITLE_MAP,
     )
+
+
+@app.route("/kurulum/latest.json")
+def kurulum_latest_json():
+    limit_param = request.args.get("limit", default=15, type=int)
+    try:
+        limit = int(limit_param or 15)
+    except (TypeError, ValueError):
+        limit = 15
+    limit = max(1, min(limit, 50))
+
+    base_filter = {"service_type": {"$exists": True, "$ne": ""}}
+    total = montaj_entries.count_documents(base_filter)
+    cursor = montaj_entries.find(base_filter).sort("created_at", -1).limit(limit)
+
+    def _serialize_entry(entry: Dict[str, Any]) -> Dict[str, Any]:
+        entry = decrypt_entry(entry) or {}
+        created_at = entry.get("created_at") or entry.get("updated_at")
+        created_at_iso = created_at.isoformat() if isinstance(created_at, datetime) else None
+        created_at_display = created_at.strftime("%d.%m.%Y %H:%M") if isinstance(created_at, datetime) else None
+        return {
+            "id": str(entry.get("_id")),
+            "full_name": entry.get("full_name") or "",
+            "phone": entry.get("phone") or "",
+            "service_type": entry.get("service_type") or "",
+            "created_at": created_at_iso,
+            "created_at_display": created_at_display,
+        }
+
+    items = [_serialize_entry(entry) for entry in cursor]
+    return jsonify({"total": total, "count": len(items), "limit": limit, "items": items})
 
 
 @app.route('/kurulum/<entry_id>/note', methods=['POST'])
