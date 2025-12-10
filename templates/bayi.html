@@ -19,7 +19,9 @@
   </div>
   {% endif %}
 
-  <form method="post" action="{{ url_for('bayi') }}" enctype="multipart/form-data" class="space-y-4 rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-6">
+  <div id="brand-gate-message" class="mb-4 hidden rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-4 text-sm text-[var(--md3-on-surface)] shadow-md"></div>
+
+  <form method="post" action="{{ url_for('bayi') }}" enctype="multipart/form-data" class="hidden space-y-4 rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-6" data-bayi-form>
     <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
       Ad Soyad
       <input type="text" name="full_name" required class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]" />
@@ -34,7 +36,7 @@
     </label>
     <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
       Marka / Model
-      <input type="text" name="brand_model" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]" />
+      <input type="text" name="brand_model" class="rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-2 text-sm text-[var(--md3-on-surface)]" data-brand-model />
     </label>
     <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
       Adres
@@ -81,6 +83,92 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <!-- SweetAlert2 feedback -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const form = document.querySelector('[data-bayi-form]');
+  const helper = document.getElementById('brand-gate-message');
+  const brandInput = document.querySelector('[data-brand-model]');
+  if(!form || !helper) return;
+
+  let brandAllowed = false;
+
+  const guardSubmit = (e) => {
+    if(!brandAllowed){
+      e.preventDefault();
+      Swal.fire({
+        icon: 'info',
+        title: 'Marka Seçimi Gerekli',
+        text: 'Formu açmak için bir marka seçin.',
+        confirmButtonText: 'Tamam'
+      });
+    }
+  };
+
+  form.addEventListener('submit', guardSubmit);
+
+  const brandOptions = {
+    LG: 'LG',
+    PHILIPS: 'PHILIPS',
+    PROFILO: 'PROFİLO',
+    TCL: 'TCL',
+    XIAOMI: 'XİAOMİ',
+    THOMSON: 'THOMSON'
+  };
+
+  const showBrandChooser = () => {
+    Swal.fire({
+      title: 'Televizyon Markası',
+      text: 'Lütfen servis talebi için marka seçin.',
+      input: 'select',
+      inputOptions: brandOptions,
+      inputPlaceholder: 'Bir marka seçin',
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      confirmButtonText: 'Devam'
+    }).then((result) => {
+      if(!result.isConfirmed){
+        showBrandChooser();
+        return;
+      }
+      const selected = result.value;
+      if(selected === 'LG'){
+        brandAllowed = false;
+        helper.classList.remove('hidden');
+        helper.textContent = 'LG televizyonlar için form alınmıyor. Lütfen müşteri hizmetlerini arayın: 4446543';
+        Swal.fire({
+          icon: 'info',
+          title: 'LG için arayın',
+          html: 'LG televizyon işlemleri için <strong>4446543</strong> numaralı müşteri hizmetlerini arayın. Form doldurulmayacaktır.',
+          confirmButtonText: 'Tamam'
+        });
+        return;
+      }
+      if(selected === 'TCL'){
+        brandAllowed = false;
+        helper.classList.remove('hidden');
+        helper.textContent = 'TCL televizyonlar için form alınmıyor. Lütfen çağrı merkezi ile görüşün: 0850 20 99 825';
+        Swal.fire({
+          icon: 'info',
+          title: 'TCL için arayın',
+          html: 'TCL televizyon işlemleri için <strong>0850 20 99 825</strong> numaralı çağrı merkezini arayın. Form doldurulmayacaktır.',
+          confirmButtonText: 'Tamam'
+        });
+        return;
+      }
+
+      brandAllowed = true;
+      form.classList.remove('hidden');
+      helper.classList.remove('hidden');
+      helper.textContent = `Seçilen marka: ${brandOptions[selected] || selected}. Formu doldurabilirsiniz.`;
+      if(brandInput && !brandInput.value){
+        brandInput.value = `${brandOptions[selected] || selected} - `;
+      }
+    });
+  };
+
+  showBrandChooser();
+});
+</script>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
   // message and invoice_uploaded are provided by server

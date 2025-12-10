@@ -1,14 +1,21 @@
 {% extends "inc/base.html" %}
 {% block title %}Kayıt Listesi{% endblock %}
 {% block content %}
-<section class="mx-auto max-w-6xl px-4 py-10">
+<section class="relative mx-auto max-w-7xl px-4 py-5">
     {% if invalid_status %}
-    <div class="mb-4 rounded-2xl border border-[var(--md3-error)]/60 bg-[var(--md3-error-container)]/40 px-4 py-3 text-sm font-semibold text-[var(--md3-on-error-container)]">
+    <div class="mb-2 rounded-2xl border border-[var(--md3-error)]/60 bg-[var(--md3-error-container)]/40 px-4 py-3 text-sm font-semibold text-[var(--md3-on-error-container)]">
         Geçerli olmayan bir durum bağlantısı seçildi. Tüm kayıtlar gösteriliyor.
     </div>
     {% endif %}
 
-    <form id="bulk-move-form" method="post" action="{{ url_for('bulk_move_entries') }}" class="mb-4 flex flex-col gap-3 rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-4 py-3 shadow-sm shadow-[var(--md3-primary)]/10">
+    <div class="mb-3">
+        <button type="button" data-bulk-toggle class="inline-flex items-center gap-2 rounded-full border border-[var(--md3-outline)]/60 px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:border-[var(--md3-primary)] hover:text-[var(--md3-primary)]">
+            <span class="material-symbols-rounded text-base">select_all</span>
+            <span>Toplu taşıma için tıklayın</span>
+        </button>
+    </div>
+
+    <form id="bulk-move-form" method="post" action="{{ url_for('bulk_move_entries') }}" data-bulk-section class="mb-4 hidden flex-col gap-3 rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-4 py-3 shadow-sm shadow-[var(--md3-primary)]/10">
         <div class="flex flex-wrap items-center gap-3">
             <div class="flex items-center gap-2">
                 <label for="target_status" class="text-sm font-semibold text-[var(--md3-on-surface)]">Hedef Liste</label>
@@ -30,7 +37,7 @@
         <table class="min-w-full divide-y divide-[var(--md3-outline)]/30 whitespace-nowrap text-sm" data-entry-table data-level="{{ current_user_level }}">
             <thead class="bg-[var(--md3-primary-container)]/40 text-left text-xs font-semibold uppercase tracking-wide text-[var(--md3-on-primary-container)]">
                 <tr>
-                    <th class="px-4 py-3 text-center">
+                    <th class="hidden px-4 py-3 text-center" data-selection-column>
                         <input type="checkbox" class="h-4 w-4 accent-[var(--md3-primary)]" data-select-all>
                     </th>
                     <th class="px-4 py-3">Ad Soyad</th>
@@ -43,7 +50,7 @@
             <tbody class="divide-y divide-[var(--md3-outline)]/20 text-sm text-[var(--md3-on-surface)]" data-entry-body>
                 {% for entry in entries %}
                 <tr class="hover:bg-[var(--md3-secondary-container)]/20 transition" data-entry-row data-brand="{{ entry.brand_model | upper }}">
-                    <td class="px-4 py-3 text-center">
+                    <td class="hidden px-4 py-3 text-center" data-selection-cell>
                         <input type="checkbox" class="h-4 w-4 accent-[var(--md3-primary)]" data-entry-checkbox form="bulk-move-form" name="entry_ids" value="{{ entry._id }}">
                     </td>
                     <td class="px-4 py-3 font-semibold">
@@ -51,7 +58,8 @@
                             {% if entry.warranty_status == "garantili" %}
                             <span class="inline-flex h-2.5 w-2.5 animate-pulse rounded-full bg-green-500"></span>
                             {% endif %}
-                            {{ entry.full_name or "-" }}
+                            {% set _name = entry.full_name or "-" %}
+                            {{ _name[:25] ~ ('...' if _name|length > 25 else '') }}
                         </div>
                         <div class="text-xs font-normal text-[var(--md3-on-surface-variant)]">
                             {{ entry.created_at.strftime("%d.%m.%Y %H:%M") if entry.created_at }}
@@ -129,6 +137,20 @@ document.addEventListener('DOMContentLoaded', function(){
     const selectAll = document.querySelector('[data-select-all]');
     const entryCheckboxes = Array.from(document.querySelectorAll('[data-entry-checkbox]'));
     const bulkForm = document.getElementById('bulk-move-form');
+    const bulkToggle = document.querySelector('[data-bulk-toggle]');
+    const bulkSection = document.querySelector('[data-bulk-section]');
+    const selectionColumns = document.querySelectorAll('[data-selection-column]');
+    const selectionCells = document.querySelectorAll('[data-selection-cell]');
+
+    const revealBulkMove = () => {
+        bulkSection?.classList.remove('hidden');
+        selectionColumns.forEach(el => el.classList.remove('hidden'));
+        selectionCells.forEach(el => el.classList.remove('hidden'));
+        bulkToggle?.classList.add('hidden');
+    };
+
+    bulkToggle?.addEventListener('click', revealBulkMove);
+
     selectAll?.addEventListener('change', function(){
         entryCheckboxes.forEach(cb => {
             cb.checked = selectAll.checked;

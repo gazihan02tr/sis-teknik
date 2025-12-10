@@ -2209,28 +2209,6 @@ def close_montaj_entry(entry_id):
     return redirect(url_for("montaj_kapama"))
 
 
-@app.route('/montaj-end/<entry_id>')
-@kurulum_login_required
-def montaj_end(entry_id):
-    kurulum_id = session.get("kurulum_id")
-    try:
-        obj_id = ObjectId(entry_id)
-    except Exception:
-        abort(404)
-    entry = montaj_entries.find_one({"_id": obj_id})
-    if not entry or not _entry_assigned_to_kurulum(entry, kurulum_id):
-        abort(403)
-    entry_view = decrypt_entry(entry)
-    documents = entry_view.get("montaj_documents") or []
-    images = entry_view.get("montaj_images") or []
-    return render_template(
-        "montaj_end.html",
-        entry=entry_view,
-        documents=documents,
-        images=images,
-    )
-
-
 def transform_import_record(record: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     full_name = to_turkish_upper(str(record.get("isim", "")).strip())
     if not full_name:

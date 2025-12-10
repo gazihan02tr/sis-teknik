@@ -96,7 +96,7 @@
   </div>
 
   {% if entries %}
-  <div class="grid gap-6">
+  <div class="grid gap-6" data-entry-grid>
     {% for entry in entries %}
     <article
       id="entry-{{ entry._id }}"
@@ -217,11 +217,12 @@
             <span class="material-symbols-rounded">sticky_note_2</span>
           </button>
           
-          <a href="{{ url_for('montaj_end', entry_id=entry._id) }}" 
-             class="flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-5 py-2.5 text-sm font-bold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition-transform hover:scale-[1.02] active:scale-95">
+          <button type="button"
+             class="flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-5 py-2.5 text-sm font-bold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition-transform hover:scale-[1.02] active:scale-95"
+             data-close-entry data-entry-id="{{ entry._id }}" data-entry-name="{{ entry.full_name }}" data-has-invoice="{{ 'true' if entry.invoice_image_path else 'false' }}">
             <span>Montajı Bitir</span>
             <span class="material-symbols-rounded text-lg">arrow_forward</span>
-          </a>
+          </button>
         </div>
       </footer>
     </article>
@@ -279,6 +280,12 @@
     </dialog>
     {% endfor %}
   </div>
+  <div class="hidden flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-[var(--md3-outline)]/40 p-12 text-center opacity-60" data-empty-state>
+    <div class="rounded-full bg-[var(--md3-surface-variant)] p-4">
+      <span class="material-symbols-rounded text-4xl text-[var(--md3-on-surface-variant)]">inbox</span>
+    </div>
+    <p class="text-lg font-medium text-[var(--md3-on-surface-variant)]">Şu an atanmış montaj kaydı yok.</p>
+  </div>
   {% else %}
   <div class="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-[var(--md3-outline)]/40 p-12 text-center opacity-60">
     <div class="rounded-full bg-[var(--md3-surface-variant)] p-4">
@@ -288,6 +295,86 @@
   </div>
   {% endif %}
 </section>
+
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm" data-close-modal>
+  <div class="relative w-full max-w-xl rounded-3xl border border-[var(--md3-outline)]/30 bg-[var(--md3-surface)] p-6 shadow-2xl" data-close-modal-panel>
+    <div class="flex items-start justify-between gap-3">
+      <div class="space-y-1">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--md3-on-surface-variant)]">Montajı Bitir</p>
+        <h3 class="text-lg font-bold text-[var(--md3-on-surface)] truncate" data-close-name>Seçili kayıt</h3>
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">Bu montaj kaydını kapatmak için 6 fotoğrafı yükleyin.</p>
+      </div>
+      <button type="button" class="rounded-full p-2 text-[var(--md3-on-surface-variant)] hover:bg-[var(--md3-on-surface)]/5" data-close-cancel>
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+
+    <form class="mt-4 space-y-4" data-close-form enctype="multipart/form-data" novalidate>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)]/60 px-4 py-3">
+        <label class="flex items-center gap-2 text-sm font-semibold text-[var(--md3-on-surface)]">
+          Montaj Türü *
+          <select name="montaj_type" required class="ml-auto w-48 rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:ring-1 focus:ring-[var(--md3-primary)] focus:outline-none">
+            <option value="" disabled selected>Seçiniz</option>
+            <option value="Kuruldu - Duvar">Kuruldu - Duvar</option>
+            <option value="Kuruldu - Sehpa">Kuruldu - Sehpa</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]" data-invoice-wrapper>
+          Cihaz Faturası
+          <input type="file" name="fatura" accept="image/*" required data-invoice-input data-close-file data-label="Cihaz Faturası" data-required="true" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Servis Fişi
+          <input type="file" name="kurulum_fisi" accept="image/*" required data-close-file data-label="Servis Fişi" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Çalışma Saati
+          <input type="file" name="calisma_saati" accept="image/*" required data-close-file data-label="Çalışma Saati" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Cihaz Barkod
+          <input type="file" name="cihaz_ark_etiket" accept="image/*" required data-close-file data-label="Cihaz Barkod" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Cihaz Çalışır Resmi
+          <input type="file" name="images" accept="image/*" required data-close-file data-label="Cihaz Çalışır Resmi" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
+          Kutu Resmi
+          <input type="file" name="images" accept="image/*" required data-close-file data-label="Kutu Resmi" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+      </div>
+
+      <div class="flex items-center gap-3 rounded-2xl border border-dashed border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/60 px-4 py-3 text-sm text-[var(--md3-on-surface-variant)] hidden" data-invoice-toggle-wrapper>
+        <input type="checkbox" id="invoice-toggle" class="h-4 w-4 rounded border-[var(--md3-outline)] text-[var(--md3-primary)] focus:ring-[var(--md3-primary)]" data-invoice-toggle>
+        <label for="invoice-toggle" class="flex-1 cursor-pointer select-none leading-snug">
+          Fatura daha önce yüklü. Eğer okunmuyorsa/yanlışsa burayı işaretleyip yeni fatura yükleyin.
+        </label>
+      </div>
+    </form>
+
+    <div class="mt-6 flex flex-wrap justify-end gap-3">
+      <button type="button" class="rounded-full border border-[var(--md3-outline)]/50 px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)] hover:bg-[var(--md3-surface-variant)]/40" data-close-cancel>Vazgeç</button>
+      <button type="button" class="flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-4 py-2 text-sm font-bold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition hover:bg-[var(--md3-primary)]/90" data-close-confirm>
+        <span class="material-symbols-rounded text-base">check_circle</span>
+        <span>Montajı Bitir</span>
+      </button>
+    </div>
+
+    <div class="mt-3 hidden flex-col gap-2" data-close-progress>
+      <div class="flex items-center justify-between text-xs font-semibold text-[var(--md3-on-surface-variant)]">
+        <span>İşlem ilerlemesi</span>
+        <span data-close-progress-text>0%</span>
+      </div>
+      <div class="h-2 w-full rounded-full bg-[var(--md3-surface-variant)] overflow-hidden">
+        <div class="h-full w-0 rounded-full bg-[var(--md3-primary)] transition-all duration-200" data-close-progress-fill></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -395,6 +482,148 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const syncEmptyState = () => {
+    const grid = document.querySelector("[data-entry-grid]");
+    const emptyState = document.querySelector("[data-empty-state]");
+    if (!grid || !emptyState) return;
+    const hasCard = !!grid.querySelector("article");
+    emptyState.classList.toggle("hidden", hasCard);
+  };
+
+  // --- Montajı Bitir Modal ---
+  const closeModal = document.querySelector("[data-close-modal]");
+  const closeModalName = closeModal?.querySelector("[data-close-name]");
+  const closeModalConfirm = closeModal?.querySelector("[data-close-confirm]");
+  const closeModalForm = closeModal?.querySelector("[data-close-form]");
+  const closeFileInputs = closeModalForm ? Array.from(closeModalForm.querySelectorAll("[data-close-file]")) : [];
+  const invoiceInput = closeModalForm?.querySelector("[data-invoice-input]");
+  const invoiceWrapper = closeModalForm?.querySelector("[data-invoice-wrapper]");
+  const invoiceToggleWrapper = closeModalForm?.querySelector("[data-invoice-toggle-wrapper]");
+  const invoiceToggle = closeModalForm?.querySelector("[data-invoice-toggle]");
+  const montajTypeSelect = closeModalForm?.querySelector("[name='montaj_type']");
+  const progressBox = closeModalForm?.querySelector("[data-close-progress]");
+  const progressFill = closeModalForm?.querySelector("[data-close-progress-fill]");
+  const progressText = closeModalForm?.querySelector("[data-close-progress-text]");
+  const confirmDefaultHTML = closeModalConfirm?.innerHTML;
+  let pendingClose = null;
+  let progressTimer = null;
+
+  const resetCloseButtons = (triggerBtn, originalHTML) => {
+    if (closeModalConfirm) {
+      closeModalConfirm.disabled = false;
+      closeModalConfirm.innerHTML = confirmDefaultHTML;
+    }
+    if (triggerBtn && typeof originalHTML === "string") {
+      triggerBtn.disabled = false;
+      triggerBtn.innerHTML = originalHTML;
+    }
+  };
+
+  const hideCloseModal = () => {
+    if (!closeModal) return;
+    closeModal.classList.add("hidden");
+    document.body.style.overflow = "";
+    pendingClose = null;
+    resetCloseButtons();
+    stopProgress();
+  };
+
+  const applyInvoiceVisibility = (hasInvoice) => {
+    if (!invoiceInput || !invoiceWrapper) return;
+    const shouldShow = !hasInvoice || invoiceToggle?.checked;
+    invoiceWrapper.classList.toggle("hidden", hasInvoice && !shouldShow);
+    if (shouldShow) {
+      invoiceInput.setAttribute("required", "required");
+      invoiceInput.setAttribute("data-required", "true");
+    } else {
+      invoiceInput.removeAttribute("required");
+      invoiceInput.setAttribute("data-required", "false");
+      invoiceInput.value = "";
+    }
+  };
+
+  const toggleInvoiceRequirement = (hasInvoice) => {
+    if (invoiceToggleWrapper) {
+      invoiceToggleWrapper.classList.toggle("hidden", !hasInvoice);
+    }
+    if (invoiceToggle) {
+      invoiceToggle.checked = false;
+      invoiceToggle.onchange = () => applyInvoiceVisibility(hasInvoice);
+    }
+    applyInvoiceVisibility(hasInvoice);
+  };
+
+  const updateProgressUI = (val) => {
+    if (progressFill) progressFill.style.width = `${val}%`;
+    if (progressText) progressText.textContent = `${Math.round(val)}%`;
+  };
+
+  const resetProgress = () => {
+    if (progressBox) progressBox.classList.add("hidden");
+    updateProgressUI(0);
+    if (progressTimer) {
+      clearInterval(progressTimer);
+      progressTimer = null;
+    }
+  };
+
+  const startProgress = () => {
+    if (!progressBox) return;
+    resetProgress();
+    progressBox.classList.remove("hidden");
+    let current = 10;
+    updateProgressUI(current);
+    progressTimer = setInterval(() => {
+      current = Math.min(90, current + Math.random() * 8 + 2);
+      updateProgressUI(current);
+    }, 250);
+  };
+
+  const finishProgress = () => {
+    if (progressTimer) {
+      clearInterval(progressTimer);
+      progressTimer = null;
+    }
+    updateProgressUI(100);
+    setTimeout(resetProgress, 600);
+  };
+
+  const stopProgress = () => {
+    if (progressTimer) {
+      clearInterval(progressTimer);
+      progressTimer = null;
+    }
+    resetProgress();
+  };
+
+  const showCloseModal = (entryId, name, triggerBtn, hasInvoice = false) => {
+    if (!closeModal) return;
+    pendingClose = { entryId, name, triggerBtn };
+    if (closeModalName) closeModalName.textContent = name;
+    if (montajTypeSelect) montajTypeSelect.value = "";
+    resetProgress();
+    toggleInvoiceRequirement(hasInvoice);
+    closeModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => closeModalConfirm?.focus(), 60);
+  };
+
+  if (closeModal) {
+    closeModal.addEventListener("click", (e) => {
+      if (e.target === closeModal) hideCloseModal();
+    });
+  }
+
+  document.querySelectorAll("[data-close-cancel]").forEach(btn => {
+    btn.addEventListener("click", hideCloseModal);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && closeModal && !closeModal.classList.contains("hidden")) {
+      hideCloseModal();
+    }
+  });
+
   // --- Modal Yönetimi ---
   const toggleModal = (entryId, show) => {
     const modal = document.querySelector(`[data-note-modal="${entryId}"]`);
@@ -476,6 +705,86 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // --- Montajı Bitir (AJAX) ---
+  document.querySelectorAll("[data-close-entry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const entryId = btn.dataset.entryId;
+      if (!entryId) return;
+      const name = btn.dataset.entryName || "kayıt";
+      const hasInvoice = btn.dataset.hasInvoice === "true";
+      showCloseModal(entryId, name, btn, hasInvoice);
+    });
+  });
+
+  closeModalConfirm?.addEventListener("click", async () => {
+    if (!pendingClose?.entryId) return;
+    const { entryId, triggerBtn } = pendingClose;
+
+    if (montajTypeSelect && !montajTypeSelect.value) {
+      createToast("Montaj türünü seçin", "error");
+      montajTypeSelect.focus();
+      return;
+    }
+
+    // Dosya doğrulama
+    const missing = closeFileInputs.filter(inp => {
+      const required = inp.getAttribute("data-required") !== "false";
+      return required && (!inp.files || inp.files.length === 0);
+    });
+    if (missing.length) {
+      const labels = missing.map(inp => inp.getAttribute("data-label") || "fotoğraf").join(", ");
+      createToast(`Eksik: ${labels}`, "error");
+      missing[0]?.focus();
+      return;
+    }
+
+    const payload = new FormData(closeModalForm || undefined);
+    // Tüm dosyaları ayrıca images listesine ekle ki eksik kaybolmasın
+    closeFileInputs.forEach(inp => {
+      if (inp.name === "images") return;
+      Array.from(inp.files || []).forEach(file => payload.append("images", file));
+    });
+
+    const originalHTML = triggerBtn?.innerHTML;
+    const loadingHTML = '<span class="material-symbols-rounded animate-spin text-lg">progress_activity</span>';
+
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.innerHTML = loadingHTML;
+    }
+    if (closeModalConfirm) {
+      closeModalConfirm.disabled = true;
+      closeModalConfirm.innerHTML = loadingHTML;
+    }
+    startProgress();
+
+    try {
+      const response = await fetch(`/montaj-kapama/${entryId}/close`, {
+        method: "POST",
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+        body: payload,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!data?.success) throw new Error(data?.message || "İşlem başarısız");
+
+      const card = document.getElementById(`entry-${entryId}`);
+      card?.remove();
+      finishProgress();
+      createToast("Montaj kapatıldı");
+      hideCloseModal();
+      syncEmptyState();
+    } catch (err) {
+      console.error(err);
+      createToast("Montaj kapatılamadı", "error");
+    } finally {
+      resetCloseButtons(triggerBtn, originalHTML);
+      stopProgress();
+    }
+  });
+
+  syncEmptyState();
 });
 </script>
 {% endblock %}
