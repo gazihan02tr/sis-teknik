@@ -64,6 +64,8 @@ kurulum_location_collection = db["kurulum_locations"]
 settings_collection = db["settings"]
 audit_collection = db["audit_logs"]
 irsaliye_collection = db["irsaliyeler"]
+montaj_reports_collection = db["montaj_reports"]
+aski_aparat_collection = db["aski_aparat"]
 IMAGE_SUBDIR = ""
 IMPORT_SUBDIR = ""
 IMAGE_DIR = Path(app.static_folder)
@@ -361,6 +363,72 @@ def log_audit(entry_id: str, action: str, details: str = ""):
         audit_collection.insert_one(payload)
     except Exception:
         pass
+
+
+def _classify_montaj_type(raw: Optional[str]) -> str:
+    """Return normalized montaj type label."""
+    text = (raw or "").lower()
+    if "duvar" in text:
+        return "Kuruldu - Duvar"
+    if "sehpa" in text:
+        return "Kuruldu - Sehpa"
+    return raw or ""
+
+
+def _build_montaj_report_doc(entry_view: Dict[str, Any], montaj_type: str, closed_at: datetime) -> Dict[str, Any]:
+    """Create a durable snapshot for monthly reports so deletions do not erase history."""
+    entry_id = str(entry_view.get("_id") or entry_view.get("id") or "")
+    phone = entry_view.get("phone") or ""
+    # Phones stored on entries are already decrypted via decrypt_entry.
+    assigned_raw = entry_view.get("assigned_technicians") or []
+    assigned_ids: List[str] = []
+    for val in assigned_raw:
+        try:
+            if isinstance(val, ObjectId):
+                assigned_ids.append(str(val))
+            else:
+                assigned_ids.append(str(val))
+        except Exception:
+            continue
+    assigned_names = entry_view.get("assigned_technician_names") or _names_from_object_ids(assigned_raw)
+    closed_by = entry_view.get("closed_by") or {}
+    closed_by_id = closed_by.get("id")
+    closed_by_name = closed_by.get("name") or closed_by.get("username") or ""
+    doc = {
+        "entry_id": entry_id,
+        "full_name": entry_view.get("full_name") or "",
+        "phone": phone,
+        "service_type": entry_view.get("service_type") or "",
+        "brand_model": entry_view.get("brand_model") or "",
+        "montaj_type": _classify_montaj_type(montaj_type),
+        "closed_at": closed_at,
+        "month_key": closed_at.strftime("%Y-%m"),
+        "created_at": closed_at,
+        "updated_at": closed_at,
+        "assigned_technicians": assigned_ids,
+        "assigned_names": assigned_names,
+        "closed_by_id": closed_by_id,
+        "closed_by_name": closed_by_name,
+    }
+    return doc
+
+
+def _persist_montaj_report(entry_view: Dict[str, Any], montaj_type: str, closed_at: datetime) -> None:
+    """Store/refresh monthly report snapshot for a montaj closure."""
+    if not entry_view:
+        return
+    doc = _build_montaj_report_doc(entry_view, montaj_type, closed_at)
+    if not doc.get("entry_id"):
+        return
+    try:
+        montaj_reports_collection.update_one(
+            {"entry_id": doc["entry_id"]},
+            {"$set": doc},
+            upsert=True,
+        )
+    except Exception:
+        # Reporting should not block the close flow.
+        current_app.logger.exception("Montaj rapor arşivi yazılamadı.")
 
 
 def humanize_status_text(text: Optional[str]) -> str:
@@ -910,6 +978,10 @@ def login_required(view):
         "montaj_kapama",
         "close_montaj_entry",
         "save_kurulum_note",
+        "kurulum_monthly_report",
+        "aski_aparat_list",
+        "aski_aparat_create",
+        "aski_aparat_clear",
         "static",
         "static_file",  # if used
     }
@@ -1651,7 +1723,16 @@ def bayi():
 @login_required
 def kurulum_listesi():
     # montaj records are stored separately in `montaj_entries`
-    cursor = montaj_entries.find({"service_type": {"$exists": True, "$ne": ""}}).sort("created_at", -1)
+    selected_tech_id = (request.args.get("tech") or "").strip()
+    query: Dict[str, Any] = {"service_type": {"$exists": True, "$ne": ""}}
+    if selected_tech_id:
+        try:
+            selected_obj = ObjectId(selected_tech_id)
+        except Exception:
+            selected_obj = None
+        query["assigned_technicians"] = {"$in": [selected_obj, selected_tech_id]} if selected_obj else selected_tech_id
+
+    cursor = montaj_entries.find(query).sort("created_at", -1)
     entries = [decrypt_entry(entry) for entry in cursor]
     tech_cursor = list(kurulum_ekip_collection.find({}, {"full_name": 1, "username": 1}))
     tech_map = {}
@@ -1715,6 +1796,7 @@ def kurulum_listesi():
         techs=techs,
         today_tech_counts=today_tech_counts,
         status_titles=STATUS_TITLE_MAP,
+        selected_tech_id=selected_tech_id,
     )
 
 
@@ -1747,6 +1829,290 @@ def kurulum_latest_json():
 
     items = [_serialize_entry(entry) for entry in cursor]
     return jsonify({"total": total, "count": len(items), "limit": limit, "items": items})
+
+
+@app.route("/kurulum/aylik-rapor")
+@login_required
+def kurulum_monthly_report():
+    """Return ayın 1'inden seçilen güne kadar kurulum özeti (Duvar/Sehpa + liste)."""
+    date_param = (request.args.get("tarih") or "").strip()
+    start_param = (request.args.get("baslangic") or "").strip()
+    tech_filter = (request.args.get("tech") or "").strip()
+    tech_obj = None
+    tech_name_fallback = None
+    def _norm(val: str) -> str:
+        return (val or "").strip().lower()
+    if tech_filter:
+        try:
+            tech_obj = ObjectId(tech_filter)
+        except Exception:
+            tech_obj = None
+        tech_name_fallback = _get_technician_display_name(tech_filter)
+    try:
+        target_date = datetime.strptime(date_param, "%Y-%m-%d").date()
+    except Exception:
+        target_date = get_local_now().date()
+    try:
+        start_date = datetime.strptime(start_param, "%Y-%m-%d").date()
+    except Exception:
+        start_date = target_date.replace(day=1)
+    if start_date > target_date:
+        start_date, target_date = target_date, start_date
+    start_dt = datetime.combine(start_date, datetime.min.time())
+    end_dt = datetime.combine(target_date, datetime.max.time()).replace(microsecond=0)
+
+    # Fetch archived closures first (persists even if montaj kayıtları silindi)
+    archive_query: Dict[str, Any] = {"closed_at": {"$gte": start_dt, "$lte": end_dt}}
+    if tech_filter:
+        ors = [{"assigned_technicians": {"$in": [tech_filter]}}, {"closed_by_id": tech_filter}, {"closed_by.id": tech_filter}]
+        if tech_obj:
+            ors.append({"assigned_technicians": {"$in": [tech_obj]}})
+            ors.append({"closed_by_id": str(tech_obj)})
+            ors.append({"closed_by.id": str(tech_obj)})
+        if tech_name_fallback:
+            ors.append({"assigned_names": {"$in": [tech_name_fallback]}})
+            ors.append({"closed_by_name": tech_name_fallback})
+            ors.append({"closed_by.name": tech_name_fallback})
+        archive_query["$or"] = ors
+    archive_cursor = montaj_reports_collection.find(archive_query)
+    archive_docs = list(archive_cursor)
+    existing_ids = {doc.get("entry_id") for doc in archive_docs if doc.get("entry_id")}
+
+    # Backfill from live montaj entries if needed (also writes to archive for gelecekte kullanım)
+    live_query = {
+        "status": "teslim-edildi",
+        "montaj_type": {"$exists": True, "$ne": ""},
+        "updated_at": {"$gte": start_dt, "$lte": end_dt},
+    }
+    if tech_filter:
+        live_query["assigned_technicians"] = {"$in": [tech_obj, tech_filter]} if tech_obj else tech_filter
+    for entry in montaj_entries.find(live_query):
+        entry_id = str(entry.get("_id"))
+        if entry_id in existing_ids:
+            continue
+        entry_view = decrypt_entry(entry) or {}
+        entry_view["_id"] = entry.get("_id")
+        assigned_raw = entry.get("assigned_technicians") or []
+        entry_view["assigned_technicians"] = assigned_raw
+        entry_view["assigned_technician_names"] = _names_from_object_ids(assigned_raw)
+        entry_view["closed_by"] = entry.get("closed_by") or {}
+        entry_view["_id"] = entry.get("_id")
+        closed_at = entry.get("updated_at") or entry.get("last_status_change_at") or entry.get("created_at") or get_local_now()
+        doc = _build_montaj_report_doc(entry_view, entry.get("montaj_type") or "", closed_at)
+        _persist_montaj_report(entry_view, entry.get("montaj_type") or "", closed_at)
+        archive_docs.append(doc)
+        existing_ids.add(entry_id)
+
+    def _type_key(text: str) -> str:
+        lowered = (text or "").lower()
+        if "duvar" in lowered:
+            return "duvar"
+        if "sehpa" in lowered:
+            return "sehpa"
+        return "other"
+
+    counts = {"duvar": 0, "sehpa": 0, "other": 0}
+    items = []
+    for doc in archive_docs:
+        if tech_filter:
+            # Extra guard for eski arşiv kayıtları
+            assigned_ids = doc.get("assigned_technicians") or []
+            assigned_names = doc.get("assigned_names") or []
+            closed_by_doc = doc.get("closed_by") or {}
+            closed_by_id = str(doc.get("closed_by_id") or closed_by_doc.get("id") or "")
+            closed_by_name_doc = (
+                doc.get("closed_by_name")
+                or closed_by_doc.get("name")
+                or closed_by_doc.get("username")
+                or ""
+            )
+            matches_closer_id = bool(tech_filter and closed_by_id and (closed_by_id == tech_filter or (tech_obj and closed_by_id == str(tech_obj))))
+            matches_closer_name = bool(tech_name_fallback and _norm(closed_by_name_doc) == _norm(tech_name_fallback))
+            matches_assigned = tech_filter in {str(v) for v in assigned_ids} or (tech_obj and tech_obj in assigned_ids)
+            matches_assigned_name = bool(tech_name_fallback and tech_name_fallback in assigned_names)
+
+            if closed_by_id or closed_by_name_doc:
+                if not (matches_closer_id or matches_closer_name):
+                    continue
+            else:
+                if not (matches_assigned or matches_assigned_name):
+                    continue
+
+        closed_at = doc.get("closed_at")
+        if isinstance(closed_at, datetime):
+            closed_iso = closed_at.isoformat()
+            closed_display = closed_at.strftime("%d.%m.%Y %H:%M")
+        else:
+            closed_iso = closed_at
+            closed_display = closed_at
+        mtype = _classify_montaj_type(doc.get("montaj_type"))
+        key = _type_key(mtype)
+        if key in counts:
+            counts[key] += 1
+        assigned_names = doc.get("assigned_names") or []
+        closed_by_doc = doc.get("closed_by") or {}
+        closed_by_name = (
+            doc.get("closed_by_name")
+            or closed_by_doc.get("name")
+            or closed_by_doc.get("username")
+            or (assigned_names[0] if assigned_names else None)
+            or "-"
+        )
+        if tech_filter:
+            # Sadece seçilen kapatanı göster
+            if tech_name_fallback and _norm(closed_by_name) == _norm(tech_name_fallback):
+                assigned_names = [tech_name_fallback]
+                closed_by_name = tech_name_fallback
+            elif tech_name_fallback:
+                assigned_names = [tech_name_fallback]
+        item = {
+            "entry_id": doc.get("entry_id"),
+            "full_name": doc.get("full_name") or "",
+            "phone": doc.get("phone") or "",
+            "montaj_type": mtype,
+            "service_type": doc.get("service_type") or "",
+            "brand_model": doc.get("brand_model") or "",
+            "closed_at": closed_iso,
+            "closed_at_display": closed_display,
+            "assigned_names": assigned_names,
+            "closed_by": closed_by_name,
+        }
+        items.append(item)
+
+    items.sort(key=lambda i: i.get("closed_at") or "", reverse=True)
+    total = len(items)
+    return jsonify(
+        {
+            "success": True,
+            "range": {
+                "start": start_dt.isoformat(),
+                "end": end_dt.isoformat(),
+                "label": f"{start_date.strftime('%d.%m.%Y')} - {target_date.strftime('%d.%m.%Y')}",
+            },
+            "counts": counts,
+            "total": total,
+            "items": items,
+        }
+    )
+
+
+def _parse_date_param(raw: str) -> Optional[datetime.date]:
+    try:
+        return datetime.strptime(raw, "%Y-%m-%d").date()
+    except Exception:
+        return None
+
+
+@app.route("/api/aski", methods=["GET"])
+@login_required
+def aski_aparat_list():
+    start_param = (request.args.get("start") or request.args.get("baslangic") or "").strip()
+    end_param = (request.args.get("end") or request.args.get("bitis") or request.args.get("tarih") or "").strip()
+    today = get_local_now().date()
+    start_date = _parse_date_param(start_param) or today.replace(day=1)
+    end_date = _parse_date_param(end_param) or today
+    if start_date > end_date:
+        start_date, end_date = end_date, start_date
+    start_dt = datetime.combine(start_date, datetime.min.time())
+    end_dt = datetime.combine(end_date, datetime.max.time()).replace(microsecond=0)
+
+    query = {"created_at": {"$gte": start_dt, "$lte": end_dt}}
+    cursor = aski_aparat_collection.find(query).sort("created_at", -1)
+
+    counts = {"buyuk": 0, "kucuk": 0}
+    items = []
+    for doc in cursor:
+        size = (doc.get("size") or "kucuk").lower()
+        qty = 0
+        try:
+            qty = int(doc.get("quantity") or 0)
+        except Exception:
+            qty = 0
+        if size in counts:
+            counts[size] += qty
+        created_at = doc.get("created_at")
+        if isinstance(created_at, datetime):
+            created_iso = created_at.isoformat()
+            created_display = created_at.strftime("%d.%m.%Y %H:%M")
+        else:
+            created_iso = created_at
+            created_display = created_at
+        size_label = "Büyük Aparat" if size == "buyuk" else "Küçük Aparat"
+        items.append(
+            {
+                "id": str(doc.get("_id")),
+                "size": size,
+                "size_label": size_label,
+                "quantity": qty,
+                "created_at": created_iso,
+                "created_display": created_display,
+                "text": f"{qty} adet {size_label.lower()} alındı",
+            }
+        )
+
+    return jsonify(
+        {
+            "success": True,
+            "counts": counts,
+            "total": len(items),
+            "items": items,
+            "range": {
+                "start": start_dt.isoformat(),
+                "end": end_dt.isoformat(),
+                "label": f"{start_date.strftime('%d.%m.%Y')} - {end_date.strftime('%d.%m.%Y')}",
+            },
+        }
+    )
+
+
+@app.route("/api/aski", methods=["POST"])
+@login_required
+def aski_aparat_create():
+    size_raw = (request.form.get("size") or "kucuk").strip().lower()
+    size = "buyuk" if "buy" in size_raw else "kucuk"
+    try:
+        quantity = int(request.form.get("quantity") or 0)
+    except Exception:
+        quantity = 0
+    if quantity <= 0:
+        return jsonify({"success": False, "message": "Adet 1 veya daha büyük olmalı."}), 400
+    now = get_local_now()
+    doc = {
+        "size": size,
+        "quantity": quantity,
+        "created_at": now,
+    }
+    result = aski_aparat_collection.insert_one(doc)
+    size_label = "Büyük Aparat" if size == "buyuk" else "Küçük Aparat"
+    payload = {
+        "id": str(result.inserted_id),
+        "size": size,
+        "size_label": size_label,
+        "quantity": quantity,
+        "created_at": now.isoformat(),
+        "created_display": now.strftime("%d.%m.%Y %H:%M"),
+        "text": f"{quantity} adet {size_label.lower()} alındı",
+    }
+    return jsonify({"success": True, "item": payload})
+
+
+@app.route("/api/aski", methods=["DELETE"])
+@login_required
+def aski_aparat_clear():
+    start_param = (request.args.get("start") or request.args.get("baslangic") or "").strip()
+    end_param = (request.args.get("end") or request.args.get("bitis") or request.args.get("tarih") or "").strip()
+    query: Dict[str, Any] = {}
+    if start_param or end_param:
+        today = get_local_now().date()
+        start_date = _parse_date_param(start_param) or today.replace(day=1)
+        end_date = _parse_date_param(end_param) or today
+        if start_date > end_date:
+            start_date, end_date = end_date, start_date
+        start_dt = datetime.combine(start_date, datetime.min.time())
+        end_dt = datetime.combine(end_date, datetime.max.time()).replace(microsecond=0)
+        query["created_at"] = {"$gte": start_dt, "$lte": end_dt}
+    result = aski_aparat_collection.delete_many(query)
+    return jsonify({"success": True, "deleted": result.deleted_count})
 
 
 @app.route('/kurulum/<entry_id>/note', methods=['POST'])
@@ -2068,6 +2434,9 @@ def close_montaj_entry(entry_id):
         abort(403)
 
     entry_view = decrypt_entry(entry)
+    assigned_raw_close = entry.get("assigned_technicians") or []
+    entry_view["assigned_technicians"] = assigned_raw_close
+    entry_view["assigned_technician_names"] = _names_from_object_ids(assigned_raw_close)
     slug_name = slugify(entry_view.get("full_name")) if entry_view else "musteri"
 
     montaj_type = request.form.get("montaj_type", "")
@@ -2199,6 +2568,12 @@ def close_montaj_entry(entry_id):
         }
 
     montaj_entries.update_one({"_id": obj_id}, {"$set": update_doc})
+    try:
+        entry_view["_id"] = entry.get("_id")
+        entry_view["closed_by"] = update_doc.get("closed_by") or {}
+        _persist_montaj_report(entry_view, montaj_type, now)
+    except Exception:
+        current_app.logger.exception("Montaj rapor kaydı oluşturulamadı.")
     log_audit(entry_id, "entry_updated", f"Montaj kapandı: {montaj_type or '-'}")
 
     # If request is AJAX (from client-side uploader), return JSON so frontend can update DOM without redirect

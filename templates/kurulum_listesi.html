@@ -64,8 +64,8 @@
   <div class="space-y-3 items-end">
     {% set entry_count = entries|length %}
     {% set pending_count = entry_count - installed_counter.count if entry_count >= installed_counter.count else 0 %}
-    <div class="flex justify-end-safe items-end text-sm text-[var(--md3-on-surface-variant)]">
-      <div class="inline-flex items-center gap-1.5 text-[0.9rem]">
+    <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--md3-on-surface-variant)]">
+      <div class="inline-flex items-center gap-1.5 text-[0.9rem] flex-wrap">
         <span class="inline-flex items-end gap-1.5 rounded-full bg-[var(--md3-surface-variant)]/50 px-2.5 py-1.5 font-semibold">
           <span class="material-symbols-rounded text-base text-[var(--md3-primary)]">list_alt</span>
           <span class="font-semibold text-red-600">{{ entry_count }}</span> Adet İş Emri Listelendi.
@@ -78,6 +78,20 @@
           <span class="material-symbols-rounded text-base text-red-600">cancel</span>
           <span class="font-semibold">{{ pending_count }}</span> Adet Kurulmadı.
         </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button"
+          data-open-monthly-report
+          class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition hover:-translate-y-0.5">
+          <span class="material-symbols-rounded text-base">insights</span>
+          Aylık Kurulum Raporu
+        </button>
+        <button type="button"
+          data-open-aski-modal
+          class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-secondary)] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-[var(--md3-secondary)]/20 transition hover:-translate-y-0.5">
+          <span class="material-symbols-rounded text-base">inventory_2</span>
+          Alınan Askı Aparatları
+        </button>
       </div>
     </div>
     <div class="overflow-x-auto rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] shadow-lg shadow-[var(--md3-primary)]/10">
@@ -352,6 +366,117 @@
     </form>
   </div>
 </div>
+<div id="aski-aparat-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/60 px-4 py-6">
+  <div class="w-full max-w-3xl rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] p-6 shadow-2xl shadow-[var(--md3-secondary)]/25">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Alınan Askı Aparatları</p>
+        <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Tarafımızdan alınan aparat listesi</h3>
+      </div>
+      <button type="button" data-aski-close class="text-[var(--md3-on-surface-variant)] hover:text-[var(--md3-error)]">
+        <span class="material-symbols-rounded text-xl">close</span>
+      </button>
+    </div>
+    <div class="mt-4 grid gap-3 md:grid-cols-3">
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-primary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-primary-container)]">Büyük Aparat</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-primary-container)]" data-aski-count-buyuk>0</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-secondary-container)]">Küçük Aparat</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-secondary-container)]" data-aski-count-kucuk>0</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface-variant)]/60 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-surface-variant)]">Toplam</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-surface)]" data-aski-count-toplam>0</p>
+      </div>
+    </div>
+    <form class="mt-4 grid gap-3 md:grid-cols-3 items-end" data-aski-form>
+      <label class="flex flex-col gap-1 text-sm font-semibold text-[var(--md3-on-surface)]">
+        Aparat Tipi
+        <select name="size" data-aski-size class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+          <option value="buyuk">Büyük Aparat</option>
+          <option value="kucuk" selected>Küçük Aparat</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-sm font-semibold text-[var(--md3-on-surface)]">
+        Adet
+        <input type="number" name="quantity" min="1" value="1" data-aski-qty class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+      </label>
+      <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md3-primary)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition hover:-translate-y-0.5">
+        <span class="material-symbols-rounded text-base">add</span>
+        Ekle
+      </button>
+    </form>
+    <div class="mt-4">
+      <div class="text-sm text-[var(--md3-on-surface-variant)]" data-aski-status>Liste yükleniyor...</div>
+      <ul class="mt-3 space-y-2" data-aski-list></ul>
+    </div>
+    <div class="mt-6 flex justify-end">
+      <button type="button" data-aski-clear class="mr-auto inline-flex items-center gap-2 rounded-full border border-[var(--md3-error)] px-4 py-2 text-sm font-semibold text-[var(--md3-error)] hover:bg-[var(--md3-error)]/10">Tümünü Sil</button>
+      <button type="button" data-aski-close class="rounded-full border border-[var(--md3-outline)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)]">Kapat</button>
+    </div>
+  </div>
+</div>
+<div id="monthly-report-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/60 px-4 py-6">
+  <div class="w-full max-w-3xl rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] p-6 shadow-2xl shadow-[var(--md3-primary)]/25">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Kurulum Raporu</p>
+        <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Tarih aralığına göre kurulum özeti</h3>
+      </div>
+      <button type="button" data-report-close class="text-[var(--md3-on-surface-variant)] hover:text-[var(--md3-error)]">
+        <span class="material-symbols-rounded text-xl">close</span>
+      </button>
+    </div>
+    <div class="mt-4 grid gap-3 md:grid-cols-3">
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-primary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-primary-container)]">Duvar</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-primary-container)]" data-report-count-duvar>0</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-secondary-container)]">Sehpa</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-secondary-container)]" data-report-count-sehpa>0</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface-variant)]/60 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-surface-variant)]">Toplam</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-surface)]" data-report-count-toplam>0</p>
+      </div>
+    </div>
+    <div class="mt-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="text-sm font-semibold text-[var(--md3-on-surface)] flex items-center gap-2">
+          <span class="material-symbols-rounded text-base">event</span>
+          <input type="date" data-report-start class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+          <span class="text-xs text-[var(--md3-on-surface-variant)]">Başlangıç</span>
+        </label>
+        <label class="text-sm font-semibold text-[var(--md3-on-surface)] flex items-center gap-2">
+          <span class="material-symbols-rounded text-base">event_upcoming</span>
+          <input type="date" data-report-end class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+          <span class="text-xs text-[var(--md3-on-surface-variant)]">Bitiş</span>
+        </label>
+        <label class="text-sm font-semibold text-[var(--md3-on-surface)] flex items-center gap-2">
+          <span class="material-symbols-rounded text-base">person</span>
+          <select data-report-tech class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+            <option value="">Teknisyen: Tümü</option>
+            {% for tech in techs %}
+            <option value="{{ tech.id }}">{{ tech.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <span class="text-xs text-[var(--md3-on-surface-variant)]">Başlangıç - bitiş arasında kapatılanlar</span>
+      </div>
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-primary)]" data-report-range></span>
+    </div>
+    <div class="mt-3">
+      <div class="text-sm text-[var(--md3-on-surface-variant)]" data-report-status>Rapor yükleniyor...</div>
+      <ul class="mt-3 space-y-2" data-report-list></ul>
+    </div>
+    <div class="mt-6 flex justify-end">
+      <button type="button" data-report-close class="rounded-full border border-[var(--md3-outline)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)]">Kapat</button>
+    </div>
+  </div>
+</div>
 {% endblock %}
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -617,6 +742,7 @@
         if (form) form.submit();
       });
     });
+
     document.querySelectorAll(".opens-edit-modal").forEach((btn) => {
       btn.addEventListener("click", () => {
         const entryId = btn.dataset.entryId;
@@ -630,6 +756,292 @@
         setAssignedSelections(btn.dataset.assigned || "");
         editModal?.classList.remove("hidden");
       });
+    });
+
+    // Aylık rapor modalı (ay başından seçilen güne kadar)
+    const reportModal = document.getElementById("monthly-report-modal");
+    const reportOpenBtn = document.querySelector("[data-open-monthly-report]");
+    const reportCloseBtns = reportModal?.querySelectorAll("[data-report-close]");
+    const reportStartInput = reportModal?.querySelector("[data-report-start]");
+    const reportEndInput = reportModal?.querySelector("[data-report-end]");
+    const reportTechSelect = reportModal?.querySelector("[data-report-tech]");
+    const reportStatus = reportModal?.querySelector("[data-report-status]");
+    const reportList = reportModal?.querySelector("[data-report-list]");
+    const reportRange = reportModal?.querySelector("[data-report-range]");
+    const countDuvar = reportModal?.querySelector("[data-report-count-duvar]");
+    const countSehpa = reportModal?.querySelector("[data-report-count-sehpa]");
+    const countToplam = reportModal?.querySelector("[data-report-count-toplam]");
+    const askiModal = document.getElementById("aski-aparat-modal");
+    const askiOpenBtn = document.querySelector("[data-open-aski-modal]");
+    const askiCloseBtns = askiModal?.querySelectorAll("[data-aski-close]");
+    const askiForm = askiModal?.querySelector("[data-aski-form]");
+    const askiSize = askiModal?.querySelector("[data-aski-size]");
+    const askiQty = askiModal?.querySelector("[data-aski-qty]");
+    const askiList = askiModal?.querySelector("[data-aski-list]");
+    const askiStatus = askiModal?.querySelector("[data-aski-status]");
+    const askiCountBuyuk = askiModal?.querySelector("[data-aski-count-buyuk]");
+    const askiCountKucuk = askiModal?.querySelector("[data-aski-count-kucuk]");
+    const askiCountToplam = askiModal?.querySelector("[data-aski-count-toplam]");
+    const askiClearBtn = askiModal?.querySelector("[data-aski-clear]");
+
+    const setReportLoading = (isLoading, message = "") => {
+      if (!reportStatus) return;
+      reportStatus.textContent = isLoading ? (message || "Rapor yükleniyor...") : "";
+    };
+
+    const setAskiLoading = (isLoading, message = "") => {
+      if (!askiStatus) return;
+      askiStatus.textContent = isLoading ? (message || "Liste yükleniyor...") : "";
+    };
+
+    const renderCounts = (counts, total) => {
+      if (countDuvar) countDuvar.textContent = counts?.duvar ?? 0;
+      if (countSehpa) countSehpa.textContent = counts?.sehpa ?? 0;
+      if (countToplam) countToplam.textContent = total ?? 0;
+    };
+
+    const renderReportList = (items) => {
+      if (!reportList) return;
+      reportList.innerHTML = "";
+      if (!items || !items.length) {
+        const empty = document.createElement("li");
+        empty.className = "rounded-2xl border border-dashed border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/60 px-4 py-3 text-sm text-[var(--md3-on-surface-variant)]";
+        empty.textContent = "Bu aralıkta kayıt bulunamadı.";
+        reportList.appendChild(empty);
+        return;
+      }
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between gap-3 rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/70 px-4 py-3 shadow-sm shadow-[var(--md3-primary)]/10";
+
+        const nameBlock = document.createElement("div");
+        nameBlock.className = "min-w-0";
+
+        const name = document.createElement("p");
+        name.className = "truncate text-sm font-semibold text-[var(--md3-on-surface)]";
+        name.textContent = item.full_name || "-";
+
+        const techNames = document.createElement("p");
+        techNames.className = "truncate text-[0.7rem] uppercase text-[var(--md3-on-surface-variant)]";
+        techNames.textContent = (item.assigned_names && item.assigned_names.length) ? item.assigned_names.join(" / ") : "Teknisyen atanmadı";
+
+        const closer = document.createElement("p");
+        closer.className = "truncate text-[0.7rem] text-[var(--md3-secondary)] font-semibold";
+        closer.textContent = item.closed_by ? `Kapanış: ${item.closed_by}` : "Kapanış: -";
+
+        const phone = document.createElement("p");
+        phone.className = "truncate text-xs text-[var(--md3-on-surface-variant)]";
+        phone.textContent = item.phone || "-";
+
+        nameBlock.appendChild(name);
+        nameBlock.appendChild(techNames);
+        nameBlock.appendChild(closer);
+        nameBlock.appendChild(phone);
+
+        const badge = document.createElement("span");
+        badge.className = "inline-flex items-center rounded-full border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/60 px-3 py-1 text-[0.75rem] font-semibold text-[var(--md3-on-secondary-container)]";
+        badge.textContent = item.montaj_type || "Tip yok";
+
+        li.appendChild(nameBlock);
+        li.appendChild(badge);
+        reportList.appendChild(li);
+      });
+    };
+
+    const renderAskiCounts = (counts) => {
+      if (askiCountBuyuk) askiCountBuyuk.textContent = counts?.buyuk ?? 0;
+      if (askiCountKucuk) askiCountKucuk.textContent = counts?.kucuk ?? 0;
+      if (askiCountToplam) askiCountToplam.textContent = ((counts?.buyuk || 0) + (counts?.kucuk || 0)) || 0;
+    };
+
+    const renderAskiList = (items) => {
+      if (!askiList) return;
+      askiList.innerHTML = "";
+      if (!items || !items.length) {
+        const empty = document.createElement("li");
+        empty.className = "rounded-2xl border border-dashed border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/60 px-4 py-3 text-sm text-[var(--md3-on-surface-variant)]";
+        empty.textContent = "Henüz kayıt yok.";
+        askiList.appendChild(empty);
+        return;
+      }
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between gap-3 rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/70 px-4 py-3 shadow-sm shadow-[var(--md3-secondary)]/10";
+
+        const left = document.createElement("div");
+        left.className = "min-w-0";
+
+        const text = document.createElement("p");
+        text.className = "truncate text-sm font-semibold text-[var(--md3-on-surface)]";
+        text.textContent = item.text || "-";
+
+        const time = document.createElement("p");
+        time.className = "truncate text-xs text-[var(--md3-on-surface-variant)]";
+        time.textContent = item.created_display || "";
+
+        left.appendChild(text);
+        left.appendChild(time);
+
+        const badge = document.createElement("span");
+        badge.className = "inline-flex items-center rounded-full border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/60 px-3 py-1 text-[0.75rem] font-semibold text-[var(--md3-on-secondary-container)]";
+        badge.textContent = `${item.quantity || 0} adet`;
+
+        li.appendChild(left);
+        li.appendChild(badge);
+        askiList.appendChild(li);
+      });
+    };
+
+    const fetchReport = async () => {
+      if (!reportModal) return;
+      const endVal = reportEndInput?.value || new Date().toISOString().slice(0, 10);
+      const startVal = reportStartInput?.value || "";
+      const techVal = reportTechSelect?.value || "";
+      setReportLoading(true);
+      if (reportList) reportList.innerHTML = "";
+      try {
+        const query = new URLSearchParams();
+        query.set("tarih", endVal);
+        if (startVal) query.set("baslangic", startVal);
+        if (techVal) query.set("tech", techVal);
+        const response = await fetch(`/kurulum/aylik-rapor?${query.toString()}`, {
+          headers: {"X-Requested-With": "XMLHttpRequest"},
+        });
+        if (!response.ok) throw new Error("Rapor alınamadı");
+        const data = await response.json();
+        renderCounts(data.counts || {}, data.total || 0);
+        renderReportList(data.items || []);
+        if (reportRange) reportRange.textContent = data.range?.label || "";
+        setReportLoading(false);
+      } catch (err) {
+        setReportLoading(false, "Rapor alınamadı. Tekrar deneyin.");
+        Swal.fire({
+          icon: "error",
+          title: "Rapor alınamadı",
+          text: "Lütfen tekrar deneyin.",
+          confirmButtonText: "Tamam",
+        });
+      }
+    };
+
+    const fetchAski = async () => {
+      if (!askiModal) return;
+      setAskiLoading(true);
+      if (askiList) askiList.innerHTML = "";
+      try {
+        const response = await fetch(`/api/aski`, {headers: {"X-Requested-With": "XMLHttpRequest"}});
+        if (!response.ok) throw new Error("Liste alınamadı");
+        const data = await response.json();
+        renderAskiCounts(data.counts || {});
+        renderAskiList(data.items || []);
+        setAskiLoading(false);
+      } catch (err) {
+        setAskiLoading(false, "Liste alınamadı. Tekrar deneyin.");
+        Swal.fire({
+          icon: "error",
+          title: "Liste alınamadı",
+          text: "Lütfen tekrar deneyin.",
+          confirmButtonText: "Tamam",
+        });
+      }
+    };
+
+    const openReportModal = () => {
+      if (!reportModal) return;
+      const today = new Date();
+      const todayStr = today.toISOString().slice(0, 10);
+      if (reportEndInput && !reportEndInput.value) {
+        reportEndInput.value = todayStr;
+      }
+      if (reportStartInput && !reportStartInput.value) {
+        const firstOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        reportStartInput.value = firstOfMonth.toISOString().slice(0, 10);
+      }
+      if (reportTechSelect) {
+        reportTechSelect.value = "";
+      }
+      reportModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      fetchReport();
+    };
+
+    const closeReportModal = () => {
+      if (!reportModal) return;
+      reportModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    };
+
+    reportOpenBtn?.addEventListener("click", openReportModal);
+    reportCloseBtns?.forEach((btn) => btn.addEventListener("click", closeReportModal));
+    reportModal?.addEventListener("click", (event) => {
+      if (event.target === reportModal) closeReportModal();
+    });
+    reportStartInput?.addEventListener("change", fetchReport);
+    reportEndInput?.addEventListener("change", fetchReport);
+    reportTechSelect?.addEventListener("change", fetchReport);
+
+    // Askı aparatı modal
+    const openAskiModal = () => {
+      if (!askiModal) return;
+      askiModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      fetchAski();
+    };
+    const closeAskiModal = () => {
+      if (!askiModal) return;
+      askiModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    };
+    askiOpenBtn?.addEventListener("click", openAskiModal);
+    askiCloseBtns?.forEach((btn) => btn.addEventListener("click", closeAskiModal));
+    askiModal?.addEventListener("click", (event) => {
+      if (event.target === askiModal) closeAskiModal();
+    });
+    askiForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!askiSize || !askiQty) return;
+      const qty = parseInt(askiQty.value || "0", 10);
+      if (!qty || qty <= 0) {
+        Swal.fire({icon: "warning", title: "Adet girin", text: "Adet en az 1 olmalı", confirmButtonText: "Tamam"});
+        return;
+      }
+      const formData = new FormData();
+      formData.set("size", askiSize.value || "kucuk");
+      formData.set("quantity", qty.toString());
+      try {
+        const response = await fetch("/api/aski", {
+          method: "POST",
+          headers: {"X-Requested-With": "XMLHttpRequest"},
+          body: formData,
+        });
+        if (!response.ok) throw new Error("Kaydedilemedi");
+        askiQty.value = "1";
+        fetchAski();
+      } catch (err) {
+        Swal.fire({icon: "error", title: "Kaydedilemedi", text: "Lütfen tekrar deneyin.", confirmButtonText: "Tamam"});
+      }
+    });
+    askiClearBtn?.addEventListener("click", async () => {
+      const confirm = await Swal.fire({
+        icon: "warning",
+        title: "Tümünü sil",
+        text: "Bu listedeki tüm askı aparat kayıtları silinecek. Emin misiniz?",
+        showCancelButton: true,
+        confirmButtonText: "Evet, sil",
+        cancelButtonText: "İptal",
+        focusCancel: true,
+      });
+      if (!confirm.isConfirmed) return;
+      try {
+        const response = await fetch("/api/aski", {
+          method: "DELETE",
+          headers: {"X-Requested-With": "XMLHttpRequest"},
+        });
+        if (!response.ok) throw new Error("Silinemedi");
+        fetchAski();
+      } catch (err) {
+        Swal.fire({icon: "error", title: "Silinemedi", text: "Lütfen tekrar deneyin.", confirmButtonText: "Tamam"});
+      }
     });
   });
 </script>
