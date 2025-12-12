@@ -394,6 +394,7 @@ def _build_montaj_report_doc(entry_view: Dict[str, Any], montaj_type: str, close
     closed_by = entry_view.get("closed_by") or {}
     closed_by_id = closed_by.get("id")
     closed_by_name = closed_by.get("name") or closed_by.get("username") or ""
+    tasima = bool(entry_view.get("tasima_yapildi"))
     doc = {
         "entry_id": entry_id,
         "full_name": entry_view.get("full_name") or "",
@@ -409,6 +410,7 @@ def _build_montaj_report_doc(entry_view: Dict[str, Any], montaj_type: str, close
         "assigned_names": assigned_names,
         "closed_by_id": closed_by_id,
         "closed_by_name": closed_by_name,
+        "tasima_yapildi": tasima,
     }
     return doc
 
@@ -934,6 +936,32 @@ def _get_recent_returns(hours: int = 48, limit: int = 10):
     return recent
 
 
+def _get_overdue_entries(days_threshold: int = 4, limit: int = 12):
+    """Bu ay içinde 4+ iş günü geçmiş (teslim/iade hariç) kayıtları getir."""
+    now = get_local_now()
+    month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    query = {
+        "status": {"$nin": ["teslim-edildi", "iade"]},
+        "created_at": {"$gte": month_start},
+    }
+    cursor = entries_collection.find(query).sort("created_at", 1)
+    overdue = []
+    for raw in cursor:
+        created_at = raw.get("created_at")
+        business_days = calculate_business_days(created_at, now)
+        if business_days is None or business_days <= days_threshold:
+            continue
+        entry = decrypt_entry(raw)
+        entry["_id"] = str(raw.get("_id"))
+        entry["business_days"] = business_days
+        entry["created_at_display"] = created_at.strftime("%d.%m.%Y") if isinstance(created_at, datetime) else "-"
+        entry["status_title"] = STATUS_TITLE_MAP.get(entry.get("status"), entry.get("status"))
+        overdue.append(entry)
+        if len(overdue) >= limit:
+            break
+    return overdue
+
+
 def _get_today_status_entries():
     """Bugün durum değişen veya oluşturulan kayıtları getir."""
     allowed_statuses = [s["code"] for s in STATUS_DEFINITIONS]
@@ -1073,7 +1101,13 @@ def logout():
 def home():
     cards = fetch_status_cards()
     recent_returns = _get_recent_returns()
-    return render_template("index.html", cards=cards, recent_returns=recent_returns)
+    overdue_entries = _get_overdue_entries()
+    return render_template(
+        "index.html",
+        cards=cards,
+        recent_returns=recent_returns,
+        overdue_entries=overdue_entries,
+    )
 
 
 def _status_from_link_segment(segment: str):
@@ -1800,6 +1834,20 @@ def kurulum_listesi():
     )
 
 
+@app.route("/kurulum/analiz")
+@login_required
+def kurulum_analiz():
+    techs = get_montaj_technicians()
+    today = get_local_now().date()
+    default_start = today.replace(day=1)
+    return render_template(
+        "kurulum_analiz.html",
+        techs=techs,
+        default_start=default_start.strftime("%Y-%m-%d"),
+        default_end=today.strftime("%Y-%m-%d"),
+    )
+
+
 @app.route("/kurulum/latest.json")
 def kurulum_latest_json():
     limit_param = request.args.get("limit", default=15, type=int)
@@ -1896,6 +1944,7 @@ def kurulum_monthly_report():
         entry_view["assigned_technicians"] = assigned_raw
         entry_view["assigned_technician_names"] = _names_from_object_ids(assigned_raw)
         entry_view["closed_by"] = entry.get("closed_by") or {}
+        entry_view["tasima_yapildi"] = entry.get("tasima_yapildi")
         entry_view["_id"] = entry.get("_id")
         closed_at = entry.get("updated_at") or entry.get("last_status_change_at") or entry.get("created_at") or get_local_now()
         doc = _build_montaj_report_doc(entry_view, entry.get("montaj_type") or "", closed_at)
@@ -1912,6 +1961,7 @@ def kurulum_monthly_report():
         return "other"
 
     counts = {"duvar": 0, "sehpa": 0, "other": 0}
+    transfer_counts = {"duvar": 0, "sehpa": 0, "other": 0}
     items = []
     for doc in archive_docs:
         if tech_filter:
@@ -1949,6 +1999,9 @@ def kurulum_monthly_report():
         key = _type_key(mtype)
         if key in counts:
             counts[key] += 1
+        tasima = bool(doc.get("tasima_yapildi"))
+        if tasima and key in transfer_counts:
+            transfer_counts[key] += 1
         assigned_names = doc.get("assigned_names") or []
         closed_by_doc = doc.get("closed_by") or {}
         closed_by_name = (
@@ -1976,6 +2029,7 @@ def kurulum_monthly_report():
             "closed_at_display": closed_display,
             "assigned_names": assigned_names,
             "closed_by": closed_by_name,
+            "tasima_yapildi": tasima,
         }
         items.append(item)
 
@@ -1990,6 +2044,7 @@ def kurulum_monthly_report():
                 "label": f"{start_date.strftime('%d.%m.%Y')} - {target_date.strftime('%d.%m.%Y')}",
             },
             "counts": counts,
+            "transfer_counts": transfer_counts,
             "total": total,
             "items": items,
         }
@@ -2437,11 +2492,13 @@ def close_montaj_entry(entry_id):
     assigned_raw_close = entry.get("assigned_technicians") or []
     entry_view["assigned_technicians"] = assigned_raw_close
     entry_view["assigned_technician_names"] = _names_from_object_ids(assigned_raw_close)
+    entry_view["tasima_yapildi"] = entry.get("tasima_yapildi")
     slug_name = slugify(entry_view.get("full_name")) if entry_view else "musteri"
 
     montaj_type = request.form.get("montaj_type", "")
     montaj_note = request.form.get("montaj_note", "").strip()
     is_broken = bool(request.form.get("is_broken"))
+    is_transfer = bool(request.form.get("tasima_yapildi"))
     if is_broken and "Cihaz kırık" not in montaj_note:
         montaj_note = f"{montaj_note} | Cihaz kırık" if montaj_note else "Cihaz kırık"
     now = get_local_now()
@@ -2513,6 +2570,7 @@ def close_montaj_entry(entry_id):
         "status": "teslim-edildi",
         "updated_at": now,
         "last_status_change_at": now,
+        "tasima_yapildi": bool(is_transfer),
     }
     if montaj_type:
         # store a normalized value
@@ -2571,6 +2629,7 @@ def close_montaj_entry(entry_id):
     try:
         entry_view["_id"] = entry.get("_id")
         entry_view["closed_by"] = update_doc.get("closed_by") or {}
+        entry_view["tasima_yapildi"] = bool(is_transfer)
         _persist_montaj_report(entry_view, montaj_type, now)
     except Exception:
         current_app.logger.exception("Montaj rapor kaydı oluşturulamadı.")
@@ -3213,11 +3272,17 @@ def musteri_kabul():
     submitted = request.args.get("submitted") == "true"
     sms_status = request.args.get("sms_status")
     sms_message = request.args.get("sms_message")
+    prefill = {
+        "full_name": request.args.get("full_name", "").strip(),
+        "phone": request.args.get("phone", "").strip(),
+        "extra_notes": request.args.get("extra_notes", "").strip(),
+    }
     return render_template(
         "musterikabul.html",
         submitted=submitted,
         sms_status=sms_status,
         sms_message=sms_message,
+        prefill=prefill,
     )
 
 
