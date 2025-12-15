@@ -1,0 +1,194 @@
+{% extends "inc/base.html" %}
+{% block title %}Kurulum Analiz{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-8 space-y-6">
+  <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] p-6 shadow-[0_12px_40px_-18px] shadow-[var(--md3-primary)]/25">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.35em] text-[var(--md3-on-surface-variant)]">Kurulum Analizi</p>
+        <h1 class="text-2xl font-bold text-[var(--md3-on-surface)]">Zaman aralığına göre performans</h1>
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">Tarih ve teknisyen filtresi ile kurulan duvar/sehpa adetlerini inceleyin.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 items-center">
+        <label class="flex items-center gap-3 rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-3 py-2 text-sm font-semibold text-[var(--md3-on-surface)]">
+          <span class="material-symbols-rounded text-base">calendar_month</span>
+          <div class="flex items-center gap-2">
+            <input type="date" id="analiz-start" value="" placeholder="Başlangıç" class="bg-transparent outline-none">
+            <span class="text-[var(--md3-on-surface-variant)]">-</span>
+            <input type="date" id="analiz-end" value="" placeholder="Bitiş" class="bg-transparent outline-none">
+          </div>
+        </label>
+        <label class="flex items-center gap-2 rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-3 py-2 text-sm font-semibold text-[var(--md3-on-surface)]">
+          <span class="material-symbols-rounded text-base">person</span>
+          <select id="analiz-tech" class="bg-transparent outline-none">
+            <option value="">Tümü</option>
+            {% for tech in techs %}
+            <option value="{{ tech.id }}">{{ tech.label if tech.label is defined else tech.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button id="analiz-refresh" class="inline-flex items-center gap-2 rounded-full bg-[var(--md3-primary)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/25 transition hover:-translate-y-0.5">
+          <span class="material-symbols-rounded text-base">refresh</span>
+          Yenile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-primary-container)]/40 px-5 py-4 shadow-lg shadow-[var(--md3-primary)]/20">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-primary-container)]">Duvar</p>
+      <p class="mt-2 text-4xl font-bold text-[var(--md3-on-primary-container)]" id="analiz-count-duvar">0</p>
+      <p class="text-xs text-[var(--md3-on-primary-container)]" id="analiz-range-label"></p>
+    </div>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-amber-100 px-5 py-4 shadow-lg shadow-amber-300/25">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-amber-800">Duvar (Kendi Apt)</p>
+      <p class="mt-2 text-4xl font-bold text-amber-900" id="analiz-count-duvar-kendi">0</p>
+      <p class="text-xs text-amber-800">Duvar toplamına dahildir</p>
+    </div>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-sky-100 px-5 py-4 shadow-lg shadow-sky-200/50">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-sky-800">Duvar - Apt Satıldı</p>
+      <p class="mt-2 text-4xl font-bold text-sky-900" id="analiz-count-duvar-apt-satildi">0</p>
+      <p class="text-xs text-sky-800">Duvar toplamına dahildir</p>
+    </div>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/40 px-5 py-4 shadow-lg shadow-[var(--md3-secondary)]/20">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-secondary-container)]">Sehpa</p>
+      <p class="mt-2 text-4xl font-bold text-[var(--md3-on-secondary-container)]" id="analiz-count-sehpa">0</p>
+      <p class="text-xs text-[var(--md3-on-secondary-container)]" id="analiz-range-label-2"></p>
+    </div>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface-variant)]/60 px-5 py-4 shadow-lg shadow-[var(--md3-primary)]/15">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Toplam</p>
+      <p class="mt-2 text-4xl font-bold text-[var(--md3-on-surface)]" id="analiz-count-toplam">0</p>
+      <p class="text-xs text-[var(--md3-on-surface-variant)]">Duvar + Sehpa</p>
+    </div>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-red-100 px-5 py-4 shadow-lg shadow-red-400/20">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-red-700">Taşıma Yapıldı</p>
+      <p class="mt-2 text-4xl font-bold text-red-800" id="analiz-count-transfer">0</p>
+      <p class="text-xs text-red-700" id="analiz-transfer-breakdown">Duvar 0 / Sehpa 0</p>
+    </div>
+  </div>
+
+  <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] p-6 shadow-[0_12px_40px_-18px] shadow-[var(--md3-primary)]/20">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Kapanış listesi</p>
+        <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Seçili aralıkta kapatılan kurulumlar</h3>
+      </div>
+      <span class="text-sm font-semibold text-[var(--md3-primary)]" id="analiz-total-label">0 kayıt</span>
+    </div>
+    <div class="mt-4 border border-[var(--md3-outline)]/40 rounded-2xl overflow-hidden">
+      <table class="min-w-full divide-y divide-[var(--md3-outline)]/30 text-sm">
+        <thead class="bg-[var(--md3-surface-variant)]/40 text-[var(--md3-on-surface-variant)] uppercase text-xs tracking-wide">
+          <tr>
+            <th class="px-4 py-2 text-left">Müşteri</th>
+            <th class="px-4 py-2 text-left">Kapatan</th>
+            <th class="px-4 py-2 text-left">Tip</th>
+            <th class="px-4 py-2 text-left">Tarih</th>
+          </tr>
+        </thead>
+        <tbody id="analiz-table-body" class="divide-y divide-[var(--md3-outline)]/15">
+          <tr><td colspan="4" class="px-4 py-3 text-center text-[var(--md3-on-surface-variant)]">Veri yükleniyor...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startInput = document.getElementById("analiz-start");
+  const endInput = document.getElementById("analiz-end");
+  const techSelect = document.getElementById("analiz-tech");
+  const refreshBtn = document.getElementById("analiz-refresh");
+  const countDuvar = document.getElementById("analiz-count-duvar");
+  const countDuvarKendi = document.getElementById("analiz-count-duvar-kendi");
+  const countDuvarAptSatildi = document.getElementById("analiz-count-duvar-apt-satildi");
+  const countSehpa = document.getElementById("analiz-count-sehpa");
+  const countToplam = document.getElementById("analiz-count-toplam");
+  const countTransfer = document.getElementById("analiz-count-transfer");
+  const transferBreakdown = document.getElementById("analiz-transfer-breakdown");
+  const rangeLabel = document.getElementById("analiz-range-label");
+  const rangeLabel2 = document.getElementById("analiz-range-label-2");
+  const totalLabel = document.getElementById("analiz-total-label");
+  const tableBody = document.getElementById("analiz-table-body");
+
+  const setLoading = (msg = "Veri yükleniyor...") => {
+    if (tableBody) {
+      tableBody.innerHTML = `<tr><td colspan="4" class="px-4 py-3 text-center text-[var(--md3-on-surface-variant)]">${msg}</td></tr>`;
+    }
+  };
+
+  const renderData = (data) => {
+    const duvarCount = data.counts?.duvar ?? 0;
+    const duvarKendiCount = data.counts?.duvar_kendi ?? 0;
+    const duvarAptSatildiCount = data.counts?.duvar_apt_satildi ?? 0;
+    const sehpaCount = data.counts?.sehpa ?? 0;
+    if (countDuvar) countDuvar.textContent = duvarCount;
+    if (countDuvarKendi) countDuvarKendi.textContent = duvarKendiCount;
+    if (countDuvarAptSatildi) countDuvarAptSatildi.textContent = duvarAptSatildiCount;
+    if (countSehpa) countSehpa.textContent = sehpaCount;
+    if (countToplam) countToplam.textContent = duvarCount + sehpaCount;
+    const tCounts = data.transfer_counts || {};
+    const transferDuvar = tCounts.duvar || 0;
+    const transferDuvarKendi = tCounts.duvar_kendi || 0;
+    const transferAptSatildi = tCounts.duvar_apt_satildi || 0;
+    const transferSehpa = tCounts.sehpa || 0;
+    if (countTransfer) countTransfer.textContent = transferDuvar + transferSehpa;
+    if (transferBreakdown) transferBreakdown.textContent = `Duvar ${transferDuvar} (Kendi ${transferDuvarKendi} / Apt Satıldı ${transferAptSatildi}) / Sehpa ${transferSehpa}`;
+    const label = data.range?.label || "";
+    if (rangeLabel) rangeLabel.textContent = label;
+    if (rangeLabel2) rangeLabel2.textContent = label;
+    if (totalLabel) totalLabel.textContent = `${data.total || 0} kayıt`;
+    if (!tableBody) return;
+    tableBody.innerHTML = "";
+    const items = data.items || [];
+    if (!items.length) {
+      tableBody.innerHTML = `<tr><td colspan="4" class="px-4 py-3 text-center text-[var(--md3-on-surface-variant)]">Kayıt bulunamadı.</td></tr>`;
+      return;
+    }
+    items.forEach((item) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="px-4 py-2">
+          <div class="font-semibold text-[var(--md3-on-surface)] truncate">${item.full_name || "-"}</div>
+          <div class="text-xs text-[var(--md3-on-surface-variant)] truncate">${item.phone || ""}</div>
+        </td>
+        <td class="px-4 py-2 text-sm text-[var(--md3-on-surface)]">${item.closed_by || "-"}</td>
+        <td class="px-4 py-2">
+          <span class="inline-flex items-center rounded-full border border-[var(--md3-outline)]/40 bg-[var(--md3-secondary-container)]/60 px-3 py-1 text-[0.75rem] font-semibold text-[var(--md3-on-secondary-container)]">${item.montaj_type || "-"}</span>
+          ${item.tasima_yapildi ? '<span class="ml-2 inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[0.65rem] font-bold text-red-700 border border-red-200">Taşıma</span>' : ''}
+        </td>
+        <td class="px-4 py-2 text-sm text-[var(--md3-on-surface-variant)]">${item.closed_at_display || ""}</td>
+      `;
+      tableBody.appendChild(tr);
+    });
+  };
+
+  const fetchData = async () => {
+    const startVal = startInput?.value || "";
+    const endVal = endInput?.value || "";
+    const techVal = techSelect?.value || "";
+    setLoading();
+    try {
+      const params = new URLSearchParams();
+      if (endVal) params.set("tarih", endVal);
+      if (startVal) params.set("baslangic", startVal);
+      if (techVal) params.set("tech", techVal);
+      const response = await fetch(`/kurulum/aylik-rapor?${params.toString()}`, {headers: {"X-Requested-With": "XMLHttpRequest"}});
+      if (!response.ok) throw new Error("Veri alınamadı");
+      const data = await response.json();
+      renderData(data);
+    } catch (err) {
+      setLoading("Veri alınamadı. Tekrar deneyin.");
+    }
+  };
+
+  refreshBtn?.addEventListener("click", fetchData);
+  startInput?.addEventListener("change", fetchData);
+  endInput?.addEventListener("change", fetchData);
+  techSelect?.addEventListener("change", fetchData);
+  fetchData();
+});
+</script>
+{% endblock %}
