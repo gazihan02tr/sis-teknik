@@ -125,6 +125,12 @@
         </div>
 
         <div class="flex shrink-0 items-center gap-2">
+          {% if entry.tasima_yapildi %}
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-red-200 px-3 py-1.5 text-xs font-bold text-red-800 border border-red-300">
+            <span class="material-symbols-rounded text-sm">check_circle</span>
+            Taşıma Yapıldı
+          </span>
+          {% endif %}
           {% if entry.invoice_image_path %}
           <a href="{{ url_for('static', filename=entry.invoice_image_path) }}" target="_blank" 
              class="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-3 py-1.5 text-xs font-bold text-green-700 hover:bg-green-500/20 transition-colors">
@@ -297,7 +303,7 @@
 </section>
 
 <div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm" data-close-modal>
-  <div class="relative w-full max-w-xl rounded-3xl border border-[var(--md3-outline)]/30 bg-[var(--md3-surface)] p-6 shadow-2xl" data-close-modal-panel>
+  <div class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl border border-[var(--md3-outline)]/30 bg-[var(--md3-surface)] p-6 shadow-2xl" data-close-modal-panel>
     <div class="flex items-start justify-between gap-3">
       <div class="space-y-1">
         <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--md3-on-surface-variant)]">Montajı Bitir</p>
@@ -316,8 +322,16 @@
           <select name="montaj_type" required class="ml-auto w-48 rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:ring-1 focus:ring-[var(--md3-primary)] focus:outline-none">
             <option value="" disabled selected>Seçiniz</option>
             <option value="Kuruldu - Duvar">Kuruldu - Duvar</option>
+            <option value="Kuruldu - Duvar (Kendi Apt)">Kuruldu - Duvar (Kendi Apt)</option>
+            <option value="Kuruldu - Duvar - Apt Satıldı">Kuruldu - Duvar - Apt Satıldı</option>
             <option value="Kuruldu - Sehpa">Kuruldu - Sehpa</option>
           </select>
+        </label>
+      </div>
+      <div class="flex items-center gap-3 rounded-2xl border border-[var(--md3-outline)]/40 bg-red-100/80 px-4 py-3 text-sm text-red-900">
+        <input type="checkbox" id="tasima-yapildi" name="tasima_yapildi" class="h-4 w-4 rounded border-red-300 text-red-600 focus:ring-red-500">
+        <label for="tasima-yapildi" class="flex-1 cursor-pointer select-none">
+          Taşıma yapıldı
         </label>
       </div>
 

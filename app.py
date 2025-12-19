@@ -30,6 +30,10 @@ from PIL import Image, ImageOps, ImageFile
 from pymongo import MongoClient
 from pymongo.collation import Collation
 from werkzeug.exceptions import RequestEntityTooLarge
+try:
+    from yazdir import barkod_bas
+except Exception:
+    barkod_bas = None
 
 try:
     from pillow_heif import register_heif
@@ -267,6 +271,21 @@ def format_receipt_payload(entry: Dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _build_label_payload(entry: Dict[str, Any]) -> Dict[str, str]:
+    created = entry.get("created_at") or get_local_now()
+    try:
+        created_text = created.strftime("%d.%m.%Y %H:%M")
+    except Exception:
+        created_text = get_local_now().strftime("%d.%m.%Y %H:%M")
+    return {
+        "ad": entry.get("full_name") or "-",
+        "tel": entry.get("phone") or "-",
+        "tarih": created_text,
+        "cihaz": entry.get("brand_model") or "-",
+        "ariza": _sanitize_text(entry.get("customer_issue") or entry.get("extra_notes") or "-"),
+    }
+
+
 def _blend_with_white(hex_color: str, amount: float = 0.8) -> str:
     """Lighten the given color by blending it with white."""
     if not hex_color:
@@ -368,6 +387,10 @@ def log_audit(entry_id: str, action: str, details: str = ""):
 def _classify_montaj_type(raw: Optional[str]) -> str:
     """Return normalized montaj type label."""
     text = (raw or "").lower()
+    if "duvar" in text and "apt" in text and "sat" in text:
+        return "Kuruldu - Duvar - Apt Satıldı"
+    if "duvar" in text and "kendi" in text:
+        return "Kuruldu - Duvar (Kendi Apt)"
     if "duvar" in text:
         return "Kuruldu - Duvar"
     if "sehpa" in text:
@@ -940,8 +963,9 @@ def _get_overdue_entries(days_threshold: int = 4, limit: int = 12):
     """Bu ay içinde 4+ iş günü geçmiş (teslim/iade hariç) kayıtları getir."""
     now = get_local_now()
     month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    excluded_statuses = {"teslim-edildi", "iade", "tamir-tamamlandi"}
     query = {
-        "status": {"$nin": ["teslim-edildi", "iade"]},
+        "status": {"$nin": list(excluded_statuses)},
         "created_at": {"$gte": month_start},
     }
     cursor = entries_collection.find(query).sort("created_at", 1)
@@ -1102,11 +1126,16 @@ def home():
     cards = fetch_status_cards()
     recent_returns = _get_recent_returns()
     overdue_entries = _get_overdue_entries()
+    hidden_statuses = {"tamir-tamamlandi", "teslim-edildi", "iade"}
+    ticker_recent = [e for e in recent_returns if e.get("status") not in hidden_statuses]
+    ticker_overdue = [e for e in overdue_entries if e.get("status") not in hidden_statuses]
     return render_template(
         "index.html",
         cards=cards,
         recent_returns=recent_returns,
         overdue_entries=overdue_entries,
+        ticker_recent=ticker_recent,
+        ticker_overdue=ticker_overdue,
     )
 
 
@@ -1954,14 +1983,18 @@ def kurulum_monthly_report():
 
     def _type_key(text: str) -> str:
         lowered = (text or "").lower()
+        if "duvar" in lowered and "apt" in lowered and "sat" in lowered:
+            return "duvar_apt_satildi"
+        if "duvar" in lowered and "kendi" in lowered:
+            return "duvar_kendi"
         if "duvar" in lowered:
             return "duvar"
         if "sehpa" in lowered:
             return "sehpa"
         return "other"
 
-    counts = {"duvar": 0, "sehpa": 0, "other": 0}
-    transfer_counts = {"duvar": 0, "sehpa": 0, "other": 0}
+    counts = {"duvar": 0, "duvar_kendi": 0, "duvar_apt_satildi": 0, "sehpa": 0, "other": 0}
+    transfer_counts = {"duvar": 0, "duvar_kendi": 0, "duvar_apt_satildi": 0, "sehpa": 0, "other": 0}
     items = []
     for doc in archive_docs:
         if tech_filter:
@@ -1997,11 +2030,27 @@ def kurulum_monthly_report():
             closed_display = closed_at
         mtype = _classify_montaj_type(doc.get("montaj_type"))
         key = _type_key(mtype)
-        if key in counts:
-            counts[key] += 1
         tasima = bool(doc.get("tasima_yapildi"))
-        if tasima and key in transfer_counts:
-            transfer_counts[key] += 1
+        if key == "duvar_kendi":
+            counts["duvar"] += 1
+            counts["duvar_kendi"] += 1
+            if tasima:
+                transfer_counts["duvar"] += 1
+                transfer_counts["duvar_kendi"] += 1
+        elif key == "duvar_apt_satildi":
+            counts["duvar"] += 1
+            counts["duvar_apt_satildi"] += 1
+            if tasima:
+                transfer_counts["duvar"] += 1
+                transfer_counts["duvar_apt_satildi"] += 1
+        elif key in counts:
+            counts[key] += 1
+            if tasima and key in transfer_counts:
+                transfer_counts[key] += 1
+        else:
+            counts["other"] += 1
+            if tasima:
+                transfer_counts["other"] += 1
         assigned_names = doc.get("assigned_names") or []
         closed_by_doc = doc.get("closed_by") or {}
         closed_by_name = (
@@ -2992,6 +3041,9 @@ def print_entry(entry_id):
     if not PRINTER_NAME:
         flash("Yazıcı adı tanımlanmadı.", "error")
         return redirect(url_for("liste"))
+    if not barkod_bas:
+        flash("Yazdırma modülü yüklenemedi.", "error")
+        return redirect(url_for("liste"))
     try:
         obj_id = ObjectId(entry_id)
     except Exception:
@@ -3005,12 +3057,11 @@ def print_entry(entry_id):
     if is_iron_technician() and not brand_matches_iron_scope(entry_view.get("brand_model")):
         flash("Bu kayıt için yetkiniz yok.", "error")
         return redirect(url_for("liste"))
-    payload = format_receipt_payload(entry_view)
-    success, message = send_to_printer(payload)
-    if success:
-        flash("Fiş yazıcıya gönderildi.", "success")
-    else:
-        flash(f"Yazdırma başarısız: {message}", "error")
+    try:
+        barkod_bas(_build_label_payload(entry_view))
+        flash("Etiket yazıcıya gönderildi.", "success")
+    except Exception as exc:
+        flash(f"Yazdırma başarısız: {exc}", "error")
     return redirect(request.referrer or url_for("liste"))
 
 
@@ -3248,11 +3299,11 @@ def musteri_kabul():
         log_audit(result.inserted_id, "entry_created", f"Yeni kayıt oluşturuldu: {full_name or 'İsimsiz'}")
         receipt_data = plain_data.copy()
         receipt_data["created_at"] = now
-        try:
-            receipt_payload = format_receipt_payload(receipt_data)
-            send_to_printer(receipt_payload)
-        except Exception:
-            pass
+        if barkod_bas:
+            try:
+                barkod_bas(_build_label_payload(receipt_data))
+            except Exception:
+                pass
         base_url = request.url_root.rstrip('/')
         sms_result = send_sms_notification(result.inserted_id, plain_data, base_url)
         if sms_result.get("status") == "success":
@@ -3526,5 +3577,6 @@ if __name__ == '__main__':
 INSTALLATION_STATUSES = [
     "Kuruldu - Sehpa",
     "Kuruldu - Duvar",
+    "Kuruldu - Duvar (Kendi Apt)",
     "Kurulmadı",
 ]

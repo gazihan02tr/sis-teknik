@@ -41,6 +41,11 @@
       <p class="mt-2 text-4xl font-bold text-[var(--md3-on-primary-container)]" id="analiz-count-duvar">0</p>
       <p class="text-xs text-[var(--md3-on-primary-container)]" id="analiz-range-label"></p>
     </div>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/40 px-5 py-4 shadow-lg shadow-[var(--md3-secondary)]/20">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-secondary-container)]">Sehpa</p>
+      <p class="mt-2 text-4xl font-bold text-[var(--md3-on-secondary-container)]" id="analiz-count-sehpa">0</p>
+      <p class="text-xs text-[var(--md3-on-secondary-container)]" id="analiz-range-label-2"></p>
+    </div>
     <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-amber-100 px-5 py-4 shadow-lg shadow-amber-300/25">
       <p class="text-xs font-semibold uppercase tracking-[0.3em] text-amber-800">Duvar (Kendi Apt)</p>
       <p class="mt-2 text-4xl font-bold text-amber-900" id="analiz-count-duvar-kendi">0</p>
@@ -51,20 +56,15 @@
       <p class="mt-2 text-4xl font-bold text-sky-900" id="analiz-count-duvar-apt-satildi">0</p>
       <p class="text-xs text-sky-800">Duvar toplamına dahildir</p>
     </div>
-    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/40 px-5 py-4 shadow-lg shadow-[var(--md3-secondary)]/20">
-      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-secondary-container)]">Sehpa</p>
-      <p class="mt-2 text-4xl font-bold text-[var(--md3-on-secondary-container)]" id="analiz-count-sehpa">0</p>
-      <p class="text-xs text-[var(--md3-on-secondary-container)]" id="analiz-range-label-2"></p>
+    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-red-100 px-5 py-4 shadow-lg shadow-red-400/20">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-red-700">Taşıma Yapıldı</p>
+      <p class="mt-2 text-4xl font-bold text-red-800" id="analiz-count-transfer">0</p>
+      <p class="text-xs text-red-700" id="analiz-transfer-breakdown">Duvar 0 / Sehpa 0</p>
     </div>
     <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface-variant)]/60 px-5 py-4 shadow-lg shadow-[var(--md3-primary)]/15">
       <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Toplam</p>
       <p class="mt-2 text-4xl font-bold text-[var(--md3-on-surface)]" id="analiz-count-toplam">0</p>
       <p class="text-xs text-[var(--md3-on-surface-variant)]">Duvar + Sehpa</p>
-    </div>
-    <div class="rounded-3xl border border-[var(--md3-outline)]/50 bg-red-100 px-5 py-4 shadow-lg shadow-red-400/20">
-      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-red-700">Taşıma Yapıldı</p>
-      <p class="mt-2 text-4xl font-bold text-red-800" id="analiz-count-transfer">0</p>
-      <p class="text-xs text-red-700" id="analiz-transfer-breakdown">Duvar 0 / Sehpa 0</p>
     </div>
   </div>
 
@@ -112,6 +112,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const rangeLabel2 = document.getElementById("analiz-range-label-2");
   const totalLabel = document.getElementById("analiz-total-label");
   const tableBody = document.getElementById("analiz-table-body");
+
+  const resetData = () => {
+    if (countDuvar) countDuvar.textContent = "0";
+    if (countDuvarKendi) countDuvarKendi.textContent = "0";
+    if (countDuvarAptSatildi) countDuvarAptSatildi.textContent = "0";
+    if (countSehpa) countSehpa.textContent = "0";
+    if (countToplam) countToplam.textContent = "0";
+    if (countTransfer) countTransfer.textContent = "0";
+    if (transferBreakdown) transferBreakdown.textContent = "Duvar 0 / Sehpa 0";
+    if (rangeLabel) rangeLabel.textContent = "";
+    if (rangeLabel2) rangeLabel2.textContent = "";
+    if (totalLabel) totalLabel.textContent = "0 kayıt";
+    if (tableBody) {
+      tableBody.innerHTML = `<tr><td colspan="4" class="px-4 py-3 text-center text-[var(--md3-on-surface-variant)]">Tarih aralığı seçin.</td></tr>`;
+    }
+  };
 
   const setLoading = (msg = "Veri yükleniyor...") => {
     if (tableBody) {
@@ -168,6 +184,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const fetchData = async () => {
     const startVal = startInput?.value || "";
     const endVal = endInput?.value || "";
+    if (!startVal || !endVal) {
+      resetData();
+      return;
+    }
     const techVal = techSelect?.value || "";
     setLoading();
     try {
@@ -188,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
   startInput?.addEventListener("change", fetchData);
   endInput?.addEventListener("change", fetchData);
   techSelect?.addEventListener("change", fetchData);
-  fetchData();
+  resetData();
 });
 </script>
 {% endblock %}

@@ -22637,3 +22637,1913 @@ jinja2.exceptions.UndefinedError: 'entry' is undefined
 [2025-12-10 15:29:07 +0300] [137903] [INFO] Booting worker with pid: 137903
 [2025-12-10 15:29:07 +0300] [137904] [INFO] Booting worker with pid: 137904
 [2025-12-10 15:29:07 +0300] [137905] [INFO] Booting worker with pid: 137905
+[2025-12-10 15:42:43 +0300] [137885] [INFO] Worker exiting (pid: 137885)
+[2025-12-10 15:42:43 +0300] [137884] [INFO] Handling signal: term
+[2025-12-10 15:42:43 +0300] [137888] [INFO] Worker exiting (pid: 137888)
+[2025-12-10 15:42:43 +0300] [137887] [INFO] Worker exiting (pid: 137887)
+[2025-12-10 15:42:43 +0300] [137899] [INFO] Worker exiting (pid: 137899)
+[2025-12-10 15:42:43 +0300] [137903] [INFO] Worker exiting (pid: 137903)
+[2025-12-10 15:42:43 +0300] [137894] [INFO] Worker exiting (pid: 137894)
+[2025-12-10 15:42:43 +0300] [137905] [INFO] Worker exiting (pid: 137905)
+[2025-12-10 15:42:43 +0300] [137896] [INFO] Worker exiting (pid: 137896)
+[2025-12-10 15:42:43 +0300] [137904] [INFO] Worker exiting (pid: 137904)
+[2025-12-10 15:42:44 +0300] [137884] [INFO] Shutting down: Master
+[2025-12-10 15:42:44 +0300] [139605] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:42:44 +0300] [139605] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (139605)
+[2025-12-10 15:42:44 +0300] [139605] [INFO] Using worker: sync
+[2025-12-10 15:42:44 +0300] [139606] [INFO] Booting worker with pid: 139606
+[2025-12-10 15:42:44 +0300] [139609] [INFO] Booting worker with pid: 139609
+[2025-12-10 15:42:44 +0300] [139610] [INFO] Booting worker with pid: 139610
+[2025-12-10 15:42:44 +0300] [139614] [INFO] Booting worker with pid: 139614
+[2025-12-10 15:42:44 +0300] [139619] [INFO] Booting worker with pid: 139619
+[2025-12-10 15:42:44 +0300] [139620] [INFO] Booting worker with pid: 139620
+[2025-12-10 15:42:44 +0300] [139625] [INFO] Booting worker with pid: 139625
+[2025-12-10 15:42:45 +0300] [139626] [INFO] Booting worker with pid: 139626
+[2025-12-10 15:42:45 +0300] [139628] [INFO] Booting worker with pid: 139628
+[2025-12-10 15:44:31 +0300] [139606] [INFO] Worker exiting (pid: 139606)
+[2025-12-10 15:44:31 +0300] [139605] [INFO] Handling signal: term
+[2025-12-10 15:44:31 +0300] [139610] [INFO] Worker exiting (pid: 139610)
+[2025-12-10 15:44:31 +0300] [139609] [INFO] Worker exiting (pid: 139609)
+[2025-12-10 15:44:31 +0300] [139614] [INFO] Worker exiting (pid: 139614)
+[2025-12-10 15:44:31 +0300] [139625] [INFO] Worker exiting (pid: 139625)
+[2025-12-10 15:44:31 +0300] [139626] [INFO] Worker exiting (pid: 139626)
+[2025-12-10 15:44:31 +0300] [139620] [INFO] Worker exiting (pid: 139620)
+[2025-12-10 15:44:31 +0300] [139619] [INFO] Worker exiting (pid: 139619)
+[2025-12-10 15:44:31 +0300] [139628] [INFO] Worker exiting (pid: 139628)
+[2025-12-10 15:44:32 +0300] [139605] [INFO] Shutting down: Master
+[2025-12-10 15:44:32 +0300] [140098] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:44:32 +0300] [140098] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (140098)
+[2025-12-10 15:44:32 +0300] [140098] [INFO] Using worker: sync
+[2025-12-10 15:44:32 +0300] [140099] [INFO] Booting worker with pid: 140099
+[2025-12-10 15:44:32 +0300] [140101] [INFO] Booting worker with pid: 140101
+[2025-12-10 15:44:32 +0300] [140102] [INFO] Booting worker with pid: 140102
+[2025-12-10 15:44:32 +0300] [140103] [INFO] Booting worker with pid: 140103
+[2025-12-10 15:44:32 +0300] [140104] [INFO] Booting worker with pid: 140104
+[2025-12-10 15:44:32 +0300] [140105] [INFO] Booting worker with pid: 140105
+[2025-12-10 15:44:32 +0300] [140108] [INFO] Booting worker with pid: 140108
+[2025-12-10 15:44:32 +0300] [140113] [INFO] Booting worker with pid: 140113
+[2025-12-10 15:44:32 +0300] [140114] [INFO] Booting worker with pid: 140114
+[2025-12-10 15:48:42 +0300] [140099] [INFO] Worker exiting (pid: 140099)
+[2025-12-10 15:48:42 +0300] [140098] [INFO] Handling signal: term
+[2025-12-10 15:48:42 +0300] [140104] [INFO] Worker exiting (pid: 140104)
+[2025-12-10 15:48:42 +0300] [140102] [INFO] Worker exiting (pid: 140102)
+[2025-12-10 15:48:42 +0300] [140101] [INFO] Worker exiting (pid: 140101)
+[2025-12-10 15:48:42 +0300] [140108] [INFO] Worker exiting (pid: 140108)
+[2025-12-10 15:48:42 +0300] [140114] [INFO] Worker exiting (pid: 140114)
+[2025-12-10 15:48:42 +0300] [140103] [INFO] Worker exiting (pid: 140103)
+[2025-12-10 15:48:42 +0300] [140113] [INFO] Worker exiting (pid: 140113)
+[2025-12-10 15:48:42 +0300] [140105] [INFO] Worker exiting (pid: 140105)
+[2025-12-10 15:48:42 +0300] [140098] [INFO] Shutting down: Master
+[2025-12-10 15:48:42 +0300] [140757] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:48:42 +0300] [140757] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (140757)
+[2025-12-10 15:48:42 +0300] [140757] [INFO] Using worker: sync
+[2025-12-10 15:48:42 +0300] [140758] [INFO] Booting worker with pid: 140758
+[2025-12-10 15:48:42 +0300] [140760] [INFO] Booting worker with pid: 140760
+[2025-12-10 15:48:43 +0300] [140763] [INFO] Booting worker with pid: 140763
+[2025-12-10 15:48:43 +0300] [140768] [INFO] Booting worker with pid: 140768
+[2025-12-10 15:48:43 +0300] [140774] [INFO] Booting worker with pid: 140774
+[2025-12-10 15:48:43 +0300] [140780] [INFO] Booting worker with pid: 140780
+[2025-12-10 15:48:43 +0300] [140781] [INFO] Booting worker with pid: 140781
+[2025-12-10 15:48:43 +0300] [140782] [INFO] Booting worker with pid: 140782
+[2025-12-10 15:48:43 +0300] [140787] [INFO] Booting worker with pid: 140787
+[2025-12-10 15:49:47 +0300] [140760] [INFO] Worker exiting (pid: 140760)
+[2025-12-10 15:49:47 +0300] [140757] [INFO] Handling signal: term
+[2025-12-10 15:49:47 +0300] [140758] [INFO] Worker exiting (pid: 140758)
+[2025-12-10 15:49:47 +0300] [140768] [INFO] Worker exiting (pid: 140768)
+[2025-12-10 15:49:47 +0300] [140774] [INFO] Worker exiting (pid: 140774)
+[2025-12-10 15:49:47 +0300] [140780] [INFO] Worker exiting (pid: 140780)
+[2025-12-10 15:49:47 +0300] [140781] [INFO] Worker exiting (pid: 140781)
+[2025-12-10 15:49:47 +0300] [140782] [INFO] Worker exiting (pid: 140782)
+[2025-12-10 15:49:47 +0300] [140763] [INFO] Worker exiting (pid: 140763)
+[2025-12-10 15:49:47 +0300] [140787] [INFO] Worker exiting (pid: 140787)
+[2025-12-10 15:49:48 +0300] [140757] [INFO] Shutting down: Master
+[2025-12-10 15:49:48 +0300] [140953] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:49:48 +0300] [140953] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (140953)
+[2025-12-10 15:49:48 +0300] [140953] [INFO] Using worker: sync
+[2025-12-10 15:49:48 +0300] [140954] [INFO] Booting worker with pid: 140954
+[2025-12-10 15:49:48 +0300] [140956] [INFO] Booting worker with pid: 140956
+[2025-12-10 15:49:48 +0300] [140957] [INFO] Booting worker with pid: 140957
+[2025-12-10 15:49:48 +0300] [140958] [INFO] Booting worker with pid: 140958
+[2025-12-10 15:49:48 +0300] [140959] [INFO] Booting worker with pid: 140959
+[2025-12-10 15:49:48 +0300] [140960] [INFO] Booting worker with pid: 140960
+[2025-12-10 15:49:48 +0300] [140962] [INFO] Booting worker with pid: 140962
+[2025-12-10 15:49:48 +0300] [140968] [INFO] Booting worker with pid: 140968
+[2025-12-10 15:49:48 +0300] [140974] [INFO] Booting worker with pid: 140974
+[2025-12-10 15:50:44 +0300] [140954] [INFO] Worker exiting (pid: 140954)
+[2025-12-10 15:50:44 +0300] [140956] [INFO] Worker exiting (pid: 140956)
+[2025-12-10 15:50:44 +0300] [140953] [INFO] Handling signal: term
+[2025-12-10 15:50:44 +0300] [140957] [INFO] Worker exiting (pid: 140957)
+[2025-12-10 15:50:44 +0300] [140959] [INFO] Worker exiting (pid: 140959)
+[2025-12-10 15:50:44 +0300] [140958] [INFO] Worker exiting (pid: 140958)
+[2025-12-10 15:50:44 +0300] [140960] [INFO] Worker exiting (pid: 140960)
+[2025-12-10 15:50:44 +0300] [140968] [INFO] Worker exiting (pid: 140968)
+[2025-12-10 15:50:44 +0300] [140962] [INFO] Worker exiting (pid: 140962)
+[2025-12-10 15:50:44 +0300] [140974] [INFO] Worker exiting (pid: 140974)
+[2025-12-10 15:50:45 +0300] [140953] [INFO] Shutting down: Master
+[2025-12-10 15:50:45 +0300] [141195] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:50:45 +0300] [141195] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (141195)
+[2025-12-10 15:50:45 +0300] [141195] [INFO] Using worker: sync
+[2025-12-10 15:50:45 +0300] [141196] [INFO] Booting worker with pid: 141196
+[2025-12-10 15:50:45 +0300] [141198] [INFO] Booting worker with pid: 141198
+[2025-12-10 15:50:45 +0300] [141199] [INFO] Booting worker with pid: 141199
+[2025-12-10 15:50:45 +0300] [141200] [INFO] Booting worker with pid: 141200
+[2025-12-10 15:50:45 +0300] [141201] [INFO] Booting worker with pid: 141201
+[2025-12-10 15:50:45 +0300] [141202] [INFO] Booting worker with pid: 141202
+[2025-12-10 15:50:45 +0300] [141209] [INFO] Booting worker with pid: 141209
+[2025-12-10 15:50:45 +0300] [141210] [INFO] Booting worker with pid: 141210
+[2025-12-10 15:50:45 +0300] [141211] [INFO] Booting worker with pid: 141211
+[2025-12-10 15:51:34 +0300] [141195] [INFO] Handling signal: term
+[2025-12-10 15:51:34 +0300] [141196] [INFO] Worker exiting (pid: 141196)
+[2025-12-10 15:51:34 +0300] [141198] [INFO] Worker exiting (pid: 141198)
+[2025-12-10 15:51:34 +0300] [141201] [INFO] Worker exiting (pid: 141201)
+[2025-12-10 15:51:34 +0300] [141200] [INFO] Worker exiting (pid: 141200)
+[2025-12-10 15:51:34 +0300] [141199] [INFO] Worker exiting (pid: 141199)
+[2025-12-10 15:51:34 +0300] [141210] [INFO] Worker exiting (pid: 141210)
+[2025-12-10 15:51:34 +0300] [141202] [INFO] Worker exiting (pid: 141202)
+[2025-12-10 15:51:34 +0300] [141209] [INFO] Worker exiting (pid: 141209)
+[2025-12-10 15:51:34 +0300] [141211] [INFO] Worker exiting (pid: 141211)
+[2025-12-10 15:51:35 +0300] [141195] [INFO] Shutting down: Master
+[2025-12-10 15:51:35 +0300] [141433] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:51:35 +0300] [141433] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (141433)
+[2025-12-10 15:51:35 +0300] [141433] [INFO] Using worker: sync
+[2025-12-10 15:51:35 +0300] [141436] [INFO] Booting worker with pid: 141436
+[2025-12-10 15:51:35 +0300] [141438] [INFO] Booting worker with pid: 141438
+[2025-12-10 15:51:35 +0300] [141439] [INFO] Booting worker with pid: 141439
+[2025-12-10 15:51:35 +0300] [141440] [INFO] Booting worker with pid: 141440
+[2025-12-10 15:51:35 +0300] [141451] [INFO] Booting worker with pid: 141451
+[2025-12-10 15:51:35 +0300] [141453] [INFO] Booting worker with pid: 141453
+[2025-12-10 15:51:36 +0300] [141454] [INFO] Booting worker with pid: 141454
+[2025-12-10 15:51:36 +0300] [141460] [INFO] Booting worker with pid: 141460
+[2025-12-10 15:51:36 +0300] [141461] [INFO] Booting worker with pid: 141461
+[2025-12-10 15:51:50 +0300] [141436] [INFO] Worker exiting (pid: 141436)
+[2025-12-10 15:51:50 +0300] [141438] [INFO] Worker exiting (pid: 141438)
+[2025-12-10 15:51:50 +0300] [141433] [INFO] Handling signal: term
+[2025-12-10 15:51:50 +0300] [141453] [INFO] Worker exiting (pid: 141453)
+[2025-12-10 15:51:50 +0300] [141440] [INFO] Worker exiting (pid: 141440)
+[2025-12-10 15:51:50 +0300] [141454] [INFO] Worker exiting (pid: 141454)
+[2025-12-10 15:51:50 +0300] [141451] [INFO] Worker exiting (pid: 141451)
+[2025-12-10 15:51:50 +0300] [141439] [INFO] Worker exiting (pid: 141439)
+[2025-12-10 15:51:50 +0300] [141460] [INFO] Worker exiting (pid: 141460)
+[2025-12-10 15:51:50 +0300] [141461] [INFO] Worker exiting (pid: 141461)
+[2025-12-10 15:51:51 +0300] [141433] [INFO] Shutting down: Master
+[2025-12-10 15:51:51 +0300] [141593] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:51:51 +0300] [141593] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (141593)
+[2025-12-10 15:51:51 +0300] [141593] [INFO] Using worker: sync
+[2025-12-10 15:51:51 +0300] [141594] [INFO] Booting worker with pid: 141594
+[2025-12-10 15:51:51 +0300] [141596] [INFO] Booting worker with pid: 141596
+[2025-12-10 15:51:51 +0300] [141597] [INFO] Booting worker with pid: 141597
+[2025-12-10 15:51:51 +0300] [141598] [INFO] Booting worker with pid: 141598
+[2025-12-10 15:51:51 +0300] [141599] [INFO] Booting worker with pid: 141599
+[2025-12-10 15:51:51 +0300] [141600] [INFO] Booting worker with pid: 141600
+[2025-12-10 15:51:51 +0300] [141601] [INFO] Booting worker with pid: 141601
+[2025-12-10 15:51:51 +0300] [141608] [INFO] Booting worker with pid: 141608
+[2025-12-10 15:51:51 +0300] [141609] [INFO] Booting worker with pid: 141609
+[2025-12-10 15:55:45 +0300] [141594] [INFO] Worker exiting (pid: 141594)
+[2025-12-10 15:55:45 +0300] [141593] [INFO] Handling signal: term
+[2025-12-10 15:55:45 +0300] [141598] [INFO] Worker exiting (pid: 141598)
+[2025-12-10 15:55:45 +0300] [141600] [INFO] Worker exiting (pid: 141600)
+[2025-12-10 15:55:45 +0300] [141596] [INFO] Worker exiting (pid: 141596)
+[2025-12-10 15:55:45 +0300] [141597] [INFO] Worker exiting (pid: 141597)
+[2025-12-10 15:55:45 +0300] [141601] [INFO] Worker exiting (pid: 141601)
+[2025-12-10 15:55:45 +0300] [141599] [INFO] Worker exiting (pid: 141599)
+[2025-12-10 15:55:45 +0300] [141608] [INFO] Worker exiting (pid: 141608)
+[2025-12-10 15:55:45 +0300] [141609] [INFO] Worker exiting (pid: 141609)
+[2025-12-10 15:55:46 +0300] [141593] [INFO] Shutting down: Master
+[2025-12-10 15:55:46 +0300] [142280] [INFO] Starting gunicorn 23.0.0
+[2025-12-10 15:55:46 +0300] [142280] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (142280)
+[2025-12-10 15:55:46 +0300] [142280] [INFO] Using worker: sync
+[2025-12-10 15:55:46 +0300] [142282] [INFO] Booting worker with pid: 142282
+[2025-12-10 15:55:46 +0300] [142284] [INFO] Booting worker with pid: 142284
+[2025-12-10 15:55:46 +0300] [142285] [INFO] Booting worker with pid: 142285
+[2025-12-10 15:55:46 +0300] [142286] [INFO] Booting worker with pid: 142286
+[2025-12-10 15:55:46 +0300] [142296] [INFO] Booting worker with pid: 142296
+[2025-12-10 15:55:46 +0300] [142299] [INFO] Booting worker with pid: 142299
+[2025-12-10 15:55:46 +0300] [142300] [INFO] Booting worker with pid: 142300
+[2025-12-10 15:55:46 +0300] [142301] [INFO] Booting worker with pid: 142301
+[2025-12-10 15:55:46 +0300] [142302] [INFO] Booting worker with pid: 142302
+[2025-12-11 09:42:14 +0300] [1087] [INFO] Starting gunicorn 23.0.0
+[2025-12-11 09:42:14 +0300] [1087] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (1087)
+[2025-12-11 09:42:14 +0300] [1087] [INFO] Using worker: sync
+[2025-12-11 09:42:14 +0300] [1156] [INFO] Booting worker with pid: 1156
+[2025-12-11 09:42:14 +0300] [1161] [INFO] Booting worker with pid: 1161
+[2025-12-11 09:42:14 +0300] [1163] [INFO] Booting worker with pid: 1163
+[2025-12-11 09:42:14 +0300] [1167] [INFO] Booting worker with pid: 1167
+[2025-12-11 09:42:14 +0300] [1174] [INFO] Booting worker with pid: 1174
+[2025-12-11 09:42:14 +0300] [1176] [INFO] Booting worker with pid: 1176
+[2025-12-11 09:42:14 +0300] [1177] [INFO] Booting worker with pid: 1177
+[2025-12-11 09:42:14 +0300] [1178] [INFO] Booting worker with pid: 1178
+[2025-12-11 09:42:14 +0300] [1185] [INFO] Booting worker with pid: 1185
+[2025-12-11 09:42:38 +0300] [1087] [INFO] Handling signal: term
+[2025-12-11 09:42:38 +0300] [1156] [INFO] Worker exiting (pid: 1156)
+[2025-12-11 09:42:38 +0300] [1163] [INFO] Worker exiting (pid: 1163)
+[2025-12-11 09:42:38 +0300] [1167] [INFO] Worker exiting (pid: 1167)
+[2025-12-11 09:42:38 +0300] [1178] [INFO] Worker exiting (pid: 1178)
+[2025-12-11 09:42:38 +0300] [1161] [INFO] Worker exiting (pid: 1161)
+[2025-12-11 09:42:38 +0300] [1185] [INFO] Worker exiting (pid: 1185)
+[2025-12-11 09:42:38 +0300] [1174] [INFO] Worker exiting (pid: 1174)
+[2025-12-11 09:42:38 +0300] [1176] [INFO] Worker exiting (pid: 1176)
+[2025-12-11 09:42:38 +0300] [1177] [INFO] Worker exiting (pid: 1177)
+[2025-12-11 09:42:39 +0300] [1087] [INFO] Shutting down: Master
+[2025-12-11 09:42:39 +0300] [3051] [INFO] Starting gunicorn 23.0.0
+[2025-12-11 09:42:39 +0300] [3051] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (3051)
+[2025-12-11 09:42:39 +0300] [3051] [INFO] Using worker: sync
+[2025-12-11 09:42:39 +0300] [3052] [INFO] Booting worker with pid: 3052
+[2025-12-11 09:42:39 +0300] [3053] [INFO] Booting worker with pid: 3053
+[2025-12-11 09:42:39 +0300] [3054] [INFO] Booting worker with pid: 3054
+[2025-12-11 09:42:39 +0300] [3055] [INFO] Booting worker with pid: 3055
+[2025-12-11 09:42:40 +0300] [3061] [INFO] Booting worker with pid: 3061
+[2025-12-11 09:42:40 +0300] [3067] [INFO] Booting worker with pid: 3067
+[2025-12-11 09:42:40 +0300] [3068] [INFO] Booting worker with pid: 3068
+[2025-12-11 09:42:40 +0300] [3069] [INFO] Booting worker with pid: 3069
+[2025-12-11 09:42:40 +0300] [3075] [INFO] Booting worker with pid: 3075
+[2025-12-11 11:24:02,695] WARNING in app: Yüklenen görüntü yusuf-kizil-montaj-resmi_7250.jpg için 300 KB sınırının altına düşürülemedi (317.00 KB).
+[2025-12-11 11:24:16,106] WARNING in app: Yüklenen görüntü yusuf-kizil-calisma-saati_2852.jpg için 300 KB sınırının altına düşürülemedi (317.00 KB).
+[2025-12-11 12:54:58 +0300] [1071] [INFO] Starting gunicorn 23.0.0
+[2025-12-11 12:54:58 +0300] [1071] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (1071)
+[2025-12-11 12:54:58 +0300] [1071] [INFO] Using worker: sync
+[2025-12-11 12:54:58 +0300] [1143] [INFO] Booting worker with pid: 1143
+[2025-12-11 12:54:58 +0300] [1144] [INFO] Booting worker with pid: 1144
+[2025-12-11 12:54:58 +0300] [1147] [INFO] Booting worker with pid: 1147
+[2025-12-11 12:54:58 +0300] [1152] [INFO] Booting worker with pid: 1152
+[2025-12-11 12:54:58 +0300] [1156] [INFO] Booting worker with pid: 1156
+[2025-12-11 12:54:58 +0300] [1157] [INFO] Booting worker with pid: 1157
+[2025-12-11 12:54:58 +0300] [1158] [INFO] Booting worker with pid: 1158
+[2025-12-11 12:54:58 +0300] [1164] [INFO] Booting worker with pid: 1164
+[2025-12-11 12:54:58 +0300] [1166] [INFO] Booting worker with pid: 1166
+[2025-12-11 12:56:21 +0300] [1071] [INFO] Handling signal: term
+[2025-12-11 12:56:21 +0300] [1143] [INFO] Worker exiting (pid: 1143)
+[2025-12-11 12:56:21 +0300] [1144] [INFO] Worker exiting (pid: 1144)
+[2025-12-11 12:56:21 +0300] [1147] [INFO] Worker exiting (pid: 1147)
+[2025-12-11 12:56:21 +0300] [1157] [INFO] Worker exiting (pid: 1157)
+[2025-12-11 12:56:21 +0300] [1152] [INFO] Worker exiting (pid: 1152)
+[2025-12-11 12:56:21 +0300] [1158] [INFO] Worker exiting (pid: 1158)
+[2025-12-11 12:56:21 +0300] [1156] [INFO] Worker exiting (pid: 1156)
+[2025-12-11 12:56:21 +0300] [1164] [INFO] Worker exiting (pid: 1164)
+[2025-12-11 12:56:21 +0300] [1166] [INFO] Worker exiting (pid: 1166)
+[2025-12-11 12:56:21 +0300] [1071] [INFO] Shutting down: Master
+[2025-12-11 12:56:21 +0300] [3109] [INFO] Starting gunicorn 23.0.0
+[2025-12-11 12:56:21 +0300] [3109] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (3109)
+[2025-12-11 12:56:21 +0300] [3109] [INFO] Using worker: sync
+[2025-12-11 12:56:21 +0300] [3110] [INFO] Booting worker with pid: 3110
+[2025-12-11 12:56:21 +0300] [3111] [INFO] Booting worker with pid: 3111
+[2025-12-11 12:56:21 +0300] [3112] [INFO] Booting worker with pid: 3112
+[2025-12-11 12:56:21 +0300] [3113] [INFO] Booting worker with pid: 3113
+[2025-12-11 12:56:21 +0300] [3114] [INFO] Booting worker with pid: 3114
+[2025-12-11 12:56:21 +0300] [3115] [INFO] Booting worker with pid: 3115
+[2025-12-11 12:56:22 +0300] [3116] [INFO] Booting worker with pid: 3116
+[2025-12-11 12:56:22 +0300] [3117] [INFO] Booting worker with pid: 3117
+[2025-12-11 12:56:22 +0300] [3122] [INFO] Booting worker with pid: 3122
+[2025-12-12 12:30:40,210] WARNING in app: Yüklenen görüntü hasan-yilmaz-montaj-resmi_5440.jpg için 300 KB sınırının altına düşürülemedi (316.96 KB).
+[2025-12-12 12:30:47,557] WARNING in app: Yüklenen görüntü hasan-yilmaz-cihaz-ark-etiket_7820.jpg için 300 KB sınırının altına düşürülemedi (316.96 KB).
+[2025-12-12 13:13:29,354] WARNING in app: Yüklenen görüntü g-ler-do-an-montaj-resmi_7786.jpg için 300 KB sınırının altına düşürülemedi (451.99 KB).
+[2025-12-12 13:13:37,230] WARNING in app: Yüklenen görüntü g-ler-do-an-cihaz-ark-etiket_1065.jpg için 300 KB sınırının altına düşürülemedi (451.99 KB).
+[2025-12-12 13:33:43 +0300] [3110] [INFO] Worker exiting (pid: 3110)
+[2025-12-12 13:33:43 +0300] [3111] [INFO] Worker exiting (pid: 3111)
+[2025-12-12 13:33:43 +0300] [3109] [INFO] Handling signal: term
+[2025-12-12 13:33:43 +0300] [3112] [INFO] Worker exiting (pid: 3112)
+[2025-12-12 13:33:43 +0300] [3117] [INFO] Worker exiting (pid: 3117)
+[2025-12-12 13:33:43 +0300] [3122] [INFO] Worker exiting (pid: 3122)
+[2025-12-12 13:33:43 +0300] [3113] [INFO] Worker exiting (pid: 3113)
+[2025-12-12 13:33:43 +0300] [3114] [INFO] Worker exiting (pid: 3114)
+[2025-12-12 13:33:43 +0300] [3115] [INFO] Worker exiting (pid: 3115)
+[2025-12-12 13:33:43 +0300] [3116] [INFO] Worker exiting (pid: 3116)
+[2025-12-12 13:33:44 +0300] [3109] [INFO] Shutting down: Master
+[2025-12-12 13:33:44 +0300] [80618] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 13:33:44 +0300] [80618] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (80618)
+[2025-12-12 13:33:44 +0300] [80618] [INFO] Using worker: sync
+[2025-12-12 13:33:44 +0300] [80619] [INFO] Booting worker with pid: 80619
+[2025-12-12 13:33:44 +0300] [80622] [INFO] Booting worker with pid: 80622
+[2025-12-12 13:33:44 +0300] [80623] [INFO] Booting worker with pid: 80623
+[2025-12-12 13:33:44 +0300] [80624] [INFO] Booting worker with pid: 80624
+[2025-12-12 13:33:44 +0300] [80625] [INFO] Booting worker with pid: 80625
+[2025-12-12 13:33:44 +0300] [80638] [INFO] Booting worker with pid: 80638
+[2025-12-12 13:33:44 +0300] [80639] [INFO] Booting worker with pid: 80639
+[2025-12-12 13:33:44 +0300] [80640] [INFO] Booting worker with pid: 80640
+[2025-12-12 13:33:44 +0300] [80641] [INFO] Booting worker with pid: 80641
+[2025-12-12 13:39:30,348] ERROR in app: Exception on /musterikabul [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 999, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 3243, in musteri_kabul
+    prefill = {
+           ^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/sisteknik/templates/musterikabul.html", line 1, in top-level template code
+    {% extends "inc/base.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/templates/inc/base.html", line 98, in top-level template code
+    <div id="content">{% block content %}{% endblock %}</div>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/templates/musterikabul.html", line 25, in block 'content'
+    {% if prefill.full_name or prefill.phone %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'prefill' is undefined
+[2025-12-12 13:39:38 +0300] [80619] [INFO] Worker exiting (pid: 80619)
+[2025-12-12 13:39:38 +0300] [80622] [INFO] Worker exiting (pid: 80622)
+[2025-12-12 13:39:38 +0300] [80618] [INFO] Handling signal: term
+[2025-12-12 13:39:38 +0300] [80624] [INFO] Worker exiting (pid: 80624)
+[2025-12-12 13:39:38 +0300] [80638] [INFO] Worker exiting (pid: 80638)
+[2025-12-12 13:39:38 +0300] [80640] [INFO] Worker exiting (pid: 80640)
+[2025-12-12 13:39:38 +0300] [80639] [INFO] Worker exiting (pid: 80639)
+[2025-12-12 13:39:38 +0300] [80625] [INFO] Worker exiting (pid: 80625)
+[2025-12-12 13:39:38 +0300] [80623] [INFO] Worker exiting (pid: 80623)
+[2025-12-12 13:39:38 +0300] [80641] [INFO] Worker exiting (pid: 80641)
+[2025-12-12 13:39:39 +0300] [80618] [INFO] Shutting down: Master
+[2025-12-12 13:39:39 +0300] [81394] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 13:39:39 +0300] [81394] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (81394)
+[2025-12-12 13:39:39 +0300] [81394] [INFO] Using worker: sync
+[2025-12-12 13:39:39 +0300] [81395] [INFO] Booting worker with pid: 81395
+[2025-12-12 13:39:39 +0300] [81397] [INFO] Booting worker with pid: 81397
+[2025-12-12 13:39:39 +0300] [81398] [INFO] Booting worker with pid: 81398
+[2025-12-12 13:39:39 +0300] [81399] [INFO] Booting worker with pid: 81399
+[2025-12-12 13:39:39 +0300] [81406] [INFO] Booting worker with pid: 81406
+[2025-12-12 13:39:39 +0300] [81407] [INFO] Booting worker with pid: 81407
+[2025-12-12 13:39:39 +0300] [81408] [INFO] Booting worker with pid: 81408
+[2025-12-12 13:39:39 +0300] [81424] [INFO] Booting worker with pid: 81424
+[2025-12-12 13:39:39 +0300] [81425] [INFO] Booting worker with pid: 81425
+[2025-12-12 13:41:01 +0300] [81395] [INFO] Worker exiting (pid: 81395)
+[2025-12-12 13:41:01 +0300] [81397] [INFO] Worker exiting (pid: 81397)
+[2025-12-12 13:41:01 +0300] [81394] [INFO] Handling signal: term
+[2025-12-12 13:41:01 +0300] [81398] [INFO] Worker exiting (pid: 81398)
+[2025-12-12 13:41:01 +0300] [81406] [INFO] Worker exiting (pid: 81406)
+[2025-12-12 13:41:01 +0300] [81399] [INFO] Worker exiting (pid: 81399)
+[2025-12-12 13:41:01 +0300] [81424] [INFO] Worker exiting (pid: 81424)
+[2025-12-12 13:41:01 +0300] [81408] [INFO] Worker exiting (pid: 81408)
+[2025-12-12 13:41:01 +0300] [81407] [INFO] Worker exiting (pid: 81407)
+[2025-12-12 13:41:01 +0300] [81425] [INFO] Worker exiting (pid: 81425)
+[2025-12-12 13:41:02 +0300] [81394] [INFO] Shutting down: Master
+[2025-12-12 13:41:02 +0300] [81773] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 13:41:02 +0300] [81773] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (81773)
+[2025-12-12 13:41:02 +0300] [81773] [INFO] Using worker: sync
+[2025-12-12 13:41:02 +0300] [81778] [INFO] Booting worker with pid: 81778
+[2025-12-12 13:41:02 +0300] [81780] [INFO] Booting worker with pid: 81780
+[2025-12-12 13:41:02 +0300] [81781] [INFO] Booting worker with pid: 81781
+[2025-12-12 13:41:02 +0300] [81782] [INFO] Booting worker with pid: 81782
+[2025-12-12 13:41:02 +0300] [81783] [INFO] Booting worker with pid: 81783
+[2025-12-12 13:41:02 +0300] [81784] [INFO] Booting worker with pid: 81784
+[2025-12-12 13:41:02 +0300] [81785] [INFO] Booting worker with pid: 81785
+[2025-12-12 13:41:02 +0300] [81786] [INFO] Booting worker with pid: 81786
+[2025-12-12 13:41:02 +0300] [81787] [INFO] Booting worker with pid: 81787
+[2025-12-12 14:25:33 +0300] [81778] [INFO] Worker exiting (pid: 81778)
+[2025-12-12 14:25:33 +0300] [81773] [INFO] Handling signal: term
+[2025-12-12 14:25:33 +0300] [81780] [INFO] Worker exiting (pid: 81780)
+[2025-12-12 14:25:33 +0300] [81781] [INFO] Worker exiting (pid: 81781)
+[2025-12-12 14:25:33 +0300] [81784] [INFO] Worker exiting (pid: 81784)
+[2025-12-12 14:25:33 +0300] [81785] [INFO] Worker exiting (pid: 81785)
+[2025-12-12 14:25:33 +0300] [81782] [INFO] Worker exiting (pid: 81782)
+[2025-12-12 14:25:33 +0300] [81786] [INFO] Worker exiting (pid: 81786)
+[2025-12-12 14:25:33 +0300] [81787] [INFO] Worker exiting (pid: 81787)
+[2025-12-12 14:25:33 +0300] [81783] [INFO] Worker exiting (pid: 81783)
+[2025-12-12 14:25:34 +0300] [81773] [INFO] Shutting down: Master
+[2025-12-12 14:25:34 +0300] [85476] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 14:25:34 +0300] [85476] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (85476)
+[2025-12-12 14:25:34 +0300] [85476] [INFO] Using worker: sync
+[2025-12-12 14:25:34 +0300] [85478] [INFO] Booting worker with pid: 85478
+[2025-12-12 14:25:34 +0300] [85480] [INFO] Booting worker with pid: 85480
+[2025-12-12 14:25:34 +0300] [85481] [INFO] Booting worker with pid: 85481
+[2025-12-12 14:25:34 +0300] [85482] [INFO] Booting worker with pid: 85482
+[2025-12-12 14:25:34 +0300] [85483] [INFO] Booting worker with pid: 85483
+[2025-12-12 14:25:34 +0300] [85484] [INFO] Booting worker with pid: 85484
+[2025-12-12 14:25:34 +0300] [85487] [INFO] Booting worker with pid: 85487
+[2025-12-12 14:25:34 +0300] [85492] [INFO] Booting worker with pid: 85492
+[2025-12-12 14:25:34 +0300] [85493] [INFO] Booting worker with pid: 85493
+[2025-12-12 15:50:54 +0300] [85478] [INFO] Worker exiting (pid: 85478)
+[2025-12-12 15:50:54 +0300] [85476] [INFO] Handling signal: term
+[2025-12-12 15:50:54 +0300] [85480] [INFO] Worker exiting (pid: 85480)
+[2025-12-12 15:50:54 +0300] [85481] [INFO] Worker exiting (pid: 85481)
+[2025-12-12 15:50:54 +0300] [85492] [INFO] Worker exiting (pid: 85492)
+[2025-12-12 15:50:54 +0300] [85483] [INFO] Worker exiting (pid: 85483)
+[2025-12-12 15:50:54 +0300] [85482] [INFO] Worker exiting (pid: 85482)
+[2025-12-12 15:50:54 +0300] [85487] [INFO] Worker exiting (pid: 85487)
+[2025-12-12 15:50:54 +0300] [85493] [INFO] Worker exiting (pid: 85493)
+[2025-12-12 15:50:54 +0300] [85484] [INFO] Worker exiting (pid: 85484)
+[2025-12-12 15:50:55 +0300] [85476] [INFO] Shutting down: Master
+[2025-12-12 15:50:55 +0300] [91846] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 15:50:55 +0300] [91846] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (91846)
+[2025-12-12 15:50:55 +0300] [91846] [INFO] Using worker: sync
+[2025-12-12 15:50:55 +0300] [91848] [INFO] Booting worker with pid: 91848
+[2025-12-12 15:50:55 +0300] [91850] [INFO] Booting worker with pid: 91850
+[2025-12-12 15:50:55 +0300] [91853] [INFO] Booting worker with pid: 91853
+[2025-12-12 15:50:55 +0300] [91858] [INFO] Booting worker with pid: 91858
+[2025-12-12 15:50:55 +0300] [91859] [INFO] Booting worker with pid: 91859
+[2025-12-12 15:50:55 +0300] [91860] [INFO] Booting worker with pid: 91860
+[2025-12-12 15:50:55 +0300] [91866] [INFO] Booting worker with pid: 91866
+[2025-12-12 15:50:55 +0300] [91867] [INFO] Booting worker with pid: 91867
+[2025-12-12 15:50:55 +0300] [91868] [INFO] Booting worker with pid: 91868
+[2025-12-12 16:02:29 +0300] [91848] [INFO] Worker exiting (pid: 91848)
+[2025-12-12 16:02:29 +0300] [91846] [INFO] Handling signal: term
+[2025-12-12 16:02:29 +0300] [91853] [INFO] Worker exiting (pid: 91853)
+[2025-12-12 16:02:29 +0300] [91850] [INFO] Worker exiting (pid: 91850)
+[2025-12-12 16:02:29 +0300] [91859] [INFO] Worker exiting (pid: 91859)
+[2025-12-12 16:02:29 +0300] [91860] [INFO] Worker exiting (pid: 91860)
+[2025-12-12 16:02:29 +0300] [91866] [INFO] Worker exiting (pid: 91866)
+[2025-12-12 16:02:29 +0300] [91867] [INFO] Worker exiting (pid: 91867)
+[2025-12-12 16:02:29 +0300] [91868] [INFO] Worker exiting (pid: 91868)
+[2025-12-12 16:02:29 +0300] [91858] [INFO] Worker exiting (pid: 91858)
+[2025-12-12 16:02:30 +0300] [91846] [INFO] Shutting down: Master
+[2025-12-12 16:02:30 +0300] [93354] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:02:30 +0300] [93354] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (93354)
+[2025-12-12 16:02:30 +0300] [93354] [INFO] Using worker: sync
+[2025-12-12 16:02:30 +0300] [93356] [INFO] Booting worker with pid: 93356
+[2025-12-12 16:02:30 +0300] [93358] [INFO] Booting worker with pid: 93358
+[2025-12-12 16:02:30 +0300] [93359] [INFO] Booting worker with pid: 93359
+[2025-12-12 16:02:30 +0300] [93360] [INFO] Booting worker with pid: 93360
+[2025-12-12 16:02:30 +0300] [93363] [INFO] Booting worker with pid: 93363
+[2025-12-12 16:02:30 +0300] [93373] [INFO] Booting worker with pid: 93373
+[2025-12-12 16:02:31 +0300] [93379] [INFO] Booting worker with pid: 93379
+[2025-12-12 16:02:31 +0300] [93380] [INFO] Booting worker with pid: 93380
+[2025-12-12 16:02:31 +0300] [93381] [INFO] Booting worker with pid: 93381
+[2025-12-12 16:07:17 +0300] [93354] [INFO] Handling signal: term
+[2025-12-12 16:07:17 +0300] [93358] [INFO] Worker exiting (pid: 93358)
+[2025-12-12 16:07:17 +0300] [93356] [INFO] Worker exiting (pid: 93356)
+[2025-12-12 16:07:17 +0300] [93360] [INFO] Worker exiting (pid: 93360)
+[2025-12-12 16:07:17 +0300] [93373] [INFO] Worker exiting (pid: 93373)
+[2025-12-12 16:07:17 +0300] [93379] [INFO] Worker exiting (pid: 93379)
+[2025-12-12 16:07:17 +0300] [93363] [INFO] Worker exiting (pid: 93363)
+[2025-12-12 16:07:17 +0300] [93380] [INFO] Worker exiting (pid: 93380)
+[2025-12-12 16:07:17 +0300] [93359] [INFO] Worker exiting (pid: 93359)
+[2025-12-12 16:07:17 +0300] [93381] [INFO] Worker exiting (pid: 93381)
+[2025-12-12 16:07:17 +0300] [93354] [INFO] Shutting down: Master
+[2025-12-12 16:07:17 +0300] [94075] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:07:17 +0300] [94075] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (94075)
+[2025-12-12 16:07:17 +0300] [94075] [INFO] Using worker: sync
+[2025-12-12 16:07:17 +0300] [94076] [INFO] Booting worker with pid: 94076
+[2025-12-12 16:07:17 +0300] [94078] [INFO] Booting worker with pid: 94078
+[2025-12-12 16:07:17 +0300] [94079] [INFO] Booting worker with pid: 94079
+[2025-12-12 16:07:17 +0300] [94080] [INFO] Booting worker with pid: 94080
+[2025-12-12 16:07:17 +0300] [94082] [INFO] Booting worker with pid: 94082
+[2025-12-12 16:07:17 +0300] [94083] [INFO] Booting worker with pid: 94083
+[2025-12-12 16:07:17 +0300] [94084] [INFO] Booting worker with pid: 94084
+[2025-12-12 16:07:18 +0300] [94087] [INFO] Booting worker with pid: 94087
+[2025-12-12 16:07:18 +0300] [94092] [INFO] Booting worker with pid: 94092
+[2025-12-12 16:07:50 +0300] [94076] [INFO] Worker exiting (pid: 94076)
+[2025-12-12 16:07:50 +0300] [94075] [INFO] Handling signal: term
+[2025-12-12 16:07:50 +0300] [94078] [INFO] Worker exiting (pid: 94078)
+[2025-12-12 16:07:50 +0300] [94080] [INFO] Worker exiting (pid: 94080)
+[2025-12-12 16:07:50 +0300] [94083] [INFO] Worker exiting (pid: 94083)
+[2025-12-12 16:07:50 +0300] [94084] [INFO] Worker exiting (pid: 94084)
+[2025-12-12 16:07:50 +0300] [94079] [INFO] Worker exiting (pid: 94079)
+[2025-12-12 16:07:50 +0300] [94087] [INFO] Worker exiting (pid: 94087)
+[2025-12-12 16:07:50 +0300] [94092] [INFO] Worker exiting (pid: 94092)
+[2025-12-12 16:07:50 +0300] [94082] [INFO] Worker exiting (pid: 94082)
+[2025-12-12 16:07:51 +0300] [94075] [INFO] Shutting down: Master
+[2025-12-12 16:07:51 +0300] [94329] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:07:51 +0300] [94329] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (94329)
+[2025-12-12 16:07:51 +0300] [94329] [INFO] Using worker: sync
+[2025-12-12 16:07:51 +0300] [94332] [INFO] Booting worker with pid: 94332
+[2025-12-12 16:07:51 +0300] [94334] [INFO] Booting worker with pid: 94334
+[2025-12-12 16:07:51 +0300] [94335] [INFO] Booting worker with pid: 94335
+[2025-12-12 16:07:51 +0300] [94336] [INFO] Booting worker with pid: 94336
+[2025-12-12 16:07:51 +0300] [94337] [INFO] Booting worker with pid: 94337
+[2025-12-12 16:07:51 +0300] [94338] [INFO] Booting worker with pid: 94338
+[2025-12-12 16:07:51 +0300] [94345] [INFO] Booting worker with pid: 94345
+[2025-12-12 16:07:51 +0300] [94346] [INFO] Booting worker with pid: 94346
+[2025-12-12 16:07:51 +0300] [94347] [INFO] Booting worker with pid: 94347
+[2025-12-12 16:08:10 +0300] [94332] [INFO] Worker exiting (pid: 94332)
+[2025-12-12 16:08:10 +0300] [94329] [INFO] Handling signal: term
+[2025-12-12 16:08:10 +0300] [94334] [INFO] Worker exiting (pid: 94334)
+[2025-12-12 16:08:10 +0300] [94335] [INFO] Worker exiting (pid: 94335)
+[2025-12-12 16:08:10 +0300] [94345] [INFO] Worker exiting (pid: 94345)
+[2025-12-12 16:08:10 +0300] [94337] [INFO] Worker exiting (pid: 94337)
+[2025-12-12 16:08:10 +0300] [94338] [INFO] Worker exiting (pid: 94338)
+[2025-12-12 16:08:10 +0300] [94336] [INFO] Worker exiting (pid: 94336)
+[2025-12-12 16:08:10 +0300] [94346] [INFO] Worker exiting (pid: 94346)
+[2025-12-12 16:08:10 +0300] [94347] [INFO] Worker exiting (pid: 94347)
+[2025-12-12 16:08:11 +0300] [94329] [INFO] Shutting down: Master
+[2025-12-12 16:08:11 +0300] [94505] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:08:11 +0300] [94505] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (94505)
+[2025-12-12 16:08:11 +0300] [94505] [INFO] Using worker: sync
+[2025-12-12 16:08:11 +0300] [94506] [INFO] Booting worker with pid: 94506
+[2025-12-12 16:08:11 +0300] [94508] [INFO] Booting worker with pid: 94508
+[2025-12-12 16:08:11 +0300] [94509] [INFO] Booting worker with pid: 94509
+[2025-12-12 16:08:11 +0300] [94510] [INFO] Booting worker with pid: 94510
+[2025-12-12 16:08:11 +0300] [94511] [INFO] Booting worker with pid: 94511
+[2025-12-12 16:08:11 +0300] [94512] [INFO] Booting worker with pid: 94512
+[2025-12-12 16:08:11 +0300] [94514] [INFO] Booting worker with pid: 94514
+[2025-12-12 16:08:11 +0300] [94520] [INFO] Booting worker with pid: 94520
+[2025-12-12 16:08:11 +0300] [94521] [INFO] Booting worker with pid: 94521
+[2025-12-12 16:08:26 +0300] [94506] [INFO] Worker exiting (pid: 94506)
+[2025-12-12 16:08:26 +0300] [94505] [INFO] Handling signal: term
+[2025-12-12 16:08:26 +0300] [94508] [INFO] Worker exiting (pid: 94508)
+[2025-12-12 16:08:26 +0300] [94510] [INFO] Worker exiting (pid: 94510)
+[2025-12-12 16:08:26 +0300] [94509] [INFO] Worker exiting (pid: 94509)
+[2025-12-12 16:08:26 +0300] [94511] [INFO] Worker exiting (pid: 94511)
+[2025-12-12 16:08:26 +0300] [94512] [INFO] Worker exiting (pid: 94512)
+[2025-12-12 16:08:26 +0300] [94514] [INFO] Worker exiting (pid: 94514)
+[2025-12-12 16:08:26 +0300] [94521] [INFO] Worker exiting (pid: 94521)
+[2025-12-12 16:08:26 +0300] [94520] [INFO] Worker exiting (pid: 94520)
+[2025-12-12 16:08:27 +0300] [94505] [INFO] Shutting down: Master
+[2025-12-12 16:08:27 +0300] [94655] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:08:27 +0300] [94655] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (94655)
+[2025-12-12 16:08:27 +0300] [94655] [INFO] Using worker: sync
+[2025-12-12 16:08:27 +0300] [94656] [INFO] Booting worker with pid: 94656
+[2025-12-12 16:08:27 +0300] [94658] [INFO] Booting worker with pid: 94658
+[2025-12-12 16:08:27 +0300] [94659] [INFO] Booting worker with pid: 94659
+[2025-12-12 16:08:27 +0300] [94660] [INFO] Booting worker with pid: 94660
+[2025-12-12 16:08:27 +0300] [94661] [INFO] Booting worker with pid: 94661
+[2025-12-12 16:08:27 +0300] [94662] [INFO] Booting worker with pid: 94662
+[2025-12-12 16:08:27 +0300] [94664] [INFO] Booting worker with pid: 94664
+[2025-12-12 16:08:27 +0300] [94670] [INFO] Booting worker with pid: 94670
+[2025-12-12 16:08:27 +0300] [94671] [INFO] Booting worker with pid: 94671
+[2025-12-12 16:09:20 +0300] [94656] [INFO] Worker exiting (pid: 94656)
+[2025-12-12 16:09:20 +0300] [94655] [INFO] Handling signal: term
+[2025-12-12 16:09:20 +0300] [94659] [INFO] Worker exiting (pid: 94659)
+[2025-12-12 16:09:20 +0300] [94660] [INFO] Worker exiting (pid: 94660)
+[2025-12-12 16:09:20 +0300] [94658] [INFO] Worker exiting (pid: 94658)
+[2025-12-12 16:09:20 +0300] [94661] [INFO] Worker exiting (pid: 94661)
+[2025-12-12 16:09:20 +0300] [94664] [INFO] Worker exiting (pid: 94664)
+[2025-12-12 16:09:20 +0300] [94662] [INFO] Worker exiting (pid: 94662)
+[2025-12-12 16:09:20 +0300] [94670] [INFO] Worker exiting (pid: 94670)
+[2025-12-12 16:09:20 +0300] [94671] [INFO] Worker exiting (pid: 94671)
+[2025-12-12 16:09:21 +0300] [94655] [INFO] Shutting down: Master
+[2025-12-12 16:09:21 +0300] [94934] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:09:21 +0300] [94934] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (94934)
+[2025-12-12 16:09:21 +0300] [94934] [INFO] Using worker: sync
+[2025-12-12 16:09:21 +0300] [94935] [INFO] Booting worker with pid: 94935
+[2025-12-12 16:09:21 +0300] [94937] [INFO] Booting worker with pid: 94937
+[2025-12-12 16:09:21 +0300] [94938] [INFO] Booting worker with pid: 94938
+[2025-12-12 16:09:21 +0300] [94939] [INFO] Booting worker with pid: 94939
+[2025-12-12 16:09:21 +0300] [94940] [INFO] Booting worker with pid: 94940
+[2025-12-12 16:09:21 +0300] [94941] [INFO] Booting worker with pid: 94941
+[2025-12-12 16:09:21 +0300] [94942] [INFO] Booting worker with pid: 94942
+[2025-12-12 16:09:21 +0300] [94943] [INFO] Booting worker with pid: 94943
+[2025-12-12 16:09:21 +0300] [94949] [INFO] Booting worker with pid: 94949
+[2025-12-12 16:10:42 +0300] [94934] [INFO] Handling signal: term
+[2025-12-12 16:10:42 +0300] [94938] [INFO] Worker exiting (pid: 94938)
+[2025-12-12 16:10:42 +0300] [94939] [INFO] Worker exiting (pid: 94939)
+[2025-12-12 16:10:42 +0300] [94935] [INFO] Worker exiting (pid: 94935)
+[2025-12-12 16:10:42 +0300] [94937] [INFO] Worker exiting (pid: 94937)
+[2025-12-12 16:10:42 +0300] [94941] [INFO] Worker exiting (pid: 94941)
+[2025-12-12 16:10:42 +0300] [94943] [INFO] Worker exiting (pid: 94943)
+[2025-12-12 16:10:42 +0300] [94940] [INFO] Worker exiting (pid: 94940)
+[2025-12-12 16:10:42 +0300] [94949] [INFO] Worker exiting (pid: 94949)
+[2025-12-12 16:10:42 +0300] [94942] [INFO] Worker exiting (pid: 94942)
+[2025-12-12 16:10:42 +0300] [94934] [INFO] Shutting down: Master
+[2025-12-12 16:10:43 +0300] [95311] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:10:43 +0300] [95311] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (95311)
+[2025-12-12 16:10:43 +0300] [95311] [INFO] Using worker: sync
+[2025-12-12 16:10:43 +0300] [95312] [INFO] Booting worker with pid: 95312
+[2025-12-12 16:10:43 +0300] [95314] [INFO] Booting worker with pid: 95314
+[2025-12-12 16:10:43 +0300] [95315] [INFO] Booting worker with pid: 95315
+[2025-12-12 16:10:43 +0300] [95316] [INFO] Booting worker with pid: 95316
+[2025-12-12 16:10:43 +0300] [95322] [INFO] Booting worker with pid: 95322
+[2025-12-12 16:10:43 +0300] [95323] [INFO] Booting worker with pid: 95323
+[2025-12-12 16:10:43 +0300] [95324] [INFO] Booting worker with pid: 95324
+[2025-12-12 16:10:43 +0300] [95330] [INFO] Booting worker with pid: 95330
+[2025-12-12 16:10:43 +0300] [95331] [INFO] Booting worker with pid: 95331
+[2025-12-12 16:12:21 +0300] [95312] [INFO] Worker exiting (pid: 95312)
+[2025-12-12 16:12:21 +0300] [95311] [INFO] Handling signal: term
+[2025-12-12 16:12:21 +0300] [95315] [INFO] Worker exiting (pid: 95315)
+[2025-12-12 16:12:21 +0300] [95316] [INFO] Worker exiting (pid: 95316)
+[2025-12-12 16:12:21 +0300] [95314] [INFO] Worker exiting (pid: 95314)
+[2025-12-12 16:12:21 +0300] [95322] [INFO] Worker exiting (pid: 95322)
+[2025-12-12 16:12:21 +0300] [95324] [INFO] Worker exiting (pid: 95324)
+[2025-12-12 16:12:21 +0300] [95323] [INFO] Worker exiting (pid: 95323)
+[2025-12-12 16:12:21 +0300] [95330] [INFO] Worker exiting (pid: 95330)
+[2025-12-12 16:12:21 +0300] [95331] [INFO] Worker exiting (pid: 95331)
+[2025-12-12 16:12:22 +0300] [95311] [INFO] Shutting down: Master
+[2025-12-12 16:12:22 +0300] [95726] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:12:22 +0300] [95726] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (95726)
+[2025-12-12 16:12:22 +0300] [95726] [INFO] Using worker: sync
+[2025-12-12 16:12:22 +0300] [95727] [INFO] Booting worker with pid: 95727
+[2025-12-12 16:12:22 +0300] [95728] [INFO] Booting worker with pid: 95728
+[2025-12-12 16:12:22 +0300] [95729] [INFO] Booting worker with pid: 95729
+[2025-12-12 16:12:22 +0300] [95730] [INFO] Booting worker with pid: 95730
+[2025-12-12 16:12:22 +0300] [95731] [INFO] Booting worker with pid: 95731
+[2025-12-12 16:12:22 +0300] [95732] [INFO] Booting worker with pid: 95732
+[2025-12-12 16:12:22 +0300] [95733] [INFO] Booting worker with pid: 95733
+[2025-12-12 16:12:22 +0300] [95734] [INFO] Booting worker with pid: 95734
+[2025-12-12 16:12:22 +0300] [95741] [INFO] Booting worker with pid: 95741
+[2025-12-12 16:13:17 +0300] [95727] [INFO] Worker exiting (pid: 95727)
+[2025-12-12 16:13:17 +0300] [95728] [INFO] Worker exiting (pid: 95728)
+[2025-12-12 16:13:17 +0300] [95731] [INFO] Worker exiting (pid: 95731)
+[2025-12-12 16:13:17 +0300] [95729] [INFO] Worker exiting (pid: 95729)
+[2025-12-12 16:13:17 +0300] [95730] [INFO] Worker exiting (pid: 95730)
+[2025-12-12 16:13:17 +0300] [95726] [INFO] Handling signal: term
+[2025-12-12 16:13:17 +0300] [95733] [INFO] Worker exiting (pid: 95733)
+[2025-12-12 16:13:17 +0300] [95732] [INFO] Worker exiting (pid: 95732)
+[2025-12-12 16:13:17 +0300] [95734] [INFO] Worker exiting (pid: 95734)
+[2025-12-12 16:13:17 +0300] [95741] [INFO] Worker exiting (pid: 95741)
+[2025-12-12 16:13:18 +0300] [95726] [INFO] Shutting down: Master
+[2025-12-12 16:13:18 +0300] [96114] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:13:18 +0300] [96114] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (96114)
+[2025-12-12 16:13:18 +0300] [96114] [INFO] Using worker: sync
+[2025-12-12 16:13:18 +0300] [96116] [INFO] Booting worker with pid: 96116
+[2025-12-12 16:13:18 +0300] [96118] [INFO] Booting worker with pid: 96118
+[2025-12-12 16:13:18 +0300] [96119] [INFO] Booting worker with pid: 96119
+[2025-12-12 16:13:18 +0300] [96120] [INFO] Booting worker with pid: 96120
+[2025-12-12 16:13:18 +0300] [96121] [INFO] Booting worker with pid: 96121
+[2025-12-12 16:13:18 +0300] [96126] [INFO] Booting worker with pid: 96126
+[2025-12-12 16:13:18 +0300] [96131] [INFO] Booting worker with pid: 96131
+[2025-12-12 16:13:18 +0300] [96132] [INFO] Booting worker with pid: 96132
+[2025-12-12 16:13:18 +0300] [96141] [INFO] Booting worker with pid: 96141
+[2025-12-12 16:57:11 +0300] [96116] [INFO] Worker exiting (pid: 96116)
+[2025-12-12 16:57:11 +0300] [96114] [INFO] Handling signal: term
+[2025-12-12 16:57:11 +0300] [96118] [INFO] Worker exiting (pid: 96118)
+[2025-12-12 16:57:11 +0300] [96120] [INFO] Worker exiting (pid: 96120)
+[2025-12-12 16:57:11 +0300] [96121] [INFO] Worker exiting (pid: 96121)
+[2025-12-12 16:57:11 +0300] [96119] [INFO] Worker exiting (pid: 96119)
+[2025-12-12 16:57:11 +0300] [96131] [INFO] Worker exiting (pid: 96131)
+[2025-12-12 16:57:11 +0300] [96132] [INFO] Worker exiting (pid: 96132)
+[2025-12-12 16:57:11 +0300] [96126] [INFO] Worker exiting (pid: 96126)
+[2025-12-12 16:57:11 +0300] [96141] [INFO] Worker exiting (pid: 96141)
+[2025-12-12 16:57:12 +0300] [96114] [INFO] Shutting down: Master
+[2025-12-12 16:57:12 +0300] [99569] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:57:12 +0300] [99569] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (99569)
+[2025-12-12 16:57:12 +0300] [99569] [INFO] Using worker: sync
+[2025-12-12 16:57:12 +0300] [99571] [INFO] Booting worker with pid: 99571
+[2025-12-12 16:57:12 +0300] [99573] [INFO] Booting worker with pid: 99573
+[2025-12-12 16:57:12 +0300] [99574] [INFO] Booting worker with pid: 99574
+[2025-12-12 16:57:12 +0300] [99575] [INFO] Booting worker with pid: 99575
+[2025-12-12 16:57:12 +0300] [99576] [INFO] Booting worker with pid: 99576
+[2025-12-12 16:57:12 +0300] [99577] [INFO] Booting worker with pid: 99577
+[2025-12-12 16:57:12 +0300] [99584] [INFO] Booting worker with pid: 99584
+[2025-12-12 16:57:12 +0300] [99585] [INFO] Booting worker with pid: 99585
+[2025-12-12 16:57:12 +0300] [99591] [INFO] Booting worker with pid: 99591
+[2025-12-12 16:58:53 +0300] [99571] [INFO] Worker exiting (pid: 99571)
+[2025-12-12 16:58:53 +0300] [99573] [INFO] Worker exiting (pid: 99573)
+[2025-12-12 16:58:53 +0300] [99569] [INFO] Handling signal: term
+[2025-12-12 16:58:53 +0300] [99575] [INFO] Worker exiting (pid: 99575)
+[2025-12-12 16:58:53 +0300] [99574] [INFO] Worker exiting (pid: 99574)
+[2025-12-12 16:58:53 +0300] [99576] [INFO] Worker exiting (pid: 99576)
+[2025-12-12 16:58:53 +0300] [99584] [INFO] Worker exiting (pid: 99584)
+[2025-12-12 16:58:53 +0300] [99577] [INFO] Worker exiting (pid: 99577)
+[2025-12-12 16:58:53 +0300] [99591] [INFO] Worker exiting (pid: 99591)
+[2025-12-12 16:58:53 +0300] [99585] [INFO] Worker exiting (pid: 99585)
+[2025-12-12 16:58:53 +0300] [99569] [INFO] Shutting down: Master
+[2025-12-12 16:58:54 +0300] [99924] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 16:58:54 +0300] [99924] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (99924)
+[2025-12-12 16:58:54 +0300] [99924] [INFO] Using worker: sync
+[2025-12-12 16:58:54 +0300] [99925] [INFO] Booting worker with pid: 99925
+[2025-12-12 16:58:54 +0300] [99927] [INFO] Booting worker with pid: 99927
+[2025-12-12 16:58:54 +0300] [99928] [INFO] Booting worker with pid: 99928
+[2025-12-12 16:58:54 +0300] [99929] [INFO] Booting worker with pid: 99929
+[2025-12-12 16:58:54 +0300] [99930] [INFO] Booting worker with pid: 99930
+[2025-12-12 16:58:54 +0300] [99931] [INFO] Booting worker with pid: 99931
+[2025-12-12 16:58:54 +0300] [99932] [INFO] Booting worker with pid: 99932
+[2025-12-12 16:58:54 +0300] [99944] [INFO] Booting worker with pid: 99944
+[2025-12-12 16:58:54 +0300] [99945] [INFO] Booting worker with pid: 99945
+[2025-12-12 17:00:15 +0300] [99925] [INFO] Worker exiting (pid: 99925)
+[2025-12-12 17:00:15 +0300] [99927] [INFO] Worker exiting (pid: 99927)
+[2025-12-12 17:00:15 +0300] [99924] [INFO] Handling signal: term
+[2025-12-12 17:00:15 +0300] [99928] [INFO] Worker exiting (pid: 99928)
+[2025-12-12 17:00:15 +0300] [99930] [INFO] Worker exiting (pid: 99930)
+[2025-12-12 17:00:15 +0300] [99929] [INFO] Worker exiting (pid: 99929)
+[2025-12-12 17:00:15 +0300] [99931] [INFO] Worker exiting (pid: 99931)
+[2025-12-12 17:00:15 +0300] [99932] [INFO] Worker exiting (pid: 99932)
+[2025-12-12 17:00:15 +0300] [99945] [INFO] Worker exiting (pid: 99945)
+[2025-12-12 17:00:15 +0300] [99944] [INFO] Worker exiting (pid: 99944)
+[2025-12-12 17:00:16 +0300] [99924] [INFO] Shutting down: Master
+[2025-12-12 17:00:16 +0300] [100225] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 17:00:16 +0300] [100225] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (100225)
+[2025-12-12 17:00:16 +0300] [100225] [INFO] Using worker: sync
+[2025-12-12 17:00:16 +0300] [100227] [INFO] Booting worker with pid: 100227
+[2025-12-12 17:00:16 +0300] [100229] [INFO] Booting worker with pid: 100229
+[2025-12-12 17:00:16 +0300] [100230] [INFO] Booting worker with pid: 100230
+[2025-12-12 17:00:16 +0300] [100231] [INFO] Booting worker with pid: 100231
+[2025-12-12 17:00:16 +0300] [100234] [INFO] Booting worker with pid: 100234
+[2025-12-12 17:00:16 +0300] [100237] [INFO] Booting worker with pid: 100237
+[2025-12-12 17:00:16 +0300] [100245] [INFO] Booting worker with pid: 100245
+[2025-12-12 17:00:16 +0300] [100246] [INFO] Booting worker with pid: 100246
+[2025-12-12 17:00:16 +0300] [100247] [INFO] Booting worker with pid: 100247
+[2025-12-12 17:02:36 +0300] [100227] [INFO] Worker exiting (pid: 100227)
+[2025-12-12 17:02:36 +0300] [100225] [INFO] Handling signal: term
+[2025-12-12 17:02:36 +0300] [100229] [INFO] Worker exiting (pid: 100229)
+[2025-12-12 17:02:36 +0300] [100231] [INFO] Worker exiting (pid: 100231)
+[2025-12-12 17:02:36 +0300] [100230] [INFO] Worker exiting (pid: 100230)
+[2025-12-12 17:02:36 +0300] [100237] [INFO] Worker exiting (pid: 100237)
+[2025-12-12 17:02:36 +0300] [100245] [INFO] Worker exiting (pid: 100245)
+[2025-12-12 17:02:36 +0300] [100246] [INFO] Worker exiting (pid: 100246)
+[2025-12-12 17:02:36 +0300] [100234] [INFO] Worker exiting (pid: 100234)
+[2025-12-12 17:02:36 +0300] [100247] [INFO] Worker exiting (pid: 100247)
+[2025-12-12 17:02:36 +0300] [100225] [INFO] Shutting down: Master
+[2025-12-12 17:02:37 +0300] [100598] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 17:02:37 +0300] [100598] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (100598)
+[2025-12-12 17:02:37 +0300] [100598] [INFO] Using worker: sync
+[2025-12-12 17:02:37 +0300] [100599] [INFO] Booting worker with pid: 100599
+[2025-12-12 17:02:37 +0300] [100601] [INFO] Booting worker with pid: 100601
+[2025-12-12 17:02:37 +0300] [100602] [INFO] Booting worker with pid: 100602
+[2025-12-12 17:02:37 +0300] [100603] [INFO] Booting worker with pid: 100603
+[2025-12-12 17:02:37 +0300] [100604] [INFO] Booting worker with pid: 100604
+[2025-12-12 17:02:37 +0300] [100605] [INFO] Booting worker with pid: 100605
+[2025-12-12 17:02:37 +0300] [100606] [INFO] Booting worker with pid: 100606
+[2025-12-12 17:02:37 +0300] [100607] [INFO] Booting worker with pid: 100607
+[2025-12-12 17:02:37 +0300] [100614] [INFO] Booting worker with pid: 100614
+[2025-12-12 17:03:43 +0300] [100599] [INFO] Worker exiting (pid: 100599)
+[2025-12-12 17:03:43 +0300] [100598] [INFO] Handling signal: term
+[2025-12-12 17:03:43 +0300] [100603] [INFO] Worker exiting (pid: 100603)
+[2025-12-12 17:03:43 +0300] [100601] [INFO] Worker exiting (pid: 100601)
+[2025-12-12 17:03:43 +0300] [100604] [INFO] Worker exiting (pid: 100604)
+[2025-12-12 17:03:43 +0300] [100605] [INFO] Worker exiting (pid: 100605)
+[2025-12-12 17:03:43 +0300] [100606] [INFO] Worker exiting (pid: 100606)
+[2025-12-12 17:03:43 +0300] [100607] [INFO] Worker exiting (pid: 100607)
+[2025-12-12 17:03:43 +0300] [100602] [INFO] Worker exiting (pid: 100602)
+[2025-12-12 17:03:43 +0300] [100614] [INFO] Worker exiting (pid: 100614)
+[2025-12-12 17:03:44 +0300] [100598] [INFO] Shutting down: Master
+[2025-12-12 17:03:44 +0300] [100969] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 17:03:44 +0300] [100969] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (100969)
+[2025-12-12 17:03:44 +0300] [100969] [INFO] Using worker: sync
+[2025-12-12 17:03:44 +0300] [100970] [INFO] Booting worker with pid: 100970
+[2025-12-12 17:03:44 +0300] [100972] [INFO] Booting worker with pid: 100972
+[2025-12-12 17:03:44 +0300] [100973] [INFO] Booting worker with pid: 100973
+[2025-12-12 17:03:44 +0300] [100974] [INFO] Booting worker with pid: 100974
+[2025-12-12 17:03:44 +0300] [100975] [INFO] Booting worker with pid: 100975
+[2025-12-12 17:03:44 +0300] [100987] [INFO] Booting worker with pid: 100987
+[2025-12-12 17:03:44 +0300] [100988] [INFO] Booting worker with pid: 100988
+[2025-12-12 17:03:44 +0300] [100989] [INFO] Booting worker with pid: 100989
+[2025-12-12 17:03:44 +0300] [100990] [INFO] Booting worker with pid: 100990
+[2025-12-12 17:04:23 +0300] [100970] [INFO] Worker exiting (pid: 100970)
+[2025-12-12 17:04:23 +0300] [100972] [INFO] Worker exiting (pid: 100972)
+[2025-12-12 17:04:23 +0300] [100969] [INFO] Handling signal: term
+[2025-12-12 17:04:23 +0300] [100990] [INFO] Worker exiting (pid: 100990)
+[2025-12-12 17:04:23 +0300] [100988] [INFO] Worker exiting (pid: 100988)
+[2025-12-12 17:04:23 +0300] [100974] [INFO] Worker exiting (pid: 100974)
+[2025-12-12 17:04:23 +0300] [100975] [INFO] Worker exiting (pid: 100975)
+[2025-12-12 17:04:23 +0300] [100987] [INFO] Worker exiting (pid: 100987)
+[2025-12-12 17:04:23 +0300] [100989] [INFO] Worker exiting (pid: 100989)
+[2025-12-12 17:04:23 +0300] [100973] [INFO] Worker exiting (pid: 100973)
+[2025-12-12 17:04:23 +0300] [100969] [INFO] Shutting down: Master
+[2025-12-12 17:04:24 +0300] [101219] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 17:04:24 +0300] [101219] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (101219)
+[2025-12-12 17:04:24 +0300] [101219] [INFO] Using worker: sync
+[2025-12-12 17:04:24 +0300] [101221] [INFO] Booting worker with pid: 101221
+[2025-12-12 17:04:24 +0300] [101223] [INFO] Booting worker with pid: 101223
+[2025-12-12 17:04:24 +0300] [101224] [INFO] Booting worker with pid: 101224
+[2025-12-12 17:04:24 +0300] [101225] [INFO] Booting worker with pid: 101225
+[2025-12-12 17:04:24 +0300] [101226] [INFO] Booting worker with pid: 101226
+[2025-12-12 17:04:24 +0300] [101227] [INFO] Booting worker with pid: 101227
+[2025-12-12 17:04:24 +0300] [101238] [INFO] Booting worker with pid: 101238
+[2025-12-12 17:04:24 +0300] [101240] [INFO] Booting worker with pid: 101240
+[2025-12-12 17:04:24 +0300] [101241] [INFO] Booting worker with pid: 101241
+[2025-12-12 17:05:13 +0300] [101221] [INFO] Worker exiting (pid: 101221)
+[2025-12-12 17:05:13 +0300] [101224] [INFO] Worker exiting (pid: 101224)
+[2025-12-12 17:05:13 +0300] [101219] [INFO] Handling signal: term
+[2025-12-12 17:05:13 +0300] [101223] [INFO] Worker exiting (pid: 101223)
+[2025-12-12 17:05:13 +0300] [101227] [INFO] Worker exiting (pid: 101227)
+[2025-12-12 17:05:13 +0300] [101238] [INFO] Worker exiting (pid: 101238)
+[2025-12-12 17:05:13 +0300] [101225] [INFO] Worker exiting (pid: 101225)
+[2025-12-12 17:05:13 +0300] [101240] [INFO] Worker exiting (pid: 101240)
+[2025-12-12 17:05:13 +0300] [101241] [INFO] Worker exiting (pid: 101241)
+[2025-12-12 17:05:13 +0300] [101226] [INFO] Worker exiting (pid: 101226)
+[2025-12-12 17:05:13 +0300] [101219] [INFO] Shutting down: Master
+[2025-12-12 17:05:13 +0300] [101541] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 17:05:13 +0300] [101541] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (101541)
+[2025-12-12 17:05:13 +0300] [101541] [INFO] Using worker: sync
+[2025-12-12 17:05:13 +0300] [101543] [INFO] Booting worker with pid: 101543
+[2025-12-12 17:05:14 +0300] [101545] [INFO] Booting worker with pid: 101545
+[2025-12-12 17:05:14 +0300] [101546] [INFO] Booting worker with pid: 101546
+[2025-12-12 17:05:14 +0300] [101547] [INFO] Booting worker with pid: 101547
+[2025-12-12 17:05:14 +0300] [101548] [INFO] Booting worker with pid: 101548
+[2025-12-12 17:05:14 +0300] [101555] [INFO] Booting worker with pid: 101555
+[2025-12-12 17:05:14 +0300] [101558] [INFO] Booting worker with pid: 101558
+[2025-12-12 17:05:14 +0300] [101562] [INFO] Booting worker with pid: 101562
+[2025-12-12 17:05:14 +0300] [101563] [INFO] Booting worker with pid: 101563
+[2025-12-12 17:07:11 +0300] [101543] [INFO] Worker exiting (pid: 101543)
+[2025-12-12 17:07:11 +0300] [101541] [INFO] Handling signal: term
+[2025-12-12 17:07:11 +0300] [101545] [INFO] Worker exiting (pid: 101545)
+[2025-12-12 17:07:11 +0300] [101546] [INFO] Worker exiting (pid: 101546)
+[2025-12-12 17:07:11 +0300] [101547] [INFO] Worker exiting (pid: 101547)
+[2025-12-12 17:07:11 +0300] [101548] [INFO] Worker exiting (pid: 101548)
+[2025-12-12 17:07:11 +0300] [101562] [INFO] Worker exiting (pid: 101562)
+[2025-12-12 17:07:11 +0300] [101555] [INFO] Worker exiting (pid: 101555)
+[2025-12-12 17:07:11 +0300] [101563] [INFO] Worker exiting (pid: 101563)
+[2025-12-12 17:07:11 +0300] [101558] [INFO] Worker exiting (pid: 101558)
+[2025-12-12 17:07:11 +0300] [101541] [INFO] Shutting down: Master
+[2025-12-12 17:07:11 +0300] [102000] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 17:07:11 +0300] [102000] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (102000)
+[2025-12-12 17:07:11 +0300] [102000] [INFO] Using worker: sync
+[2025-12-12 17:07:11 +0300] [102001] [INFO] Booting worker with pid: 102001
+[2025-12-12 17:07:11 +0300] [102003] [INFO] Booting worker with pid: 102003
+[2025-12-12 17:07:11 +0300] [102004] [INFO] Booting worker with pid: 102004
+[2025-12-12 17:07:11 +0300] [102005] [INFO] Booting worker with pid: 102005
+[2025-12-12 17:07:11 +0300] [102006] [INFO] Booting worker with pid: 102006
+[2025-12-12 17:07:12 +0300] [102007] [INFO] Booting worker with pid: 102007
+[2025-12-12 17:07:12 +0300] [102008] [INFO] Booting worker with pid: 102008
+[2025-12-12 17:07:12 +0300] [102009] [INFO] Booting worker with pid: 102009
+[2025-12-12 17:07:12 +0300] [102010] [INFO] Booting worker with pid: 102010
+[2025-12-12 17:08:43 +0300] [102001] [INFO] Worker exiting (pid: 102001)
+[2025-12-12 17:08:43 +0300] [102000] [INFO] Handling signal: term
+[2025-12-12 17:08:43 +0300] [102003] [INFO] Worker exiting (pid: 102003)
+[2025-12-12 17:08:43 +0300] [102005] [INFO] Worker exiting (pid: 102005)
+[2025-12-12 17:08:43 +0300] [102007] [INFO] Worker exiting (pid: 102007)
+[2025-12-12 17:08:43 +0300] [102006] [INFO] Worker exiting (pid: 102006)
+[2025-12-12 17:08:43 +0300] [102008] [INFO] Worker exiting (pid: 102008)
+[2025-12-12 17:08:43 +0300] [102010] [INFO] Worker exiting (pid: 102010)
+[2025-12-12 17:08:43 +0300] [102004] [INFO] Worker exiting (pid: 102004)
+[2025-12-12 17:08:43 +0300] [102009] [INFO] Worker exiting (pid: 102009)
+[2025-12-12 17:08:43 +0300] [102000] [INFO] Shutting down: Master
+[2025-12-12 17:08:44 +0300] [102421] [INFO] Starting gunicorn 23.0.0
+[2025-12-12 17:08:44 +0300] [102421] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (102421)
+[2025-12-12 17:08:44 +0300] [102421] [INFO] Using worker: sync
+[2025-12-12 17:08:44 +0300] [102423] [INFO] Booting worker with pid: 102423
+[2025-12-12 17:08:44 +0300] [102425] [INFO] Booting worker with pid: 102425
+[2025-12-12 17:08:44 +0300] [102426] [INFO] Booting worker with pid: 102426
+[2025-12-12 17:08:44 +0300] [102427] [INFO] Booting worker with pid: 102427
+[2025-12-12 17:08:44 +0300] [102430] [INFO] Booting worker with pid: 102430
+[2025-12-12 17:08:44 +0300] [102440] [INFO] Booting worker with pid: 102440
+[2025-12-12 17:08:44 +0300] [102443] [INFO] Booting worker with pid: 102443
+[2025-12-12 17:08:44 +0300] [102457] [INFO] Booting worker with pid: 102457
+[2025-12-12 17:08:44 +0300] [102458] [INFO] Booting worker with pid: 102458
+[2025-12-13 09:30:34 +0300] [102421] [INFO] Handling signal: term
+[2025-12-13 09:30:34 +0300] [102426] [INFO] Worker exiting (pid: 102426)
+[2025-12-13 09:30:34 +0300] [102425] [INFO] Worker exiting (pid: 102425)
+[2025-12-13 09:30:34 +0300] [102423] [INFO] Worker exiting (pid: 102423)
+[2025-12-13 09:30:34 +0300] [102443] [INFO] Worker exiting (pid: 102443)
+[2025-12-13 09:30:34 +0300] [102430] [INFO] Worker exiting (pid: 102430)
+[2025-12-13 09:30:34 +0300] [102440] [INFO] Worker exiting (pid: 102440)
+[2025-12-13 09:30:34 +0300] [102427] [INFO] Worker exiting (pid: 102427)
+[2025-12-13 09:30:34 +0300] [102457] [INFO] Worker exiting (pid: 102457)
+[2025-12-13 09:30:34 +0300] [102458] [INFO] Worker exiting (pid: 102458)
+[2025-12-13 09:30:34 +0300] [102421] [INFO] Shutting down: Master
+[2025-12-13 09:30:35 +0300] [165867] [INFO] Starting gunicorn 23.0.0
+[2025-12-13 09:30:35 +0300] [165867] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (165867)
+[2025-12-13 09:30:35 +0300] [165867] [INFO] Using worker: sync
+[2025-12-13 09:30:35 +0300] [165868] [INFO] Booting worker with pid: 165868
+[2025-12-13 09:30:35 +0300] [165870] [INFO] Booting worker with pid: 165870
+[2025-12-13 09:30:35 +0300] [165871] [INFO] Booting worker with pid: 165871
+[2025-12-13 09:30:35 +0300] [165878] [INFO] Booting worker with pid: 165878
+[2025-12-13 09:30:35 +0300] [165879] [INFO] Booting worker with pid: 165879
+[2025-12-13 09:30:35 +0300] [165880] [INFO] Booting worker with pid: 165880
+[2025-12-13 09:30:35 +0300] [165881] [INFO] Booting worker with pid: 165881
+[2025-12-13 09:30:35 +0300] [165882] [INFO] Booting worker with pid: 165882
+[2025-12-13 09:30:35 +0300] [165883] [INFO] Booting worker with pid: 165883
+[2025-12-13 09:36:07 +0300] [165868] [INFO] Worker exiting (pid: 165868)
+[2025-12-13 09:36:07 +0300] [165867] [INFO] Handling signal: term
+[2025-12-13 09:36:07 +0300] [165871] [INFO] Worker exiting (pid: 165871)
+[2025-12-13 09:36:07 +0300] [165870] [INFO] Worker exiting (pid: 165870)
+[2025-12-13 09:36:07 +0300] [165879] [INFO] Worker exiting (pid: 165879)
+[2025-12-13 09:36:07 +0300] [165880] [INFO] Worker exiting (pid: 165880)
+[2025-12-13 09:36:07 +0300] [165883] [INFO] Worker exiting (pid: 165883)
+[2025-12-13 09:36:07 +0300] [165882] [INFO] Worker exiting (pid: 165882)
+[2025-12-13 09:36:07 +0300] [165878] [INFO] Worker exiting (pid: 165878)
+[2025-12-13 09:36:07 +0300] [165881] [INFO] Worker exiting (pid: 165881)
+[2025-12-13 09:36:07 +0300] [165867] [INFO] Shutting down: Master
+[2025-12-13 09:36:07 +0300] [166552] [INFO] Starting gunicorn 23.0.0
+[2025-12-13 09:36:07 +0300] [166552] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (166552)
+[2025-12-13 09:36:07 +0300] [166552] [INFO] Using worker: sync
+[2025-12-13 09:36:07 +0300] [166553] [INFO] Booting worker with pid: 166553
+[2025-12-13 09:36:07 +0300] [166555] [INFO] Booting worker with pid: 166555
+[2025-12-13 09:36:07 +0300] [166556] [INFO] Booting worker with pid: 166556
+[2025-12-13 09:36:07 +0300] [166557] [INFO] Booting worker with pid: 166557
+[2025-12-13 09:36:07 +0300] [166558] [INFO] Booting worker with pid: 166558
+[2025-12-13 09:36:08 +0300] [166561] [INFO] Booting worker with pid: 166561
+[2025-12-13 09:36:08 +0300] [166571] [INFO] Booting worker with pid: 166571
+[2025-12-13 09:36:08 +0300] [166572] [INFO] Booting worker with pid: 166572
+[2025-12-13 09:36:08 +0300] [166573] [INFO] Booting worker with pid: 166573
+[2025-12-13 10:45:03,201] WARNING in app: Yüklenen görüntü mustafa-nver-montaj-resmi_8918.jpg için 300 KB sınırının altına düşürülemedi (321.15 KB).
+[2025-12-13 10:45:14,440] WARNING in app: Yüklenen görüntü mustafa-nver-cihaz-ark-etiket_5195.jpg için 300 KB sınırının altına düşürülemedi (321.15 KB).
+[2025-12-13 13:22:00,756] WARNING in app: Yüklenen görüntü habip-tumay-montaj-resmi_5988.jpg için 300 KB sınırının altına düşürülemedi (337.23 KB).
+[2025-12-13 13:22:07,608] WARNING in app: Yüklenen görüntü habip-tumay-cihaz-ark-etiket_5001.jpg için 300 KB sınırının altına düşürülemedi (337.23 KB).
+[2025-12-15 08:55:55 +0300] [1072] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 08:55:55 +0300] [1072] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (1072)
+[2025-12-15 08:55:55 +0300] [1072] [INFO] Using worker: sync
+[2025-12-15 08:55:55 +0300] [1140] [INFO] Booting worker with pid: 1140
+[2025-12-15 08:55:55 +0300] [1141] [INFO] Booting worker with pid: 1141
+[2025-12-15 08:55:55 +0300] [1146] [INFO] Booting worker with pid: 1146
+[2025-12-15 08:55:55 +0300] [1151] [INFO] Booting worker with pid: 1151
+[2025-12-15 08:55:55 +0300] [1156] [INFO] Booting worker with pid: 1156
+[2025-12-15 08:55:55 +0300] [1159] [INFO] Booting worker with pid: 1159
+[2025-12-15 08:55:55 +0300] [1160] [INFO] Booting worker with pid: 1160
+[2025-12-15 08:55:55 +0300] [1167] [INFO] Booting worker with pid: 1167
+[2025-12-15 08:55:55 +0300] [1168] [INFO] Booting worker with pid: 1168
+[2025-12-15 08:56:11 +0300] [1072] [INFO] Handling signal: term
+[2025-12-15 08:56:11 +0300] [1140] [INFO] Worker exiting (pid: 1140)
+[2025-12-15 08:56:11 +0300] [1141] [INFO] Worker exiting (pid: 1141)
+[2025-12-15 08:56:11 +0300] [1146] [INFO] Worker exiting (pid: 1146)
+[2025-12-15 08:56:11 +0300] [1160] [INFO] Worker exiting (pid: 1160)
+[2025-12-15 08:56:11 +0300] [1151] [INFO] Worker exiting (pid: 1151)
+[2025-12-15 08:56:11 +0300] [1156] [INFO] Worker exiting (pid: 1156)
+[2025-12-15 08:56:11 +0300] [1159] [INFO] Worker exiting (pid: 1159)
+[2025-12-15 08:56:11 +0300] [1167] [INFO] Worker exiting (pid: 1167)
+[2025-12-15 08:56:11 +0300] [1168] [INFO] Worker exiting (pid: 1168)
+[2025-12-15 08:56:11 +0300] [1072] [INFO] Shutting down: Master
+[2025-12-15 08:56:11 +0300] [3050] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 08:56:11 +0300] [3050] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (3050)
+[2025-12-15 08:56:11 +0300] [3050] [INFO] Using worker: sync
+[2025-12-15 08:56:11 +0300] [3051] [INFO] Booting worker with pid: 3051
+[2025-12-15 08:56:11 +0300] [3052] [INFO] Booting worker with pid: 3052
+[2025-12-15 08:56:11 +0300] [3053] [INFO] Booting worker with pid: 3053
+[2025-12-15 08:56:11 +0300] [3054] [INFO] Booting worker with pid: 3054
+[2025-12-15 08:56:12 +0300] [3055] [INFO] Booting worker with pid: 3055
+[2025-12-15 08:56:12 +0300] [3056] [INFO] Booting worker with pid: 3056
+[2025-12-15 08:56:12 +0300] [3057] [INFO] Booting worker with pid: 3057
+[2025-12-15 08:56:12 +0300] [3058] [INFO] Booting worker with pid: 3058
+[2025-12-15 08:56:12 +0300] [3061] [INFO] Booting worker with pid: 3061
+[2025-12-15 11:31:44,186] WARNING in app: Yüklenen görüntü reyhan-demi-r-montaj-resmi_1145.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-15 13:16:53 +0300] [3050] [INFO] Handling signal: term
+[2025-12-15 13:16:53 +0300] [3061] [INFO] Worker exiting (pid: 3061)
+[2025-12-15 13:16:53 +0300] [3052] [INFO] Worker exiting (pid: 3052)
+[2025-12-15 13:16:53 +0300] [3058] [INFO] Worker exiting (pid: 3058)
+[2025-12-15 13:16:53 +0300] [3057] [INFO] Worker exiting (pid: 3057)
+[2025-12-15 13:16:53 +0300] [3055] [INFO] Worker exiting (pid: 3055)
+[2025-12-15 13:16:53 +0300] [3056] [INFO] Worker exiting (pid: 3056)
+[2025-12-15 13:16:53 +0300] [3051] [INFO] Worker exiting (pid: 3051)
+[2025-12-15 13:16:53 +0300] [3054] [INFO] Worker exiting (pid: 3054)
+[2025-12-15 13:16:53 +0300] [3053] [INFO] Worker exiting (pid: 3053)
+[2025-12-15 13:16:53 +0300] [3050] [INFO] Shutting down: Master
+[2025-12-15 13:16:53 +0300] [17412] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 13:16:53 +0300] [17412] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (17412)
+[2025-12-15 13:16:53 +0300] [17412] [INFO] Using worker: sync
+[2025-12-15 13:16:53 +0300] [17413] [INFO] Booting worker with pid: 17413
+[2025-12-15 13:16:53 +0300] [17414] [INFO] Booting worker with pid: 17414
+[2025-12-15 13:16:53 +0300] [17415] [INFO] Booting worker with pid: 17415
+[2025-12-15 13:16:53 +0300] [17416] [INFO] Booting worker with pid: 17416
+[2025-12-15 13:16:53 +0300] [17417] [INFO] Booting worker with pid: 17417
+[2025-12-15 13:16:54 +0300] [17418] [INFO] Booting worker with pid: 17418
+[2025-12-15 13:16:54 +0300] [17420] [INFO] Booting worker with pid: 17420
+[2025-12-15 13:16:54 +0300] [17422] [INFO] Booting worker with pid: 17422
+[2025-12-15 13:16:54 +0300] [17423] [INFO] Booting worker with pid: 17423
+[2025-12-15 13:28:03,375] WARNING in app: Yüklenen görüntü abuzer-arslan-montaj-resmi_5545.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-15 13:28:20,719] WARNING in app: Yüklenen görüntü abuzer-arslan-calisma-saati_3375.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-15 14:15:03,261] WARNING in app: Yüklenen görüntü sevda-lekesi-z-montaj-resmi_6162.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-15 14:15:07,342] WARNING in app: Yüklenen görüntü sevda-lekesi-z-montaj-resmi_8364.jpg için 300 KB sınırının altına düşürülemedi (357.12 KB).
+[2025-12-15 14:15:14,875] WARNING in app: Yüklenen görüntü sevda-lekesi-z-cihaz-ark-etiket_8888.jpg için 300 KB sınırının altına düşürülemedi (357.12 KB).
+[2025-12-15 14:15:19,818] WARNING in app: Yüklenen görüntü sevda-lekesi-z-calisma-saati_9448.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-15 15:52:17,295] WARNING in app: Yüklenen görüntü mer-tuna-montaj-resmi_6230.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-15 15:52:26,592] WARNING in app: Yüklenen görüntü mer-tuna-calisma-saati_5667.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-15 16:23:51 +0300] [17413] [INFO] Worker exiting (pid: 17413)
+[2025-12-15 16:23:51 +0300] [17414] [INFO] Worker exiting (pid: 17414)
+[2025-12-15 16:23:51 +0300] [17416] [INFO] Worker exiting (pid: 17416)
+[2025-12-15 16:23:51 +0300] [17415] [INFO] Worker exiting (pid: 17415)
+[2025-12-15 16:23:51 +0300] [17420] [INFO] Worker exiting (pid: 17420)
+[2025-12-15 16:23:51 +0300] [17412] [INFO] Handling signal: term
+[2025-12-15 16:23:51 +0300] [17422] [INFO] Worker exiting (pid: 17422)
+[2025-12-15 16:23:51 +0300] [17418] [INFO] Worker exiting (pid: 17418)
+[2025-12-15 16:23:51 +0300] [17417] [INFO] Worker exiting (pid: 17417)
+[2025-12-15 16:23:51 +0300] [17423] [INFO] Worker exiting (pid: 17423)
+[2025-12-15 16:23:51 +0300] [17412] [INFO] Shutting down: Master
+[2025-12-15 16:23:52 +0300] [28274] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 16:23:52 +0300] [28274] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (28274)
+[2025-12-15 16:23:52 +0300] [28274] [INFO] Using worker: sync
+[2025-12-15 16:23:52 +0300] [28276] [INFO] Booting worker with pid: 28276
+[2025-12-15 16:23:52 +0300] [28278] [INFO] Booting worker with pid: 28278
+[2025-12-15 16:23:52 +0300] [28279] [INFO] Booting worker with pid: 28279
+[2025-12-15 16:23:52 +0300] [28280] [INFO] Booting worker with pid: 28280
+[2025-12-15 16:23:52 +0300] [28281] [INFO] Booting worker with pid: 28281
+[2025-12-15 16:23:52 +0300] [28282] [INFO] Booting worker with pid: 28282
+[2025-12-15 16:23:52 +0300] [28289] [INFO] Booting worker with pid: 28289
+[2025-12-15 16:23:52 +0300] [28290] [INFO] Booting worker with pid: 28290
+[2025-12-15 16:23:52 +0300] [28291] [INFO] Booting worker with pid: 28291
+[2025-12-15 16:24:43 +0300] [28276] [INFO] Worker exiting (pid: 28276)
+[2025-12-15 16:24:43 +0300] [28274] [INFO] Handling signal: term
+[2025-12-15 16:24:43 +0300] [28278] [INFO] Worker exiting (pid: 28278)
+[2025-12-15 16:24:43 +0300] [28279] [INFO] Worker exiting (pid: 28279)
+[2025-12-15 16:24:43 +0300] [28282] [INFO] Worker exiting (pid: 28282)
+[2025-12-15 16:24:43 +0300] [28289] [INFO] Worker exiting (pid: 28289)
+[2025-12-15 16:24:43 +0300] [28291] [INFO] Worker exiting (pid: 28291)
+[2025-12-15 16:24:43 +0300] [28281] [INFO] Worker exiting (pid: 28281)
+[2025-12-15 16:24:43 +0300] [28280] [INFO] Worker exiting (pid: 28280)
+[2025-12-15 16:24:43 +0300] [28290] [INFO] Worker exiting (pid: 28290)
+[2025-12-15 16:24:44 +0300] [28274] [INFO] Shutting down: Master
+[2025-12-15 16:24:44 +0300] [28553] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 16:24:44 +0300] [28553] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (28553)
+[2025-12-15 16:24:44 +0300] [28553] [INFO] Using worker: sync
+[2025-12-15 16:24:44 +0300] [28554] [INFO] Booting worker with pid: 28554
+[2025-12-15 16:24:44 +0300] [28556] [INFO] Booting worker with pid: 28556
+[2025-12-15 16:24:44 +0300] [28557] [INFO] Booting worker with pid: 28557
+[2025-12-15 16:24:44 +0300] [28558] [INFO] Booting worker with pid: 28558
+[2025-12-15 16:24:44 +0300] [28569] [INFO] Booting worker with pid: 28569
+[2025-12-15 16:24:44 +0300] [28573] [INFO] Booting worker with pid: 28573
+[2025-12-15 16:24:44 +0300] [28577] [INFO] Booting worker with pid: 28577
+[2025-12-15 16:24:44 +0300] [28578] [INFO] Booting worker with pid: 28578
+[2025-12-15 16:24:45 +0300] [28579] [INFO] Booting worker with pid: 28579
+[2025-12-15 16:25:57 +0300] [28554] [INFO] Worker exiting (pid: 28554)
+[2025-12-15 16:25:57 +0300] [28553] [INFO] Handling signal: term
+[2025-12-15 16:25:57 +0300] [28557] [INFO] Worker exiting (pid: 28557)
+[2025-12-15 16:25:57 +0300] [28556] [INFO] Worker exiting (pid: 28556)
+[2025-12-15 16:25:57 +0300] [28569] [INFO] Worker exiting (pid: 28569)
+[2025-12-15 16:25:57 +0300] [28573] [INFO] Worker exiting (pid: 28573)
+[2025-12-15 16:25:57 +0300] [28577] [INFO] Worker exiting (pid: 28577)
+[2025-12-15 16:25:57 +0300] [28558] [INFO] Worker exiting (pid: 28558)
+[2025-12-15 16:25:57 +0300] [28578] [INFO] Worker exiting (pid: 28578)
+[2025-12-15 16:25:57 +0300] [28579] [INFO] Worker exiting (pid: 28579)
+[2025-12-15 16:25:58 +0300] [28553] [INFO] Shutting down: Master
+[2025-12-15 16:25:58 +0300] [28900] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 16:25:58 +0300] [28900] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (28900)
+[2025-12-15 16:25:58 +0300] [28900] [INFO] Using worker: sync
+[2025-12-15 16:25:58 +0300] [28901] [INFO] Booting worker with pid: 28901
+[2025-12-15 16:25:58 +0300] [28903] [INFO] Booting worker with pid: 28903
+[2025-12-15 16:25:58 +0300] [28904] [INFO] Booting worker with pid: 28904
+[2025-12-15 16:25:58 +0300] [28905] [INFO] Booting worker with pid: 28905
+[2025-12-15 16:25:58 +0300] [28906] [INFO] Booting worker with pid: 28906
+[2025-12-15 16:25:58 +0300] [28907] [INFO] Booting worker with pid: 28907
+[2025-12-15 16:25:58 +0300] [28908] [INFO] Booting worker with pid: 28908
+[2025-12-15 16:25:58 +0300] [28909] [INFO] Booting worker with pid: 28909
+[2025-12-15 16:25:58 +0300] [28910] [INFO] Booting worker with pid: 28910
+[2025-12-15 16:29:14 +0300] [28901] [INFO] Worker exiting (pid: 28901)
+[2025-12-15 16:29:14 +0300] [28900] [INFO] Handling signal: term
+[2025-12-15 16:29:14 +0300] [28904] [INFO] Worker exiting (pid: 28904)
+[2025-12-15 16:29:14 +0300] [28910] [INFO] Worker exiting (pid: 28910)
+[2025-12-15 16:29:14 +0300] [28903] [INFO] Worker exiting (pid: 28903)
+[2025-12-15 16:29:14 +0300] [28908] [INFO] Worker exiting (pid: 28908)
+[2025-12-15 16:29:14 +0300] [28906] [INFO] Worker exiting (pid: 28906)
+[2025-12-15 16:29:14 +0300] [28905] [INFO] Worker exiting (pid: 28905)
+[2025-12-15 16:29:14 +0300] [28909] [INFO] Worker exiting (pid: 28909)
+[2025-12-15 16:29:14 +0300] [28907] [INFO] Worker exiting (pid: 28907)
+[2025-12-15 16:29:14 +0300] [28900] [INFO] Shutting down: Master
+[2025-12-15 16:29:14 +0300] [29300] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 16:29:14 +0300] [29300] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (29300)
+[2025-12-15 16:29:14 +0300] [29300] [INFO] Using worker: sync
+[2025-12-15 16:29:14 +0300] [29302] [INFO] Booting worker with pid: 29302
+[2025-12-15 16:29:15 +0300] [29304] [INFO] Booting worker with pid: 29304
+[2025-12-15 16:29:15 +0300] [29305] [INFO] Booting worker with pid: 29305
+[2025-12-15 16:29:15 +0300] [29306] [INFO] Booting worker with pid: 29306
+[2025-12-15 16:29:15 +0300] [29307] [INFO] Booting worker with pid: 29307
+[2025-12-15 16:29:15 +0300] [29308] [INFO] Booting worker with pid: 29308
+[2025-12-15 16:29:15 +0300] [29314] [INFO] Booting worker with pid: 29314
+[2025-12-15 16:29:15 +0300] [29321] [INFO] Booting worker with pid: 29321
+[2025-12-15 16:29:15 +0300] [29322] [INFO] Booting worker with pid: 29322
+[2025-12-15 16:50:04 +0300] [29300] [INFO] Handling signal: term
+[2025-12-15 16:50:04 +0300] [29302] [INFO] Worker exiting (pid: 29302)
+[2025-12-15 16:50:04 +0300] [29304] [INFO] Worker exiting (pid: 29304)
+[2025-12-15 16:50:04 +0300] [29307] [INFO] Worker exiting (pid: 29307)
+[2025-12-15 16:50:04 +0300] [29314] [INFO] Worker exiting (pid: 29314)
+[2025-12-15 16:50:04 +0300] [29305] [INFO] Worker exiting (pid: 29305)
+[2025-12-15 16:50:04 +0300] [29306] [INFO] Worker exiting (pid: 29306)
+[2025-12-15 16:50:04 +0300] [29321] [INFO] Worker exiting (pid: 29321)
+[2025-12-15 16:50:04 +0300] [29308] [INFO] Worker exiting (pid: 29308)
+[2025-12-15 16:50:04 +0300] [29322] [INFO] Worker exiting (pid: 29322)
+[2025-12-15 16:50:05 +0300] [29300] [INFO] Shutting down: Master
+[2025-12-15 16:50:05 +0300] [30649] [INFO] Starting gunicorn 23.0.0
+[2025-12-15 16:50:05 +0300] [30649] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (30649)
+[2025-12-15 16:50:05 +0300] [30649] [INFO] Using worker: sync
+[2025-12-15 16:50:05 +0300] [30650] [INFO] Booting worker with pid: 30650
+[2025-12-15 16:50:05 +0300] [30652] [INFO] Booting worker with pid: 30652
+[2025-12-15 16:50:05 +0300] [30653] [INFO] Booting worker with pid: 30653
+[2025-12-15 16:50:05 +0300] [30658] [INFO] Booting worker with pid: 30658
+[2025-12-15 16:50:05 +0300] [30661] [INFO] Booting worker with pid: 30661
+[2025-12-15 16:50:06 +0300] [30662] [INFO] Booting worker with pid: 30662
+[2025-12-15 16:50:06 +0300] [30673] [INFO] Booting worker with pid: 30673
+[2025-12-15 16:50:06 +0300] [30674] [INFO] Booting worker with pid: 30674
+[2025-12-15 16:50:06 +0300] [30675] [INFO] Booting worker with pid: 30675
+[2025-12-16 11:02:26,788] WARNING in app: Yüklenen görüntü s-leyman-ku-ar-montaj-resmi_9071.jpg için 300 KB sınırının altına düşürülemedi (445.36 KB).
+[2025-12-16 11:02:33,806] WARNING in app: Yüklenen görüntü s-leyman-ku-ar-cihaz-ark-etiket_8461.jpg için 300 KB sınırının altına düşürülemedi (445.36 KB).
+[2025-12-16 11:45:47,405] WARNING in app: Yüklenen görüntü h-seyi-n-subatan-montaj-resmi_2351.jpg için 300 KB sınırının altına düşürülemedi (354.36 KB).
+[2025-12-16 11:45:55,193] WARNING in app: Yüklenen görüntü h-seyi-n-subatan-cihaz-ark-etiket_1390.jpg için 300 KB sınırının altına düşürülemedi (354.36 KB).
+[2025-12-16 13:14:56,443] WARNING in app: Yüklenen görüntü ri-fat-tanriverdi-montaj-resmi_5673.jpg için 300 KB sınırının altına düşürülemedi (419.73 KB).
+[2025-12-16 13:15:00,442] WARNING in app: Yüklenen görüntü ri-fat-tanriverdi-montaj-resmi_2493.jpg için 300 KB sınırının altına düşürülemedi (419.73 KB).
+[2025-12-16 13:15:07,113] WARNING in app: Yüklenen görüntü ri-fat-tanriverdi-cihaz-ark-etiket_6669.jpg için 300 KB sınırının altına düşürülemedi (419.73 KB).
+[2025-12-16 13:15:11,107] WARNING in app: Yüklenen görüntü ri-fat-tanriverdi-calisma-saati_1949.jpg için 300 KB sınırının altına düşürülemedi (419.73 KB).
+[2025-12-16 13:29:25,753] WARNING in app: Yüklenen görüntü mehmet-g-rb-z_8186.jpg için 300 KB sınırının altına düşürülemedi (441.33 KB).
+[2025-12-16 13:32:50,320] WARNING in app: Yüklenen görüntü adem-toruk_1899.jpg için 300 KB sınırının altına düşürülemedi (326.88 KB).
+[2025-12-16 14:05:45,511] WARNING in app: Yüklenen görüntü hakan-t-msava-montaj-resmi_4365.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-16 14:06:01,363] WARNING in app: Yüklenen görüntü hakan-t-msava-calisma-saati_4349.jpg için 300 KB sınırının altına düşürülemedi (309.38 KB).
+[2025-12-16 14:33:18,601] WARNING in app: Yüklenen görüntü nur-seda-eker_2818.jpg için 300 KB sınırının altına düşürülemedi (451.88 KB).
+[2025-12-16 14:42:57,923] WARNING in app: Yüklenen görüntü fai-k-nge-montaj-resmi_7883.jpg için 300 KB sınırının altına düşürülemedi (423.99 KB).
+[2025-12-16 14:43:09,886] WARNING in app: Yüklenen görüntü fai-k-nge-kurulum-fisi_5164.jpg için 300 KB sınırının altına düşürülemedi (423.99 KB).
+[2025-12-17 11:24:37,830] WARNING in app: Yüklenen görüntü abdurrahman-kaplan-montaj-resmi_6424.jpg için 300 KB sınırının altına düşürülemedi (336.84 KB).
+[2025-12-17 11:24:45,267] WARNING in app: Yüklenen görüntü abdurrahman-kaplan-cihaz-ark-etiket_7084.jpg için 300 KB sınırının altına düşürülemedi (336.84 KB).
+[2025-12-17 12:04:26 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:30652)
+[2025-12-17 12:04:26 +0300] [30652] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:04:26 +0300] [30652] [INFO] Worker exiting (pid: 30652)
+[2025-12-17 12:04:27 +0300] [154301] [INFO] Booting worker with pid: 154301
+[2025-12-17 12:06:20 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:30661)
+[2025-12-17 12:06:20 +0300] [30661] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 558, in _ensure_under_limit
+    working = working.resize((new_width, new_height), Image.LANCZOS)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2304, in resize
+    return self._new(self.im.resize(size, resample, box))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:06:20 +0300] [30661] [INFO] Worker exiting (pid: 30661)
+[2025-12-17 12:06:21 +0300] [154415] [INFO] Booting worker with pid: 154415
+[2025-12-17 12:08:51 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:30662)
+[2025-12-17 12:08:51 +0300] [30662] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 558, in _ensure_under_limit
+    working = working.resize((new_width, new_height), Image.LANCZOS)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2304, in resize
+    return self._new(self.im.resize(size, resample, box))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:08:51 +0300] [30662] [INFO] Worker exiting (pid: 30662)
+[2025-12-17 12:08:51 +0300] [154535] [INFO] Booting worker with pid: 154535
+[2025-12-17 12:10:28 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:154301)
+[2025-12-17 12:10:28 +0300] [154301] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:10:28 +0300] [154301] [INFO] Worker exiting (pid: 154301)
+[2025-12-17 12:10:28 +0300] [154612] [INFO] Booting worker with pid: 154612
+[2025-12-17 12:12:54 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:154612)
+[2025-12-17 12:12:54 +0300] [154612] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:12:54 +0300] [154612] [INFO] Worker exiting (pid: 154612)
+[2025-12-17 12:12:55 +0300] [154708] [INFO] Booting worker with pid: 154708
+[2025-12-17 12:14:03 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:154415)
+[2025-12-17 12:14:03 +0300] [154415] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 558, in _ensure_under_limit
+    working = working.resize((new_width, new_height), Image.LANCZOS)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2304, in resize
+    return self._new(self.im.resize(size, resample, box))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:14:03 +0300] [154415] [INFO] Worker exiting (pid: 154415)
+[2025-12-17 12:14:03 +0300] [154772] [INFO] Booting worker with pid: 154772
+[2025-12-17 12:24:31 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:30675)
+[2025-12-17 12:24:31 +0300] [30675] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:24:31 +0300] [30675] [INFO] Worker exiting (pid: 30675)
+[2025-12-17 12:24:32 +0300] [155441] [INFO] Booting worker with pid: 155441
+[2025-12-17 12:25:34 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:154535)
+[2025-12-17 12:25:34 +0300] [154535] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:25:34 +0300] [154535] [INFO] Worker exiting (pid: 154535)
+[2025-12-17 12:25:34 +0300] [155490] [INFO] Booting worker with pid: 155490
+[2025-12-17 12:30:14 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:154772)
+[2025-12-17 12:30:14 +0300] [154772] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:30:14 +0300] [154772] [INFO] Worker exiting (pid: 154772)
+[2025-12-17 12:30:14 +0300] [155719] [INFO] Booting worker with pid: 155719
+[2025-12-17 12:31:08 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:30674)
+[2025-12-17 12:31:08 +0300] [30674] [ERROR] Error handling request /montaj-kapama/6942698d3601d35e48a7f69c/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-17 12:31:08 +0300] [30674] [INFO] Worker exiting (pid: 30674)
+[2025-12-17 12:31:09 +0300] [155763] [INFO] Booting worker with pid: 155763
+[2025-12-17 13:53:46,126] WARNING in app: Yüklenen görüntü fatma-erdo-an-montaj-resmi_9223.jpg için 300 KB sınırının altına düşürülemedi (302.18 KB).
+[2025-12-17 13:53:53,342] WARNING in app: Yüklenen görüntü fatma-erdo-an-cihaz-ark-etiket_1309.jpg için 300 KB sınırının altına düşürülemedi (302.18 KB).
+[2025-12-17 15:24:41,464] WARNING in app: Yüklenen görüntü remzi-ye-k-k-montaj-resmi_5905.jpg için 300 KB sınırının altına düşürülemedi (358.57 KB).
+[2025-12-17 15:24:50,051] WARNING in app: Yüklenen görüntü remzi-ye-k-k-montaj-resmi_7961.jpg için 300 KB sınırının altına düşürülemedi (364.59 KB).
+[2025-12-17 15:24:54,047] WARNING in app: Yüklenen görüntü remzi-ye-k-k-fatura_5961.jpg için 300 KB sınırının altına düşürülemedi (358.57 KB).
+[2025-12-17 15:25:01,868] WARNING in app: Yüklenen görüntü remzi-ye-k-k-cihaz-ark-etiket_1030.jpg için 300 KB sınırının altına düşürülemedi (364.59 KB).
+[2025-12-17 16:38:31,200] WARNING in app: Yüklenen görüntü abuzer-yauz-montaj-resmi_6984.jpg için 300 KB sınırının altına düşürülemedi (311.01 KB).
+[2025-12-17 16:38:39,608] WARNING in app: Yüklenen görüntü abuzer-yauz-kurulum-fisi_7961.jpg için 300 KB sınırının altına düşürülemedi (311.01 KB).
+[2025-12-18 10:49:54,756] WARNING in app: Yüklenen görüntü hasan-tuzcu-montaj-resmi_5376.jpg için 300 KB sınırının altına düşürülemedi (317.79 KB).
+[2025-12-18 10:50:02,355] WARNING in app: Yüklenen görüntü hasan-tuzcu-cihaz-ark-etiket_2498.jpg için 300 KB sınırının altına düşürülemedi (317.79 KB).
+[2025-12-18 11:11:03,629] WARNING in app: Yüklenen görüntü gi-zem-ki-ngi-r-montaj-resmi_9250.jpg için 300 KB sınırının altına düşürülemedi (339.14 KB).
+[2025-12-18 11:11:10,798] WARNING in app: Yüklenen görüntü gi-zem-ki-ngi-r-montaj-resmi_4470.jpg için 300 KB sınırının altına düşürülemedi (420.29 KB).
+[2025-12-18 11:11:16,925] WARNING in app: Yüklenen görüntü gi-zem-ki-ngi-r-cihaz-ark-etiket_8819.jpg için 300 KB sınırının altına düşürülemedi (420.29 KB).
+[2025-12-18 11:40:17,201] WARNING in app: Yüklenen görüntü yusuf-layik-montaj-resmi_4358.jpg için 300 KB sınırının altına düşürülemedi (322.11 KB).
+[2025-12-18 11:40:24,326] WARNING in app: Yüklenen görüntü yusuf-layik-kurulum-fisi_3411.jpg için 300 KB sınırının altına düşürülemedi (322.11 KB).
+[2025-12-19 11:45:45,190] WARNING in app: Yüklenen görüntü mehmet-ali-i-nce-montaj-resmi_2592.jpg için 300 KB sınırının altına düşürülemedi (372.45 KB).
+[2025-12-19 11:45:52,904] WARNING in app: Yüklenen görüntü mehmet-ali-i-nce-cihaz-ark-etiket_4475.jpg için 300 KB sınırının altına düşürülemedi (372.45 KB).
+[2025-12-19 12:30:41,798] WARNING in app: Yüklenen görüntü si-can-yolda-montaj-resmi_1870.jpg için 300 KB sınırının altına düşürülemedi (418.09 KB).
+[2025-12-19 12:30:50,012] WARNING in app: Yüklenen görüntü si-can-yolda-cihaz-ark-etiket_1085.jpg için 300 KB sınırının altına düşürülemedi (418.09 KB).
+[2025-12-19 14:02:53 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:154708)
+[2025-12-19 14:02:53 +0300] [154708] [ERROR] Error handling request /montaj-kapama/69424f17d22d351b5d25149d/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-19 14:02:53 +0300] [154708] [INFO] Worker exiting (pid: 154708)
+[2025-12-19 14:02:53 +0300] [297962] [INFO] Booting worker with pid: 297962
+[2025-12-19 14:04:13 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:30658)
+[2025-12-19 14:04:13 +0300] [30658] [ERROR] Error handling request /montaj-kapama/69424f17d22d351b5d25149d/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-19 14:04:13 +0300] [30658] [INFO] Worker exiting (pid: 30658)
+[2025-12-19 14:04:13 +0300] [298023] [INFO] Booting worker with pid: 298023
+[2025-12-19 14:05:50 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:155763)
+[2025-12-19 14:05:50 +0300] [155763] [ERROR] Error handling request /montaj-kapama/69424f17d22d351b5d25149d/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-19 14:05:50 +0300] [155763] [INFO] Worker exiting (pid: 155763)
+[2025-12-19 14:05:51 +0300] [298086] [INFO] Booting worker with pid: 298086
+[2025-12-19 14:08:08 +0300] [30649] [CRITICAL] WORKER TIMEOUT (pid:297962)
+[2025-12-19 14:08:08 +0300] [297962] [ERROR] Error handling request /montaj-kapama/69424f17d22d351b5d25149d/close
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 648, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^^^
+io.UnsupportedOperation: fileno
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 134, in handle
+    self.handle_request(listener, req, client, addr)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/sync.py", line 177, in handle_request
+    respiter = self.wsgi(environ, resp.start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1050, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2596, in close_montaj_entry
+    _process_field(field_name, label)
+  File "/var/www/sisteknik/app.py", line 2573, in _process_field
+    fname, mime = save_invoice_file(f, identifier)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 593, in save_invoice_file
+    payload = _ensure_under_limit(opened)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 543, in _ensure_under_limit
+    payload = _encode_jpeg_payload(working, quality)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 531, in _encode_jpeg_payload
+    image.save(buffer, format="JPEG", quality=quality, optimize=True)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/Image.py", line 2571, in save
+    save_handler(self, fp, filename)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/JpegImagePlugin.py", line 846, in _save
+    ImageFile._save(
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 652, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/PIL/ImageFile.py", line 678, in _encode_tile
+    errcode, data = encoder.encode(bufsize)[1:]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-12-19 14:08:08 +0300] [297962] [INFO] Worker exiting (pid: 297962)
+[2025-12-19 14:08:08 +0300] [298190] [INFO] Booting worker with pid: 298190
+[2025-12-19 15:35:33 +0300] [30649] [INFO] Handling signal: term
+[2025-12-19 15:35:33 +0300] [30650] [INFO] Worker exiting (pid: 30650)
+[2025-12-19 15:35:33 +0300] [30653] [INFO] Worker exiting (pid: 30653)
+[2025-12-19 15:35:33 +0300] [155719] [INFO] Worker exiting (pid: 155719)
+[2025-12-19 15:35:33 +0300] [298023] [INFO] Worker exiting (pid: 298023)
+[2025-12-19 15:35:33 +0300] [298190] [INFO] Worker exiting (pid: 298190)
+[2025-12-19 15:35:33 +0300] [155490] [INFO] Worker exiting (pid: 155490)
+[2025-12-19 15:35:33 +0300] [155441] [INFO] Worker exiting (pid: 155441)
+[2025-12-19 15:35:33 +0300] [30673] [INFO] Worker exiting (pid: 30673)
+[2025-12-19 15:35:33 +0300] [298086] [INFO] Worker exiting (pid: 298086)
+[2025-12-19 15:35:34 +0300] [30649] [INFO] Shutting down: Master
+[2025-12-19 15:35:34 +0300] [304604] [INFO] Starting gunicorn 23.0.0
+[2025-12-19 15:35:34 +0300] [304604] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (304604)
+[2025-12-19 15:35:34 +0300] [304604] [INFO] Using worker: sync
+[2025-12-19 15:35:34 +0300] [304605] [INFO] Booting worker with pid: 304605
+[2025-12-19 15:35:34 +0300] [304607] [INFO] Booting worker with pid: 304607
+[2025-12-19 15:35:34 +0300] [304608] [INFO] Booting worker with pid: 304608
+[2025-12-19 15:35:34 +0300] [304614] [INFO] Booting worker with pid: 304614
+[2025-12-19 15:35:34 +0300] [304616] [INFO] Booting worker with pid: 304616
+[2025-12-19 15:35:34 +0300] [304617] [INFO] Booting worker with pid: 304617
+[2025-12-19 15:35:34 +0300] [304618] [INFO] Booting worker with pid: 304618
+[2025-12-19 15:35:35 +0300] [304619] [INFO] Booting worker with pid: 304619
+[2025-12-19 15:35:35 +0300] [304623] [INFO] Booting worker with pid: 304623
+[2025-12-19 16:37:02 +0300] [304605] [INFO] Worker exiting (pid: 304605)
+[2025-12-19 16:37:02 +0300] [304604] [INFO] Handling signal: term
+[2025-12-19 16:37:02 +0300] [304607] [INFO] Worker exiting (pid: 304607)
+[2025-12-19 16:37:02 +0300] [304623] [INFO] Worker exiting (pid: 304623)
+[2025-12-19 16:37:02 +0300] [304616] [INFO] Worker exiting (pid: 304616)
+[2025-12-19 16:37:02 +0300] [304617] [INFO] Worker exiting (pid: 304617)
+[2025-12-19 16:37:02 +0300] [304619] [INFO] Worker exiting (pid: 304619)
+[2025-12-19 16:37:02 +0300] [304608] [INFO] Worker exiting (pid: 304608)
+[2025-12-19 16:37:02 +0300] [304618] [INFO] Worker exiting (pid: 304618)
+[2025-12-19 16:37:02 +0300] [304614] [INFO] Worker exiting (pid: 304614)
+[2025-12-19 16:37:03 +0300] [304604] [INFO] Shutting down: Master
+[2025-12-19 16:37:03 +0300] [312862] [INFO] Starting gunicorn 23.0.0
+[2025-12-19 16:37:03 +0300] [312862] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (312862)
+[2025-12-19 16:37:03 +0300] [312862] [INFO] Using worker: sync
+[2025-12-19 16:37:03 +0300] [312863] [INFO] Booting worker with pid: 312863
+[2025-12-19 16:37:03 +0300] [312865] [INFO] Booting worker with pid: 312865
+[2025-12-19 16:37:03 +0300] [312866] [INFO] Booting worker with pid: 312866
+[2025-12-19 16:37:03 +0300] [312867] [INFO] Booting worker with pid: 312867
+[2025-12-19 16:37:03 +0300] [312868] [INFO] Booting worker with pid: 312868
+[2025-12-19 16:37:03 +0300] [312869] [INFO] Booting worker with pid: 312869
+[2025-12-19 16:37:03 +0300] [312876] [INFO] Booting worker with pid: 312876
+[2025-12-19 16:37:03 +0300] [312877] [INFO] Booting worker with pid: 312877
+[2025-12-19 16:37:03 +0300] [312878] [INFO] Booting worker with pid: 312878

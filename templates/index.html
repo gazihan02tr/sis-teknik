@@ -46,13 +46,13 @@
             <div class="relative flex-1 overflow-hidden">
                 <div class="ticker-track flex min-w-max items-center gap-6 whitespace-nowrap">
                     {% for _ in [1, 2] %}
-                        {% for entry in recent_returns|reverse or [] %}
+                        {% for entry in ticker_recent|reverse or [] %}
                         <a href="{{ url_for('edit_entry', entry_id=entry._id) }}" class="flex items-center gap-2 text-[var(--md3-on-surface)] transition hover:text-[var(--md3-primary)]">
                             <span class="rounded-full bg-[var(--md3-primary)]/10 px-2 py-1 text-[var(--md3-primary)]">İade</span>
-                            <span class="underline-offset-4">{{ entry.full_name or "-" }} · {{ entry.brand_model or "-" }} · {{ entry.display_time }}</span>
+                            <span class="underline-offset-4">{{ entry.full_name or "-" }} · {{ entry.brand_model or "-" }} · {{ entry.phone or "-" }}</span>
                         </a>
                         {% endfor %}
-                        {% for entry in overdue_entries|reverse or [] %}
+                        {% for entry in ticker_overdue|reverse or [] %}
                         {% set day_count = entry.business_days or 0 %}
                         {% if day_count >= 7 %}
                             {% set badge_class = "bg-[var(--md3-error)]/20 text-[var(--md3-error)]" %}
@@ -66,7 +66,7 @@
                         {% endif %}
                         <a href="{{ url_for('edit_entry', entry_id=entry._id) }}" class="flex items-center gap-2 text-[var(--md3-on-surface)] transition {{ hover_class }}">
                             <span class="rounded-full px-2 py-1 {{ badge_class }}">{{ day_count }} gün</span>
-                            <span class="underline-offset-4">{{ entry.full_name or "-" }} · {{ entry.status_title or "-" }} · {{ entry.business_days }} iş günü</span>
+                            <span class="underline-offset-4">{{ entry.full_name or "-" }} · {{ entry.brand_model or entry.status_title or "-" }} · {{ entry.phone or "-" }}</span>
                         </a>
                         {% endfor %}
                     {% endfor %}
