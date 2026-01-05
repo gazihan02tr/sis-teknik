@@ -39,47 +39,12 @@
 {% endblock %}
 {% block content %}
 <section class="mx-auto max-w-7xl px-4 py-10">
-    {% if recent_returns or overdue_entries %}
-    <div class="mb-5 overflow-hidden rounded-3xl border border-[var(--md3-outline)]/50 bg-gradient-to-r from-[var(--md3-primary-container)]/70 via-[var(--md3-surface)] to-[var(--md3-secondary-container)]/60 shadow-md shadow-[var(--md3-primary)]/15">
-        <div class="flex items-center gap-3 px-4 py-3 text-sm font-semibold text-[var(--md3-on-surface)]">
-            <span class="material-symbols-rounded text-base text-[var(--md3-primary)]">campaign</span>
-            <div class="relative flex-1 overflow-hidden">
-                <div class="ticker-track flex min-w-max items-center gap-6 whitespace-nowrap">
-                    {% for _ in [1, 2] %}
-                        {% for entry in ticker_recent|reverse or [] %}
-                        <a href="{{ url_for('edit_entry', entry_id=entry._id) }}" class="flex items-center gap-2 text-[var(--md3-on-surface)] transition hover:text-[var(--md3-primary)]">
-                            <span class="rounded-full bg-[var(--md3-primary)]/10 px-2 py-1 text-[var(--md3-primary)]">İade</span>
-                            <span class="underline-offset-4">{{ entry.full_name or "-" }} · {{ entry.brand_model or "-" }} · {{ entry.phone or "-" }}</span>
-                        </a>
-                        {% endfor %}
-                        {% for entry in ticker_overdue|reverse or [] %}
-                        {% set day_count = entry.business_days or 0 %}
-                        {% if day_count >= 7 %}
-                            {% set badge_class = "bg-[var(--md3-error)]/20 text-[var(--md3-error)]" %}
-                            {% set hover_class = "hover:text-[var(--md3-error)]" %}
-                        {% elif day_count >= 5 %}
-                            {% set badge_class = "bg-amber-500/20 text-amber-600" %}
-                            {% set hover_class = "hover:text-amber-600" %}
-                        {% else %}
-                            {% set badge_class = "bg-[var(--md3-primary)]/15 text-[var(--md3-primary)]" %}
-                            {% set hover_class = "hover:text-[var(--md3-primary)]" %}
-                        {% endif %}
-                        <a href="{{ url_for('edit_entry', entry_id=entry._id) }}" class="flex items-center gap-2 text-[var(--md3-on-surface)] transition {{ hover_class }}">
-                            <span class="rounded-full px-2 py-1 {{ badge_class }}">{{ day_count }} gün</span>
-                            <span class="underline-offset-4">{{ entry.full_name or "-" }} · {{ entry.brand_model or entry.status_title or "-" }} · {{ entry.phone or "-" }}</span>
-                        </a>
-                        {% endfor %}
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-    </div>
-    {% endif %}
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 {{ 'lg:grid-cols-3' if current_user_level == 3 else 'lg:grid-cols-5' }}">
         {% for card in cards %}
         <a href="{{ card.link }}" class="rounded-3xl border border-[var(--md3-outline)]/30 bg-gradient-to-br from-[var(--md3-primary-container)]/70 via-[var(--md3-surface)]/80 to-[var(--md3-secondary-container)]/60 px-5 py-6 text-center shadow-md shadow-[var(--md3-primary)]/10 transition hover:-translate-y-1 hover:border-[var(--md3-primary)] hover:shadow-[var(--md3-primary)]/30">
             <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-[var(--md3-on-primary-container)]">{{ card.title }}</p>
-            <p class="text-4xl font-bold text-[var(--md3-on-surface)]">{{ card.value }}</p>
+            <p class="text-3xl font-bold text-[var(--md3-on-surface)]">{{ card.value }}</p>
         </a>
         {% else %}
         <div class="rounded-3xl border border-dashed border-[var(--md3-outline)]/40 px-5 py-6 text-center text-sm text-[var(--md3-on-surface-variant)]">

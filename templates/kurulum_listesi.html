@@ -7,25 +7,58 @@
     .one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .shrink-small { font-size: 0.85rem; }
     .min-w-0 { min-width: 0; }
-    .note-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.08);
-      color: #166534;
-      border: 1px solid rgba(34, 197, 94, 0.2);
+    
+    /* Tooltip stili */
+    .model-cell {
+      position: relative;
+      cursor: pointer;
     }
-    .note-pill .icon {
-      font-size: 16px;
+    
+    .model-cell.has-note {
+      color: #dc2626;
+      font-weight: 600;
     }
-    .note-pill.empty {
-      background: rgba(148, 163, 184, 0.12);
-      color: #475569;
-      border-color: rgba(148, 163, 184, 0.18);
-      font-style: italic;
+    
+    .model-cell:hover > span:first-child {
+      text-decoration: underline;
+      opacity: 0.8;
     }
+    
+    .note-tooltip {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: #1f2937;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      white-space: normal;
+      max-width: 200px;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s, visibility 0.2s;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .note-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #1f2937;
+    }
+    
+    .model-cell.has-note:hover .note-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .stale-badge {
       display: inline-flex;
       align-items: center;
@@ -119,7 +152,6 @@
           <th class="px-4 py-3">Ad Soyad</th>
           <th class="px-4 py-3">Telefon</th>
           <th class="px-4 py-3">Model</th>
-          <th class="px-4 py-3 max-w-xs">Not</th>
           <th class="px-4 py-3">Durum</th>
           <th class="px-4 py-3">Servis Tipi</th>
           <th class="px-4 py-3 text-center">İşlem</th>
@@ -168,12 +200,17 @@
             {% endif %}
           </td>
           <td class="px-4 py-3">
-            <div class="one-line shrink-small">
+            <div class="one-line shrink-small relative model-cell {{ 'has-note' if entry.kurulum_note else '' }}" data-note-modal-trigger data-entry-id="{{ entry._id }}" data-entry-note="{{ entry.kurulum_note|e }}">
               {% set model_display = entry.brand_model or '-' %}
+              <span>
               {% if model_display|length > 10 %}
                 {{ model_display[:10] }}&hellip;
               {% else %}
                 {{ model_display }}
+              {% endif %}
+              </span>
+              {% if entry.kurulum_note %}
+              <div class="note-tooltip">{{ entry.kurulum_note }}</div>
               {% endif %}
             </div>
             {% if entry.assigned_technician_initials %}
@@ -181,18 +218,6 @@
               {{ entry.assigned_technician_initials | join(' / ') }}
             </div>
             {% endif %}
-          </td>
-          <td class="px-4 py-3 max-w-xs">
-            <div class="truncate">
-              <span
-                data-note-display="{{ entry._id }}"
-                class="note-pill {{ '' if entry.kurulum_note else 'empty' }}"
-                title="{{ entry.kurulum_note or 'Not yok' }}"
-              >
-                <span class="material-symbols-rounded icon">{% if entry.kurulum_note %}sticky_note_2{% else %}do_not_disturb_on{% endif %}</span>
-                <span class="one-line">{{ entry.kurulum_note or 'Not yok' }}</span>
-              </span>
-            </div>
           </td>
           <td class="px-4 py-3">
             {% set install_badge = entry.montaj_type if entry.montaj_type in ['Kuruldu - Duvar', 'Kuruldu - Duvar (Kendi Apt)', 'Kuruldu - Sehpa'] else None %}
@@ -292,7 +317,7 @@
         </tr>
         {% else %}
         <tr>
-          <td colspan="7" class="px-4 py-6 text-center text-[var(--md3-on-surface-variant)]">Henüz kayıt yok.</td>
+          <td colspan="6" class="px-4 py-6 text-center text-[var(--md3-on-surface-variant)]">Henüz kayıt yok.</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -449,32 +474,43 @@
 {% if session.get('logged_in') %}
   <div
   id="kurulumNoteModal"
-  class="fixed inset-0 z-[65] hidden items-center justify-center overflow-y-auto bg-black/60 px-4 py-6"
+  class="fixed inset-0 z-[65] hidden flex items-center justify-center bg-black/40 px-4 py-6 backdrop-blur-sm"
   aria-hidden="true"
 >
-  <div class="w-full max-w-xl rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] p-6 shadow-2xl shadow-[var(--md3-primary)]/20">
-    <div class="relative flex flex-col items-center gap-2 text-center">
+  <div class="w-full max-w-2xl rounded-3xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] p-7 shadow-2xl shadow-[var(--md3-primary)]/30 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-6">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Kurulum Notu</p>
-        <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Not ekle / düzenle</h3>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--md3-on-surface-variant)]">Kurulum Notları</p>
+        <h3 class="text-2xl font-bold text-[var(--md3-on-surface)]">Not Ekle</h3>
       </div>
-      <button type="button" class="absolute right-0 top-0 text-[var(--md3-on-surface-variant)] hover:text-[var(--md3-error)]" data-note-modal-close aria-label="Kapat">
-        <span class="material-symbols-rounded text-lg">close</span>
+      <button type="button" class="text-[var(--md3-on-surface-variant)] hover:text-[var(--md3-error)] transition flex-shrink-0" data-note-modal-close aria-label="Kapat">
+        <span class="material-symbols-rounded text-2xl">close</span>
       </button>
     </div>
-    <form id="kurulumNoteForm" class="mt-4 space-y-3 text-center">
-      <p class="text-xs text-[var(--md3-on-surface-variant)]">Yaptığınız not montaj-kapama sayfasında da görünür.</p>
-      <textarea
-        name="kurulum_note"
-        rows="4"
-        class="w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none"
-        placeholder="Notunuzu buraya yazın"
-      ></textarea>
-      <div class="flex flex-wrap justify-center gap-3">
-        <button type="button" data-note-modal-clear class="inline-flex items-center justify-center rounded-full border border-[var(--md3-outline)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)]">Temizle</button>
-        <button type="submit" class="inline-flex items-center justify-center rounded-full bg-[var(--md3-primary)] px-5 py-2 text-sm font-semibold text-[var(--md3-on-primary)]">Kaydet</button>
+    
+    <form id="kurulumNoteForm" class="space-y-4 mb-6 pb-6 border-b border-[var(--md3-outline)]/20">
+      <div>
+        <label class="block text-sm font-semibold text-[var(--md3-on-surface)] mb-2">Yeni Not Ekle</label>
+        <textarea
+          name="kurulum_note"
+          rows="4"
+          class="w-full rounded-2xl border border-[var(--md3-outline)]/60 px-4 py-3 text-sm text-[var(--md3-on-surface)] placeholder:text-[var(--md3-on-surface-variant)]/40 focus:border-[var(--md3-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--md3-primary)] resize-none"
+          placeholder="Notunuzu buraya yazınız..."
+        ></textarea>
+        <p class="text-xs text-[var(--md3-on-surface-variant)] mt-2">Bu not montaj-kapama sayfasında da görünür.</p>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button type="button" data-note-modal-clear class="rounded-full border border-[var(--md3-outline)]/60 px-4 py-2.5 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-surface-variant)]/50">Temizle</button>
+        <button type="submit" class="rounded-full bg-[var(--md3-primary)] px-6 py-2.5 text-sm font-semibold text-[var(--md3-on-primary)] transition hover:shadow-lg hover:shadow-[var(--md3-primary)]/30">Ekle</button>
       </div>
     </form>
+
+    <div>
+      <label class="block text-sm font-semibold text-[var(--md3-on-surface)] mb-3">Not Geçmişi</label>
+      <ul id="kurulum-notes-list" class="space-y-2">
+        <li class="text-xs text-[var(--md3-on-surface-variant)] py-4 text-center">Henüz not yok</li>
+      </ul>
+    </div>
   </div>
 </div>
 {% endif %}
@@ -505,31 +541,78 @@
   const modal = document.getElementById("kurulumNoteModal");
   const form = document.getElementById("kurulumNoteForm");
   const textarea = form?.querySelector("textarea[name='kurulum_note']");
+  const notesList = document.getElementById("kurulum-notes-list");
   const closeButtons = modal?.querySelectorAll("[data-note-modal-close]");
   const clearButton = modal?.querySelector("[data-note-modal-clear]");
   const triggers = document.querySelectorAll("[data-note-modal-trigger]");
   let currentEntryId = null;
 
-  const updateNoteDisplay = (entryId, noteText) => {
-    const entryRow = document.querySelector(`[data-entry-id="${entryId}"]`);
-    if (!entryRow) return;
-    const noteElem = entryRow.querySelector(`[data-note-display="${entryId}"]`);
-    if (!noteElem) return;
-    if (noteText) {
-      noteElem.textContent = `Not: ${noteText}`;
-      noteElem.classList.remove("hidden");
-    } else {
-      noteElem.classList.add("hidden");
+  const renderNotes = (notes) => {
+    if (!notesList) return;
+    if (!notes || notes.length === 0) {
+      notesList.innerHTML = '<li class="text-xs text-[var(--md3-on-surface-variant)] py-4 text-center">Henüz not yok</li>';
+      return;
+    }
+    notesList.innerHTML = notes.map((note) => `
+      <li class="rounded-2xl border border-[var(--md3-outline)]/40 bg-[var(--md3-surface-variant)]/30 p-4">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div>
+            <p class="text-sm font-semibold text-[var(--md3-on-surface)]">${note.author || 'Teknisyen'}</p>
+            <p class="text-xs text-[var(--md3-on-surface-variant)]">${note.created_display || ''}</p>
+          </div>
+        </div>
+        <p class="text-sm text-[var(--md3-on-surface)] whitespace-pre-wrap">${note.text || ''}</p>
+      </li>
+    `).join('');
+  };
+
+  const updateNoteDisplay = (entryId) => {
+    const modelCell = document.querySelector(`[data-note-modal-trigger][data-entry-id="${entryId}"]`);
+    if (!modelCell) return;
+    const parentTd = modelCell.closest('td');
+    if (!parentTd) return;
+    const tooltip = parentTd.querySelector('.note-tooltip');
+    const lastNote = Array.from(notesList?.querySelectorAll('li') || [])
+      .filter(li => !li.querySelector('.text-\[var\\(--md3-on-surface-variant\\)\\]')?.textContent?.includes('Henüz'))
+      .at(0)?.querySelector('p:last-of-type')?.textContent || '';
+    if (lastNote) {
+      modelCell.classList.add('has-note');
+      if (tooltip) {
+        tooltip.textContent = lastNote;
+      } else {
+        const newTooltip = document.createElement('div');
+        newTooltip.className = 'note-tooltip';
+        newTooltip.textContent = lastNote;
+        modelCell.appendChild(newTooltip);
+      }
     }
   };
 
-  const openModal = (entryId, note) => {
-    if (!modal || !textarea) return;
+  const loadNotes = async (entryId) => {
+    try {
+      const response = await fetch(`/kurulum/${entryId}/note`, {
+        method: "GET",
+        credentials: "same-origin",
+      });
+      if (response.ok) {
+        const data = await response.json();
+        renderNotes(data.notes || []);
+      }
+    } catch (err) {
+      console.error("Notlar yüklenemedi", err);
+    }
+  };
+
+  const openModal = async (entryId) => {
+    if (!modal) return;
     currentEntryId = entryId;
-    textarea.value = note || "";
+    if (textarea) textarea.value = "";
     modal.classList.remove("hidden");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("overflow-hidden");
+    
+    // Notları yükle
+    await loadNotes(entryId);
   };
 
   const closeModal = () => {
@@ -542,7 +625,7 @@
 
   triggers.forEach((button) => {
     button.addEventListener("click", () => {
-      openModal(button.dataset.entryId, button.dataset.entryNote);
+      openModal(button.dataset.entryId);
     });
   });
 
@@ -559,7 +642,7 @@
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!currentEntryId) return;
+    if (!currentEntryId || !textarea) return;
     const formData = new FormData(form);
     try {
       const response = await fetch(`/kurulum/${currentEntryId}/note`, {
@@ -572,11 +655,9 @@
       });
       if (!response.ok) throw new Error("İstek başarısız");
       const data = await response.json();
-      updateNoteDisplay(currentEntryId, data.note || "");
-      document.querySelectorAll(`[data-note-modal-trigger][data-entry-id="${currentEntryId}"]`).forEach((btn) => {
-        btn.dataset.entryNote = data.note || "";
-      });
-      closeModal();
+      renderNotes(data.notes || []);
+      updateNoteDisplay(currentEntryId);
+      textarea.value = "";
     } catch (err) {
       Swal.fire({
         icon: "error",

@@ -25,6 +25,9 @@ from bson import ObjectId
 from cryptography.fernet import Fernet, InvalidToken
 from flask import Flask, current_app, redirect, render_template, request, url_for, session, jsonify, flash, abort, Response, send_file
 from flask_caching import Cache
+from flask_session import Session
+from flask_minify import Minify
+import redis
 from functools import wraps
 from PIL import Image, ImageOps, ImageFile
 from pymongo import MongoClient
@@ -34,6 +37,11 @@ try:
     from yazdir import barkod_bas
 except Exception:
     barkod_bas = None
+
+try:
+    from malzeme_eskisi import etiket_bas as malzeme_etiket_bas
+except Exception:
+    malzeme_etiket_bas = None
 
 try:
     from pillow_heif import register_heif
@@ -48,15 +56,31 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-me")
-app.config["CACHE_TYPE"] = os.environ.get("CACHE_TYPE", "SimpleCache")
-app.config["CACHE_DEFAULT_TIMEOUT"] = int(os.environ.get("CACHE_DEFAULT_TIMEOUT", "120"))
+
+# Redis Configuration
+redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379")
+
+# Cache Config
+app.config["CACHE_TYPE"] = "RedisCache"
+app.config["CACHE_REDIS_URL"] = f"{redis_url}/0"
+app.config["CACHE_DEFAULT_TIMEOUT"] = int(os.environ.get("CACHE_DEFAULT_TIMEOUT", "300"))
+
+# Session Config
+app.config["SESSION_TYPE"] = "redis"
+app.config["SESSION_PERMANENT"] = True
+app.config["SESSION_USE_SIGNER"] = True
+app.config["SESSION_KEY_PREFIX"] = "sisteknik:"
+app.config["SESSION_REDIS"] = redis.from_url(f"{redis_url}/1")
 app.permanent_session_lifetime = timedelta(days=7)
+
+Session(app)
+Minify(app=app, html=True, js=True, cssless=True)
 cache = Cache(app)
 max_len_env = os.environ.get('MAX_CONTENT_LENGTH')
 if max_len_env is not None:
     app.config['MAX_CONTENT_LENGTH'] = int(max_len_env)
 else:
-    app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024 * 1024  # 1 GB default
+    app.config['MAX_CONTENT_LENGTH'] = 3 * 1024 * 1024 * 1024  # 3 GB default
 
 mongo_client = MongoClient(os.environ.get("MONGODB_URI", "mongodb://localhost:27017"))
 db = mongo_client[os.environ.get("MONGODB_DB", "sis_teknik")]
@@ -70,6 +94,30 @@ audit_collection = db["audit_logs"]
 irsaliye_collection = db["irsaliyeler"]
 montaj_reports_collection = db["montaj_reports"]
 aski_aparat_collection = db["aski_aparat"]
+
+# --- INDEX CREATION ---
+try:
+    # Entries indexes
+    entries_collection.create_index([("status", 1)])
+    entries_collection.create_index([("created_at", -1)])
+    entries_collection.create_index([("last_status_change_at", -1)])
+    entries_collection.create_index([("phone", 1)])
+    entries_collection.create_index([("full_name", "text"), ("brand_model", "text"), ("customer_issue", "text")], default_language="turkish")
+    
+    # Irsaliye indexes
+    irsaliye_collection.create_index([("created_at", -1)])
+    
+    # Audit indexes
+    audit_collection.create_index([("entry_id", 1)])
+    audit_collection.create_index([("created_at", -1)])
+    
+    # Montaj indexes
+    montaj_entries.create_index([("created_at", -1)])
+    montaj_reports_collection.create_index([("entry_id", 1)], unique=True)
+except Exception as e:
+    print(f"Index creation warning: {e}")
+# ----------------------
+
 IMAGE_SUBDIR = ""
 IMPORT_SUBDIR = ""
 IMAGE_DIR = Path(app.static_folder)
@@ -99,6 +147,18 @@ STATUS_DEFINITIONS = [
 ]
 STATUS_TITLE_MAP = {status["code"]: status["title"] for status in STATUS_DEFINITIONS}
 RESTRICTED_TECHNICIAN_STATUSES = {"merkez_sevk", "degisim", "teslim-edildi"}
+LEVEL_3_ALLOWED_STATUSES = {
+    "teknisyene_verildi",
+    "islem_bekliyor",
+    "parca_bekliyor",
+    "fiyat-verilecek",
+    "onay-alindi",
+    "tamir-tamamlandi",
+    "iade",
+}
+LEVEL_3_BRAND_KEYWORDS = ("PHILIPS HI", "PHILIPS GC", "PHILIPS DST", "PHILIPS PSG", "PHILIPS TUBE")
+LEVEL_3_BRAND_PATTERN = "(" + "|".join(LEVEL_3_BRAND_KEYWORDS).replace(" ", "\\s+") + ")"
+
 IRON_TECH_KEYWORDS = ("DST", "GC", "HI")
 IRON_TECH_PATTERN = "(" + "|".join(IRON_TECH_KEYWORDS) + ")"
 
@@ -126,7 +186,7 @@ USER_LEVEL_LABELS = {
     3: "Ütü Teknisyeni",
 }
 
-DEFAULT_MANIFEST_COLOR = "#0a6e24"
+
 
 THEME_CHOICES = [
     {"code": "theme-blue", "label": "Mavi", "description": "Canlı mavi tonları", "preview": "#0288D1"},
@@ -286,50 +346,10 @@ def _build_label_payload(entry: Dict[str, Any]) -> Dict[str, str]:
     }
 
 
-def _blend_with_white(hex_color: str, amount: float = 0.8) -> str:
-    """Lighten the given color by blending it with white."""
-    if not hex_color:
-        return "#ffffff"
-    clean = hex_color.lstrip("#")
-    if len(clean) == 3:
-        clean = "".join(char * 2 for char in clean)
-    try:
-        r = int(clean[0:2], 16)
-        g = int(clean[2:4], 16)
-        b = int(clean[4:6], 16)
-    except ValueError:
-        return "#ffffff"
-    r = min(255, int(r + (255 - r) * amount))
-    g = min(255, int(g + (255 - g) * amount))
-    b = min(255, int(b + (255 - b) * amount))
-    return f"#{r:02x}{g:02x}{b:02x}"
 
 
-@app.route("/manifest.json")
-def manifest_json():
-    theme_key = session.get("theme", "theme-blue")
-    theme_color = THEME_PREVIEW_MAP.get(theme_key, DEFAULT_MANIFEST_COLOR)
-    background_color = _blend_with_white(theme_color, amount=0.9)
-    manifest_payload = {
-        "name": "Sis Teknik",
-        "short_name": "Sis Teknik",
-        "description": "Teknik servis yönetimi kullanıcı arayüzü",
-        "start_url": "/",
-        "scope": "/",
-        "display": "fullscreen",
-        "orientation": "portrait",
-        "background_color": background_color,
-        "theme_color": theme_color,
-        "icons": [
-            {
-                "src": url_for("static", filename="icons/fvs.png"),
-                "sizes": "512x512",
-                "type": "image/png",
-                "purpose": "any",
-            }
-        ],
-    }
-    return Response(json.dumps(manifest_payload), mimetype="application/manifest+json")
+
+
 
 
 def send_to_printer(payload: str) -> Tuple[bool, str]:
@@ -462,14 +482,22 @@ def humanize_status_text(text: Optional[str]) -> str:
     result = str(text)
     for code, title in STATUS_TITLE_MAP.items():
         result = result.replace(code, title)
+    
+    if is_level_3_user():
+        result = result.replace("Müşteri Kabul", "İşlem Bekliyor")
+        
     return result
 
 
 app.jinja_env.filters["humanize_status"] = humanize_status_text
 
 
-def is_iron_technician() -> bool:
+def is_level_3_user() -> bool:
     return session.get("user_level") == 3
+
+
+def is_iron_technician() -> bool:
+    return False
 
 
 def is_kurulum_member() -> bool:
@@ -503,8 +531,8 @@ elif isinstance(ENCRYPTION_KEY, str):
     ENCRYPTION_KEY = ENCRYPTION_KEY.encode()
 fernet = Fernet(ENCRYPTION_KEY)
 
-ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "password123")
+ADMIN_USERNAME = decrypt_value(os.environ.get("ADMIN_USERNAME", "admin"))
+ADMIN_PASSWORD = decrypt_value(os.environ.get("ADMIN_PASSWORD", "password123"))
 
 TURKISH_UPPER_MAP = str.maketrans({"i": "İ", "ı": "I"})
 TURKISH_SEARCH_MAP = str.maketrans({
@@ -553,30 +581,44 @@ def _encode_jpeg_payload(image: Image.Image, quality: int) -> bytes:
 
 def _ensure_under_limit(image: Image.Image, target_bytes: int = TARGET_IMAGE_SIZE_BYTES) -> bytes:
     working = _prepare_image_for_upload(image)
-    quality = 90
-    min_quality = 20
-    best_payload = _encode_jpeg_payload(working, quality)
-    attempts = 0
-    while attempts < MAX_OPTIMIZE_ATTEMPTS:
-        attempts += 1
-        payload = _encode_jpeg_payload(working, quality)
+    
+    # 1. Hızlı deneme: Kalite 85
+    payload = _encode_jpeg_payload(working, 85)
+    if len(payload) <= target_bytes:
+        return payload
+
+    # 2. Hızlı deneme: Kalite 65
+    payload = _encode_jpeg_payload(working, 65)
+    if len(payload) <= target_bytes:
+        return payload
+
+    # 3. Boyutlandırma (Eğer çok büyükse)
+    width, height = working.size
+    if width > 1600 or height > 1600:
+        working.thumbnail((1600, 1600), Image.LANCZOS)
+        payload = _encode_jpeg_payload(working, 75)
         if len(payload) <= target_bytes:
             return payload
-        if len(payload) < len(best_payload):
-            best_payload = payload
-        if quality > min_quality:
-            quality = max(min_quality, quality - QUALITY_STEP)
-            continue
-        width, height = working.size
-        if width <= MIN_IMAGE_DIMENSION and height <= MIN_IMAGE_DIMENSION:
-            break
-        new_width = max(int(width * RESIZE_FACTOR), MIN_IMAGE_DIMENSION)
-        new_height = max(int(height * RESIZE_FACTOR), MIN_IMAGE_DIMENSION)
-        if new_width == width and new_height == height:
-            break
-        working = working.resize((new_width, new_height), Image.LANCZOS)
-        quality = 90
-    return best_payload
+
+    # 4. Daha agresif boyutlandırma
+    if width > 1200 or height > 1200:
+        working.thumbnail((1200, 1200), Image.LANCZOS)
+        payload = _encode_jpeg_payload(working, 65)
+        if len(payload) <= target_bytes:
+            return payload
+
+    # 5. Son çare döngüsü (Daha hızlı adımlarla)
+    quality = 60
+    while len(payload) > target_bytes and quality >= 30:
+        quality -= 10
+        payload = _encode_jpeg_payload(working, quality)
+    
+    # Hala büyükse son bir küçültme
+    if len(payload) > target_bytes:
+        working.thumbnail((800, 800), Image.LANCZOS)
+        payload = _encode_jpeg_payload(working, 50)
+
+    return payload
 
 
 def slugify(value: Optional[str], default: str = "musteri") -> str:
@@ -704,13 +746,21 @@ def _is_lg_brand(entry_view: Dict[str, Any]) -> bool:
 
 
 def is_technician() -> bool:
-    return session.get("user_level") in {2, 3}
+    return session.get("user_level") == 2
 
 
 def get_visible_statuses():
     statuses = STATUS_DEFINITIONS
     if is_technician():
         statuses = [s for s in STATUS_DEFINITIONS if s["code"] not in RESTRICTED_TECHNICIAN_STATUSES]
+    elif is_level_3_user():
+        statuses = []
+        for s in STATUS_DEFINITIONS:
+            if s["code"] in LEVEL_3_ALLOWED_STATUSES:
+                item = s.copy()
+                if item["code"] == "teknisyene_verildi":
+                    item["title"] = "İşlem Bekliyor"
+                statuses.append(item)
     return statuses
 
 
@@ -1011,7 +1061,19 @@ def fetch_status_cards_cached(scope_key: str, iron_scope: bool = False):
     base_filter = {}
     if iron_scope:
         base_filter["brand_model"] = {"$regex": IRON_TECH_PATTERN, "$options": "i"}
-    for status in STATUS_DEFINITIONS:
+
+    definitions = STATUS_DEFINITIONS
+    if scope_key == "lvl3":
+        definitions = []
+        for s in STATUS_DEFINITIONS:
+            if s["code"] in LEVEL_3_ALLOWED_STATUSES:
+                item = s.copy()
+                if item["code"] == "teknisyene_verildi":
+                    item["title"] = "İşlem Bekliyor"
+                definitions.append(item)
+        base_filter["brand_model"] = {"$regex": LEVEL_3_BRAND_PATTERN, "$options": "i"}
+
+    for status in definitions:
         query = {**base_filter, "status": status["code"]}
         count = entries_collection.count_documents(query)
         cards.append(
@@ -1129,6 +1191,11 @@ def home():
     hidden_statuses = {"tamir-tamamlandi", "teslim-edildi", "iade"}
     ticker_recent = [e for e in recent_returns if e.get("status") not in hidden_statuses]
     ticker_overdue = [e for e in overdue_entries if e.get("status") not in hidden_statuses]
+
+    if is_level_3_user():
+        overdue_entries = []
+        ticker_overdue = []
+
     return render_template(
         "index.html",
         cards=cards,
@@ -1194,6 +1261,12 @@ def liste(status_segment=None):
         entries_view = [entry for entry in entries_view if brand_matches_iron_scope(entry.get("brand_model"))]
     if is_technician():
         entries_view = [entry for entry in entries_view if entry.get("status") not in RESTRICTED_TECHNICIAN_STATUSES]
+    if is_level_3_user():
+        entries_view = [
+            entry for entry in entries_view 
+            if entry.get("status") in LEVEL_3_ALLOWED_STATUSES and 
+            re.search(LEVEL_3_BRAND_PATTERN, entry.get("brand_model") or "", re.IGNORECASE)
+        ]
     if search_term:
         normalized_term = normalize_search_text(search_term)
         filtered = []
@@ -1242,6 +1315,16 @@ def bulk_move_entries():
     target_title = STATUS_TITLE_MAP.get(target_status, target_status)
     cursor = entries_collection.find({"_id": {"$in": object_ids}})
     for entry in cursor:
+        if is_technician() and entry.get("status") in RESTRICTED_TECHNICIAN_STATUSES:
+            skipped += 1
+            continue
+        if is_level_3_user():
+            if entry.get("status") not in LEVEL_3_ALLOWED_STATUSES:
+                skipped += 1
+                continue
+            if not re.search(LEVEL_3_BRAND_PATTERN, entry.get("brand_model") or "", re.IGNORECASE):
+                skipped += 1
+                continue
         old_status = entry.get("status")
         old_title = STATUS_TITLE_MAP.get(old_status, old_status)
         history = entry.get("status_history", [])
@@ -1293,6 +1376,48 @@ def sms_queue():
     )
 
 
+@app.route('/sms-sira/sil', methods=['POST'])
+@login_required
+def sms_queue_skip():
+    if session.get("user_level") != 1:
+        return redirect(url_for("liste"))
+    entry_ids = request.form.getlist("entry_ids")
+    single_id = request.form.get("entry_id")
+    if single_id:
+        entry_ids.append(single_id)
+    object_ids = []
+    for raw_id in entry_ids:
+        try:
+            object_ids.append(ObjectId(raw_id))
+        except Exception:
+            continue
+    if not object_ids:
+        flash("SMS kuyruğundan kaldırmak için seçim yapın.", "error")
+        return redirect(url_for("sms_queue"))
+
+    now = get_local_now()
+    updated = 0
+    cursor = entries_collection.find({"_id": {"$in": object_ids}})
+    for entry in cursor:
+        status = entry.get("status")
+        result = entries_collection.update_one(
+            {"_id": entry.get("_id")},
+            {
+                "$addToSet": {"notified_statuses": status},
+                "$set": {"last_status_sms_at": now},
+            },
+        )
+        if result.modified_count:
+            log_audit(str(entry.get("_id")), "sms_queue_skipped", f"Durum SMS kuyruğundan çıkarıldı: {status}")
+            updated += 1
+
+    if updated:
+        flash(f"{updated} kayıt SMS kuyruğundan çıkarıldı.", "success")
+    else:
+        flash("Kayıtlar güncellenemedi.", "error")
+    return redirect(url_for("sms_queue"))
+
+
 @app.route('/settings/users', methods=['GET', 'POST'])
 @login_required
 def manage_users():
@@ -1320,6 +1445,14 @@ def api_search():
                 {"repair_ticket_no": regex},
             ]
         }
+    if is_level_3_user():
+        status_filter = {"status": {"$in": list(LEVEL_3_ALLOWED_STATUSES)}}
+        brand_filter = {"brand_model": {"$regex": LEVEL_3_BRAND_PATTERN, "$options": "i"}}
+        combined_l3 = {"$and": [status_filter, brand_filter]}
+        if query_filter:
+            query_filter = {"$and": [query_filter, combined_l3]}
+        else:
+            query_filter = combined_l3
     if is_iron_technician():
         scope_filter = {"brand_model": {"$regex": IRON_TECH_PATTERN, "$options": "i"}}
         if query_filter:
@@ -1340,11 +1473,23 @@ def api_search():
                     for field in ("full_name", "phone", "brand_model", "repair_ticket_no")
                 )
             )
-            if normalized_term in haystack and (not is_technician() or entry.get("status") not in RESTRICTED_TECHNICIAN_STATUSES):
+            if normalized_term in haystack:
+                if is_technician() and entry.get("status") in RESTRICTED_TECHNICIAN_STATUSES:
+                    continue
+                if is_level_3_user():
+                    if entry.get("status") not in LEVEL_3_ALLOWED_STATUSES:
+                        continue
+                    if not re.search(LEVEL_3_BRAND_PATTERN, entry.get("brand_model") or "", re.IGNORECASE):
+                        continue
+
                 entry_id = raw_entry.get("_id")
                 if entry_id in seen_ids:
                     continue
                 seen_ids.add(entry_id)
+                status_title = STATUS_TITLE_MAP.get(entry.get("status"), "Durum Bilinmiyor")
+                if is_level_3_user() and entry.get("status") == "teknisyene_verildi":
+                    status_title = "İşlem Bekliyor"
+
                 results.append(
                     {
                         "id": str(entry_id),
@@ -1353,7 +1498,7 @@ def api_search():
                         "brand_model": entry.get("brand_model", ""),
                         "repair_ticket_no": entry.get("repair_ticket_no", ""),
                         "status": entry.get("status"),
-                        "status_title": STATUS_TITLE_MAP.get(entry.get("status"), "Durum Bilinmiyor"),
+                        "status_title": status_title,
                     }
                 )
                 if len(results) >= 30:
@@ -2219,7 +2364,7 @@ def aski_aparat_clear():
     return jsonify({"success": True, "deleted": result.deleted_count})
 
 
-@app.route('/kurulum/<entry_id>/note', methods=['POST'])
+@app.route('/kurulum/<entry_id>/note', methods=['GET', 'POST'])
 @login_required
 def save_kurulum_note(entry_id):
     obj_id = _parse_object_id(entry_id)
@@ -2228,6 +2373,33 @@ def save_kurulum_note(entry_id):
     entry = montaj_entries.find_one({"_id": obj_id})
     if not entry:
         return jsonify({"success": False, "message": "Kayıt bulunamadı."}), 404
+    
+    # GET isteği: notları listele
+    if request.method == 'GET':
+        def _format_note_payload(note):
+            ts = note.get("created_at")
+            if isinstance(ts, datetime):
+                ts_iso = ts.isoformat()
+                ts_display = ts.strftime("%d.%m.%Y %H:%M")
+            else:
+                ts_iso = ts
+                ts_display = ts
+            return {
+                "text": note.get("text", ""),
+                "author": note.get("author") or "",
+                "created_at": ts_iso,
+                "created_display": ts_display,
+            }
+        
+        notes_list = entry.get("kurulum_notes") or []
+        notes_sorted = sorted(
+            notes_list,
+            key=lambda n: n.get("created_at") if isinstance(n.get("created_at"), datetime) else datetime.min,
+            reverse=True,
+        )
+        return jsonify({"success": True, "notes": [_format_note_payload(n) for n in notes_sorted]})
+    
+    # POST isteği: not ekle
     note_text = request.form.get("kurulum_note", "").strip()
     try:
         now = get_local_now()
@@ -2558,21 +2730,11 @@ def close_montaj_entry(entry_id):
     ]
     document_fields = [
         ("fatura", "Fatura"),
-        ("kurulum_fisi", "Kurulum Fişi"),
-        ("cihaz_ark_etiket", "Cihaz Arka Etiket"),
-        ("calisma_saati", "Çalışma Saati"),
-        ("cihaz_kurulum_fisi", "Cihaz Kurulumu Fişi"),
-        ("kutu_barkod_resmi", "Kutu Barkod Resmi"),
     ]
     suffix_map = {
         "images": "montaj_resmi",
         "lg_damage_images": "kirik_cihaz",
         "fatura": "fatura",
-        "kurulum_fisi": "kurulum_fisi",
-        "cihaz_ark_etiket": "cihaz_ark_etiket",
-        "calisma_saati": "calisma_saati",
-        "cihaz_kurulum_fisi": "cihaz_kurulum_fisi",
-        "kutu_barkod_resmi": "kutu_barkod",
     }
 
     saved_images = []
@@ -2821,11 +2983,40 @@ def edit_entry(entry_id):
     entry_view = decrypt_entry(entry)
     if is_technician() and entry_view.get("status") in RESTRICTED_TECHNICIAN_STATUSES:
         return redirect(url_for("liste"))
+    if is_level_3_user():
+        if entry_view.get("status") not in LEVEL_3_ALLOWED_STATUSES:
+            return redirect(url_for("liste"))
+        if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+            return redirect(url_for("liste"))
     if is_iron_technician() and not brand_matches_iron_scope(entry_view.get("brand_model")):
         return redirect(url_for("liste"))
     message = None
     error = None
     audit_logs = list(audit_collection.find({"entry_id": str(obj_id)}).sort("created_at", -1))
+
+    previous_repairs = []
+    if entry_view.get("full_name") and entry_view.get("brand_model"):
+        # Regex ile büyük/küçük harf duyarsız arama yap
+        import re
+        name_pattern = re.escape(entry_view["full_name"])
+        brand_pattern = re.escape(entry_view["brand_model"])
+        
+        potential_matches = entries_collection.find({
+            "full_name": {"$regex": f"^{name_pattern}$", "$options": "i"},
+            "brand_model": {"$regex": f"^{brand_pattern}$", "$options": "i"},
+            "_id": {"$ne": obj_id}
+        }).sort("created_at", -1)
+
+        # Telefonu normalize et (sadece rakamları al)
+        current_phone = re.sub(r'\D', '', entry_view.get("phone", "") or "")
+        
+        for match in potential_matches:
+            decrypted_match = decrypt_entry(match)
+            match_phone = re.sub(r'\D', '', decrypted_match.get("phone", "") or "")
+            
+            # Telefonlar eşleşiyorsa (ve boş değilse) listeye ekle
+            if current_phone and match_phone and current_phone == match_phone:
+                previous_repairs.append(decrypted_match)
 
     if request.method == "POST":
         try:
@@ -2925,10 +3116,10 @@ def edit_entry(entry_id):
         except Exception as exc:
             error = f"Güncelleme sırasında bir hata oluştu: {exc}"
 
-            return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message)
+            return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message, previous_repairs=previous_repairs)
 
     audit_logs = list(audit_collection.find({"entry_id": str(obj_id)}).sort("created_at", -1))
-    return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message)
+    return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message, previous_repairs=previous_repairs)
 
 
 @app.route('/kurulum/<entry_id>/edit', methods=['POST'])
@@ -2985,7 +3176,7 @@ def edit_montaj_entry(entry_id):
 @app.route('/liste/<entry_id>/delete', methods=['POST'])
 @login_required
 def delete_entry(entry_id):
-    if session.get("user_level") != 1:
+    if session.get("user_level") != 1 and not is_level_3_user():
         flash("Yalnızca yöneticiler kayıt silebilir.", "error")
         return redirect(request.referrer or url_for("liste"))
     try:
@@ -3015,7 +3206,7 @@ def delete_entry(entry_id):
 @app.route('/kurulum/<entry_id>/delete', methods=['POST'])
 @login_required
 def delete_montaj_entry(entry_id):
-    if session.get("user_level") != 1:
+    if session.get("user_level") != 1 and not is_level_3_user():
         flash("Yalnızca yöneticiler kayıt silebilir.", "error")
         return redirect(request.referrer or url_for("kurulum_listesi"))
     try:
@@ -3550,8 +3741,8 @@ def send_invoice_request_sms(entry_id, customer_name, brand, raw_phone, base_url
 
 SITE_NAME = os.environ.get("SITE_NAME", "SIS Teknik")
 SITE_PHONE = os.environ.get("SITE_PHONE", "0 (416) 216 12 62")
-SMS_USERNAME = os.environ.get("SMS_USERNAME", "")
-SMS_PASSWORD = os.environ.get("SMS_PASSWORD", "")
+SMS_USERNAME = decrypt_value(os.environ.get("SMS_USERNAME", ""))
+SMS_PASSWORD = decrypt_value(os.environ.get("SMS_PASSWORD", ""))
 SMS_SENDER = os.environ.get("SMS_SENDER", SITE_NAME[:11])
 SMS_API_URL = os.environ.get("SMS_API_URL", "https://smsvt.voicetelekom.com:9588/sms/create")
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "")
@@ -3572,6 +3763,135 @@ def get_site_settings():
     return get_cached_site_settings()
 
 
+@app.route("/malzeme-eskisi")
+@login_required
+def malzeme_eskisi():
+    start_date_str = request.args.get("start_date")
+    end_date_str = request.args.get("end_date")
+    search_query = request.args.get("q", "").strip()
+    entries = []
+
+    if start_date_str and end_date_str:
+        try:
+            start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
+            end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
+            # Set end_date to end of day
+            end_date = end_date.replace(hour=23, minute=59, second=59)
+
+            query = {
+                "created_at": {
+                    "$gte": start_date,
+                    "$lte": end_date
+                },
+                "repair_ticket_no": {"$nin": [None, ""]}
+            }
+            # Sort by date descending
+            raw_entries = list(entries_collection.find(query).sort("created_at", -1))
+            
+            # Decrypt and enrich entries
+            normalized_query = normalize_search_text(search_query) if search_query else ""
+            
+            for raw_entry in raw_entries:
+                entry = decrypt_entry(raw_entry)
+                if entry:
+                    # Filter if search query exists
+                    if normalized_query:
+                        searchable_text = " ".join([
+                            entry.get("full_name") or "",
+                            entry.get("phone") or "",
+                            entry.get("brand_model") or "",
+                            entry.get("repair_ticket_no") or ""
+                        ])
+                        if normalized_query not in normalize_search_text(searchable_text):
+                            continue
+
+                    entry["status_title"] = STATUS_TITLE_MAP.get(entry.get("status_code"), "-")
+                    entries.append(entry)
+
+        except ValueError:
+            flash("Geçersiz tarih formatı.", "error")
+
+    return render_template(
+        "malzeme_eskisi.html",
+        entries=entries,
+        start_date=start_date_str,
+        end_date=end_date_str
+    )
+
+
+@app.route("/malzeme-eskisi-yazdir/<entry_id>")
+@login_required
+def malzeme_eskisi_yazdir(entry_id):
+    if not malzeme_etiket_bas:
+        flash("Yazdırma modülü yüklenemedi.", "error")
+        return redirect(request.referrer or url_for("malzeme_eskisi"))
+
+    entry = entries_collection.find_one({"_id": ObjectId(entry_id)})
+    if not entry:
+        flash("Kayıt bulunamadı.", "error")
+        return redirect(request.referrer or url_for("malzeme_eskisi"))
+
+    entry = decrypt_entry(entry)
+    
+    created_at = entry.get("created_at")
+    date_str = created_at.strftime("%d.%m.%Y") if created_at else datetime.now().strftime("%d.%m.%Y")
+    
+    veri = {
+        "date": date_str,
+        "name": entry.get("full_name", ""),
+        "ticket_no": entry.get("repair_ticket_no", "")
+    }
+    
+    success, message = malzeme_etiket_bas(veri)
+    if success:
+        flash(message, "success")
+    else:
+        flash(message, "error")
+        
+    return redirect(request.referrer or url_for("malzeme_eskisi"))
+
+
+@app.route("/api/system-status")
+def system_status_api():
+    # CPU Load (1 min avg)
+    try:
+        load1, load5, load15 = os.getloadavg()
+        # Normalize by CPU count (approximate)
+        cpu_count = os.cpu_count() or 1
+        # Load avg can be higher than 1 per core, but for percentage we cap at 100
+        # A load of 1.0 on 1 core means 100% utilization.
+        cpu_percent = min(100, (load1 / cpu_count) * 100)
+    except:
+        cpu_percent = 0
+
+    # Memory
+    try:
+        with open('/proc/meminfo', 'r') as f:
+            meminfo = f.read()
+        
+        mem_total = 0
+        mem_available = 0
+        
+        for line in meminfo.splitlines():
+            if 'MemTotal' in line:
+                mem_total = int(line.split()[1])
+            elif 'MemAvailable' in line:
+                mem_available = int(line.split()[1])
+        
+        if mem_total > 0:
+            mem_percent = ((mem_total - mem_available) / mem_total) * 100
+        else:
+            mem_percent = 0
+    except:
+        mem_percent = 0
+
+    return jsonify({
+        "cpu": round(cpu_percent, 1),
+        "memory": round(mem_percent, 1),
+        "load_avg": round(load1, 2)
+    })
+
+
 if __name__ == '__main__':
     app.run(debug=True)
 INSTALLATION_STATUSES = [
@@ -3580,3 +3900,6 @@ INSTALLATION_STATUSES = [
     "Kuruldu - Duvar (Kendi Apt)",
     "Kurulmadı",
 ]
+
+# Philips Montaj Servisi için hedef resim boyutu
+PHILIPS_IMAGE_TARGET_BYTES = 512000

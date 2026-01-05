@@ -67,6 +67,13 @@
     }
   </style>
 
+  <div class="flex items-center justify-between">
+    <button type="button" onclick="history.back()" class="inline-flex items-center gap-2 rounded-full border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)] shadow-sm transition hover:border-[var(--md3-primary)]/40 hover:text-[var(--md3-primary)] focus:outline-none">
+      <span class="material-symbols-rounded text-base">arrow_back</span>
+      Geri
+    </button>
+  </div>
+
   <div class="glass-panel rounded-3xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
     <div class="flex items-center gap-4 w-full md:w-auto">
       <div class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--md3-primary)]/10 text-[var(--md3-primary)]">
@@ -302,13 +309,13 @@
   {% endif %}
 </section>
 
-<div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm" data-close-modal>
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" data-close-modal>
   <div class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl border border-[var(--md3-outline)]/30 bg-[var(--md3-surface)] p-6 shadow-2xl" data-close-modal-panel>
     <div class="flex items-start justify-between gap-3">
       <div class="space-y-1">
         <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--md3-on-surface-variant)]">Montajı Bitir</p>
         <h3 class="text-lg font-bold text-[var(--md3-on-surface)] truncate" data-close-name>Seçili kayıt</h3>
-        <p class="text-sm text-[var(--md3-on-surface-variant)]">Bu montaj kaydını kapatmak için 6 fotoğrafı yükleyin.</p>
+        <p class="text-sm text-[var(--md3-on-surface-variant)]">Fatura ve montaj fotoğraflarını yükleyin.</p>
       </div>
       <button type="button" class="rounded-full p-2 text-[var(--md3-on-surface-variant)] hover:bg-[var(--md3-on-surface)]/5" data-close-cancel>
         <span class="material-symbols-rounded">close</span>
@@ -340,25 +347,10 @@
           Cihaz Faturası
           <input type="file" name="fatura" accept="image/*" required data-invoice-input data-close-file data-label="Cihaz Faturası" data-required="true" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
         </label>
-        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
-          Servis Fişi
-          <input type="file" name="kurulum_fisi" accept="image/*" required data-close-file data-label="Servis Fişi" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
-        </label>
-        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
-          Çalışma Saati
-          <input type="file" name="calisma_saati" accept="image/*" required data-close-file data-label="Çalışma Saati" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
-        </label>
-        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
-          Cihaz Barkod
-          <input type="file" name="cihaz_ark_etiket" accept="image/*" required data-close-file data-label="Cihaz Barkod" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
-        </label>
-        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
-          Cihaz Çalışır Resmi
-          <input type="file" name="images" accept="image/*" required data-close-file data-label="Cihaz Çalışır Resmi" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
-        </label>
-        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">
-          Kutu Resmi
-          <input type="file" name="images" accept="image/*" required data-close-file data-label="Kutu Resmi" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)] sm:col-span-2">
+          Montaj Fotoğrafları
+          <input type="file" name="images" accept="image/*" multiple required data-close-file data-label="Montaj Fotoğrafları" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+          <span class="text-xs text-[var(--md3-on-surface-variant)]">Birden fazla fotoğraf seçebilirsiniz.</span>
         </label>
       </div>
 
@@ -744,7 +736,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Dosya doğrulama
     const missing = closeFileInputs.filter(inp => {
       const required = inp.getAttribute("data-required") !== "false";
-      return required && (!inp.files || inp.files.length === 0);
+      const hasFile = inp.files && inp.files.length > 0;
+      return required && !hasFile;
     });
     if (missing.length) {
       const labels = missing.map(inp => inp.getAttribute("data-label") || "fotoğraf").join(", ");

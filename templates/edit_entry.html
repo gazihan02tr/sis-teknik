@@ -32,6 +32,21 @@
     <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] px-8 py-8 shadow-lg shadow-[var(--md3-primary)]/10">
         <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)] mb-4">Kayıt Bilgilerini Güncelle</h1>
 
+        {% if previous_repairs %}
+        <div class="mb-6 flex items-center gap-3 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-orange-800">
+            <span class="material-symbols-rounded text-xl">history</span>
+            <div class="flex flex-wrap items-center gap-2 text-sm">
+                <span class="font-semibold">Bu cihaz daha önce {{ previous_repairs|length }} kez tamire geldi:</span>
+                {% for repair in previous_repairs %}
+                <a href="{{ url_for('edit_entry', entry_id=repair._id) }}" target="_blank" class="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-xs font-medium text-orange-700 shadow-sm ring-1 ring-orange-200 hover:bg-orange-100 transition" title="{{ repair.created_at.strftime('%d.%m.%Y') }}">
+                    #{{ repair._id|string|truncate(6, True, '') }}
+                    <span class="material-symbols-rounded text-[10px]">open_in_new</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
         <form method="post" enctype="multipart/form-data" class="space-y-5">
             <div class="grid gap-4 sm:grid-cols-2">
                 <label class="flex flex-col gap-1 text-sm text-[var(--md3-on-surface)]">

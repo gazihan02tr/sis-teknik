@@ -1,0 +1,76 @@
+{% extends "inc/base.html" %}
+{% block title %}Malzeme Eskisi{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-8">
+    <h1 class="mb-6 text-2xl font-semibold text-[var(--md3-on-surface)]">Malzeme Eskisi</h1>
+    
+    <form method="get" class="mb-8 flex flex-wrap items-end gap-4 rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] p-6 shadow-sm">
+        <div class="flex flex-col gap-1">
+            <label for="start_date" class="text-sm font-medium text-[var(--md3-on-surface-variant)]">Başlangıç Tarihi</label>
+            <input type="date" id="start_date" name="start_date" value="{{ start_date }}" class="rounded-xl border border-[var(--md3-outline)] bg-[var(--md3-surface-container-low)] px-4 py-2 text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-1">
+            <label for="end_date" class="text-sm font-medium text-[var(--md3-on-surface-variant)]">Bitiş Tarihi</label>
+            <input type="date" id="end_date" name="end_date" value="{{ end_date }}" class="rounded-xl border border-[var(--md3-outline)] bg-[var(--md3-surface-container-low)] px-4 py-2 text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-1">
+            <label for="q" class="text-sm font-medium text-[var(--md3-on-surface-variant)]">Ara</label>
+            <input type="text" id="q" name="q" value="{{ request.args.get('q', '') }}" placeholder="İsim, Tel, Fiş No..." class="w-48 rounded-xl border border-[var(--md3-outline)] bg-[var(--md3-surface-container-low)] px-4 py-2 text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </div>
+        <button type="submit" class="rounded-full bg-[var(--md3-primary)] px-6 py-2 font-medium text-[var(--md3-on-primary)] shadow-md transition hover:bg-[var(--md3-primary)]/90 hover:shadow-lg">
+            Listele
+        </button>
+    </form>
+
+    {% if entries %}
+    <div class="overflow-hidden rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] shadow-md">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-[var(--md3-surface-container)] text-xs uppercase text-[var(--md3-on-surface-variant)]">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Tarih</th>
+                        <th class="px-6 py-4 font-semibold">Müşteri</th>
+                        <th class="px-6 py-4 font-semibold">Cihaz</th>
+                        <th class="px-6 py-4 font-semibold">Tamir Fiş No</th>
+                        <th class="px-6 py-4 font-semibold text-center">
+                            <span class="material-symbols-rounded text-lg">print</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--md3-outline)]/20">
+                    {% for entry in entries %}
+                    <tr class="hover:bg-[var(--md3-surface-container-low)]">
+                        <td class="whitespace-nowrap px-6 py-4 text-[var(--md3-on-surface-variant)]">
+                            {{ entry.created_at.strftime('%d.%m.%Y') if entry.created_at else '-' }}
+                        </td>
+                        <td class="px-6 py-4 font-medium text-[var(--md3-on-surface)]">
+                            <span title="{{ entry.full_name }}">{{ (entry.full_name or '-')|truncate(13, true, '..') }}</span>
+                            <div class="text-xs text-[var(--md3-on-surface-variant)]">{{ entry.phone or '-' }}</div>
+                        </td>
+                        <td class="px-6 py-4 text-[var(--md3-on-surface)]">
+                            <span title="{{ entry.brand_model }}">{{ (entry.brand_model or '-')|truncate(13, true, '..') }}</span>
+                        </td>
+                        <td class="px-6 py-4 text-[var(--md3-on-surface-variant)]">
+                            <span title="{{ entry.repair_ticket_no }}">{{ (entry.repair_ticket_no or '-')|truncate(13, true, '..') }}</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <a href="{{ url_for('malzeme_eskisi_yazdir', entry_id=entry._id) }}" class="inline-flex items-center justify-center rounded-full bg-[var(--md3-secondary-container)] p-2 text-[var(--md3-on-secondary-container)] transition hover:bg-[var(--md3-primary)] hover:text-[var(--md3-on-primary)]" title="Etiket Yazdır">
+                                <span class="material-symbols-rounded text-base">print</span>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="mt-4 text-right text-sm text-[var(--md3-on-surface-variant)]">
+        Toplam {{ entries|length }} kayıt bulundu.
+    </div>
+    {% elif request.args.get('start_date') %}
+    <div class="rounded-3xl border border-dashed border-[var(--md3-outline)]/40 p-8 text-center text-[var(--md3-on-surface-variant)]">
+        Seçilen tarih aralığında kayıt bulunamadı.
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

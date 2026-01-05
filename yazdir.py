@@ -106,7 +106,7 @@ def barkod_bas(veri):
     <body>
         <div class="container">
             <div class="header">
-                <img src="https://i.hizliresim.com/mmbx8ym.png" class="logo">
+                <img src="https://i.hizliresim.com/mmbx8ym.png" class="logo" loading="lazy">
                 <div class="header-date">{veri['tarih']}</div>
             </div>
             <div class="musteri-adi">{veri['ad'].upper()}</div>
@@ -120,32 +120,37 @@ def barkod_bas(veri):
     </html>
     """
 
-    try:
-        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
-            tmp_path = tmp.name
+    def _print_task():
+        try:
+            with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+                tmp_path = tmp.name
 
-        # PDF oluşturma
-        HTML(string=html_content).write_pdf(tmp_path)
+            # PDF oluşturma
+            HTML(string=html_content).write_pdf(tmp_path)
 
-        # ARGOX İÇİN TEK SAYFAYA ZORLAYAN KOMUTLAR
-        subprocess.run([
-            LP_COMMAND, 
-            "-d", PRINTER_NAME, 
-            "-o", "media=Custom.58x40mm", 
-            "-o", "page-ranges=1",     # Sadece ilk sayfayı bas (Boş fişi engeller)
-            "-o", "page-bottom=0",
-            "-o", "page-top=0",
-            "-o", "fit-to-page",        # İçeriği kağıda uydur
-            tmp_path
-        ], check=True)
-        
-        print(f"Tek fiş (6pt İsim) basıldı: {veri['ad']}")
-        
-        if os.path.exists(tmp_path):
-            os.remove(tmp_path)
+            # ARGOX İÇİN TEK SAYFAYA ZORLAYAN KOMUTLAR
+            subprocess.run([
+                LP_COMMAND, 
+                "-d", PRINTER_NAME, 
+                "-o", "media=Custom.58x40mm", 
+                "-o", "page-ranges=1",     # Sadece ilk sayfayı bas (Boş fişi engeller)
+                "-o", "page-bottom=0",
+                "-o", "page-top=0",
+                "-o", "fit-to-page",        # İçeriği kağıda uydur
+                tmp_path
+            ], check=True)
             
-    except Exception as e:
-        print(f"Hata oluştu: {e}")
+            print(f"Tek fiş (6pt İsim) basıldı: {veri['ad']}")
+            
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+                
+        except Exception as e:
+            print(f"Hata oluştu: {e}")
+
+    # Arka planda çalıştır (Non-blocking)
+    import threading
+    threading.Thread(target=_print_task).start()
 
 # --- TEST ---
 if __name__ == "__main__":

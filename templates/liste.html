@@ -100,7 +100,7 @@
                                     <span class="material-symbols-rounded text-base" aria-hidden="true">print</span>
                                 </button>
                             </form>
-                                                        {% if current_user_level == 1 %}
+                                                        {% if current_user_level == 1 or current_user_level == 3 %}
                                                         <form method="post" action="{{ url_for('delete_entry', entry_id=entry._id) }}" onsubmit="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
                                 <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md3-error)]/60 text-[var(--md3-on-error-container)] transition hover:bg-[var(--md3-error-container)]" title="Sil">
                                     <span class="material-symbols-rounded text-base" aria-hidden="true">delete</span>

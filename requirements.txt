@@ -7,3 +7,6 @@ cryptography
 requests
 urllib3<2
 Flask-Caching
+redis
+Flask-Session
+Flask-Minify

@@ -1,0 +1,19 @@
+options {
+    directory "/var/cache/bind";
+
+    // Google DNS forwarders
+    forwarders {
+        8.8.8.8;
+        8.8.4.4;
+    };
+
+    dnssec-validation auto;
+
+    listen-on-v6 { any; };
+    
+    // Allow queries from anywhere (since this is a public NS)
+    allow-query { any; };
+    
+    // Disable recursion to prevent amplification attacks
+    recursion no;
+};

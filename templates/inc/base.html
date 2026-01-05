@@ -4,15 +4,7 @@
     {% block head %}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/favicon.png') }}" />
-    <link rel="shortcut icon" href="{{ url_for('static', filename='icons/favicon.png') }}" />
-    <link rel="manifest" href="{{ url_for('manifest_json') }}" />
-    <meta name="theme-color" content="#1f1f1f" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/fvs.png') }}" />
-            <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
     <!-- MD3 Color Palette -->
     <style>
@@ -45,6 +37,7 @@
             background-color: var(--md3-background);
             color: var(--md3-on-background);
             transition: background-color 150ms ease, color 150ms ease;
+            padding-bottom: 3rem; /* Footer için boşluk */
         }
         body.theme-blue { --md3-primary: #0288D1; --md3-on-primary: #FFFFFF; --md3-primary-container: #B3E5FC; --md3-on-primary-container: #002F47; --md3-secondary: #4DD0E1; --md3-on-secondary: #00363A; --md3-secondary-container: #E0F7FA; --md3-on-secondary-container: #002024; --md3-tertiary: #00ACC1; --md3-on-tertiary: #FFFFFF; --md3-tertiary-container: #C5F5FF; --md3-on-tertiary-container: #002F35; --md3-error: #BA1A1A; --md3-on-error: #FFFFFF; --md3-error-container: #FFDAD6; --md3-on-error-container: #410002; --md3-background: #F1FAFE; --md3-on-background: #1C1B1F; --md3-surface: #FFFFFF; --md3-on-surface: #1C1B1F; --md3-on-surface-variant: #445963; --md3-outline: #8EA1AD; }
         body.theme-blue.dark { --md3-primary: #4FC3F7; --md3-on-primary: #00344E; --md3-primary-container: #0277BD; --md3-on-primary-container: #E1F5FE; --md3-secondary: #80DEEA; --md3-on-secondary: #00363A; --md3-secondary-container: #005F65; --md3-on-secondary-container: #C2FBFF; --md3-tertiary: #4DD7E8; --md3-on-tertiary: #00363C; --md3-tertiary-container: #00616A; --md3-on-tertiary-container: #C5F5FF; --md3-error: #F2B8B5; --md3-on-error: #601410; --md3-error-container: #8C1D18; --md3-on-error-container: #F9DEDC; --md3-background: #0D1419; --md3-on-background: #D9EFFF; --md3-surface: #0D1419; --md3-on-surface: #E0F7FA; --md3-on-surface-variant: #A7C2CF; --md3-outline: #4E6A78; }
@@ -159,14 +152,83 @@
         });
     </script>
     {% endif %}
+
+<!-- System Status Footer (Terminal Style) -->
+<div id="system-status-bar" class="fixed bottom-0 left-0 w-full bg-black/95 text-green-500 font-mono text-[10px] py-1 px-3 z-[9999] flex items-center justify-between border-t border-green-900/30 shadow-lg backdrop-blur-sm opacity-90 hover:opacity-100 transition-opacity">
+    <div class="flex items-center gap-4">
+        <!-- CPU -->
+        <div class="flex items-center gap-2">
+            <span class="text-green-700 font-bold">></span>
+            <span class="text-green-700">CPU:</span>
+            <span id="cpu-bar" class="text-green-500 font-bold tracking-tighter"></span>
+            <span id="cpu-text" class="text-green-400 w-8 text-right">0%</span>
+        </div>
+        
+        <!-- RAM -->
+        <div class="flex items-center gap-2">
+            <span class="text-green-700">RAM:</span>
+            <span id="ram-bar" class="text-green-500 font-bold tracking-tighter"></span>
+            <span id="ram-text" class="text-green-400 w-8 text-right">0%</span>
+        </div>
+
+        <!-- LOAD -->
+        <div class="hidden md:flex items-center gap-2">
+            <span class="text-green-700">LOAD:</span>
+            <span id="load-text" class="text-green-400">0.00</span>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <span id="status-indicator" class="w-1.5 h-1.5 bg-green-500 rounded-none animate-pulse"></span>
+        <span id="system-health" class="uppercase tracking-wider text-green-500">SİSTEM AKTİF</span>
+    </div>
+</div>
+
 <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker
-                .register('{{ url_for('static', filename='sw.js') }}')
-                .catch(err => console.info('PWA service worker failed', err));
-        });
+    function generateBar(percent) {
+        const totalChars = 10;
+        const filledChars = Math.round((percent / 100) * totalChars);
+        const emptyChars = totalChars - filledChars;
+        return '[' + '|'.repeat(filledChars) + '.'.repeat(emptyChars) + ']';
     }
+
+    function updateSystemStatus() {
+        fetch('/api/system-status')
+            .then(response => response.json())
+            .then(data => {
+                // Update Text
+                document.getElementById('cpu-text').innerText = Math.round(data.cpu) + '%';
+                document.getElementById('ram-text').innerText = Math.round(data.memory) + '%';
+                document.getElementById('load-text').innerText = data.load_avg;
+
+                // Update Bars (Text Based)
+                document.getElementById('cpu-bar').innerText = generateBar(data.cpu);
+                document.getElementById('ram-bar').innerText = generateBar(data.memory);
+
+                // Health Logic
+                const healthText = document.getElementById('system-health');
+                const statusDot = document.getElementById('status-indicator');
+                
+                if(data.cpu > 90 || data.memory > 90) {
+                    healthText.innerText = 'SİSTEM KRİTİK';
+                    healthText.className = 'uppercase tracking-wider text-red-500 font-bold blink';
+                    statusDot.className = 'w-1.5 h-1.5 bg-red-500 rounded-none animate-ping';
+                } else if(data.cpu > 70 || data.memory > 80) {
+                    healthText.innerText = 'SİSTEM YÜKSEK';
+                    healthText.className = 'uppercase tracking-wider text-yellow-500 font-bold';
+                    statusDot.className = 'w-1.5 h-1.5 bg-yellow-500 rounded-none animate-pulse';
+                } else {
+                    healthText.innerText = 'SİSTEM AKTİF';
+                    healthText.className = 'uppercase tracking-wider text-green-500';
+                    statusDot.className = 'w-1.5 h-1.5 bg-green-500 rounded-none animate-pulse';
+                }
+            })
+            .catch(err => console.log('Status fetch error', err));
+    }
+
+    // Update every 2 seconds
+    setInterval(updateSystemStatus, 2000);
+    updateSystemStatus(); // Initial call
 </script>
 
 </body>
