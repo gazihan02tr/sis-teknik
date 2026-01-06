@@ -26586,3 +26586,693 @@ jinja2.exceptions.TemplateSyntaxError: Encountered unknown tag 'endblock'. You p
 [2026-01-05 16:09:36 +0300] [25646] [INFO] Booting worker with pid: 25646
 [2026-01-05 16:09:36 +0300] [25647] [INFO] Booting worker with pid: 25647
 [2026-01-05 16:09:37 +0300] [25648] [INFO] Booting worker with pid: 25648
+[2026-01-05 16:48:31 +0300] [25631] [INFO] Handling signal: term
+[2026-01-05 16:48:31 +0300] [25645] [INFO] Worker exiting (pid: 25645)
+[2026-01-05 16:48:31 +0300] [25646] [INFO] Worker exiting (pid: 25646)
+[2026-01-05 16:48:31 +0300] [25647] [INFO] Worker exiting (pid: 25647)
+[2026-01-05 16:48:32 +0300] [25648] [INFO] Worker exiting (pid: 25648)
+[2026-01-05 16:48:32 +0300] [25643] [INFO] Worker exiting (pid: 25643)
+[2026-01-05 16:48:32 +0300] [25631] [INFO] Shutting down: Master
+[2026-01-05 16:48:32 +0300] [36049] [INFO] Starting gunicorn 23.0.0
+[2026-01-05 16:48:32 +0300] [36049] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (36049)
+[2026-01-05 16:48:32 +0300] [36049] [INFO] Using worker: gthread
+[2026-01-05 16:48:32 +0300] [36051] [INFO] Booting worker with pid: 36051
+[2026-01-05 16:48:32 +0300] [36053] [INFO] Booting worker with pid: 36053
+[2026-01-05 16:48:32 +0300] [36054] [INFO] Booting worker with pid: 36054
+[2026-01-05 16:48:32 +0300] [36055] [INFO] Booting worker with pid: 36055
+[2026-01-05 16:48:32 +0300] [36056] [INFO] Booting worker with pid: 36056
+[2026-01-05 17:16:33 +0300] [36049] [INFO] Handling signal: term
+[2026-01-05 17:16:34 +0300] [36056] [INFO] Worker exiting (pid: 36056)
+[2026-01-05 17:16:34 +0300] [36055] [INFO] Worker exiting (pid: 36055)
+[2026-01-05 17:16:34 +0300] [36051] [INFO] Worker exiting (pid: 36051)
+[2026-01-05 17:16:34 +0300] [36053] [INFO] Worker exiting (pid: 36053)
+[2026-01-05 17:16:34 +0300] [36054] [INFO] Worker exiting (pid: 36054)
+[2026-01-05 17:16:34 +0300] [36049] [INFO] Shutting down: Master
+[2026-01-05 17:16:34 +0300] [39256] [INFO] Starting gunicorn 23.0.0
+[2026-01-05 17:16:34 +0300] [39256] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (39256)
+[2026-01-05 17:16:34 +0300] [39256] [INFO] Using worker: gthread
+[2026-01-05 17:16:34 +0300] [39257] [INFO] Booting worker with pid: 39257
+[2026-01-05 17:16:34 +0300] [39259] [INFO] Booting worker with pid: 39259
+[2026-01-05 17:16:34 +0300] [39260] [INFO] Booting worker with pid: 39260
+[2026-01-05 17:16:35 +0300] [39261] [INFO] Booting worker with pid: 39261
+[2026-01-05 17:16:35 +0300] [39262] [INFO] Booting worker with pid: 39262
+[2026-01-06 11:03:31,801] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2989, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:03:51,533] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2989, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:06:18 +0300] [39256] [INFO] Handling signal: term
+[2026-01-06 11:06:19 +0300] [39257] [INFO] Worker exiting (pid: 39257)
+[2026-01-06 11:06:19 +0300] [39261] [INFO] Worker exiting (pid: 39261)
+[2026-01-06 11:06:19 +0300] [39262] [INFO] Worker exiting (pid: 39262)
+[2026-01-06 11:06:19 +0300] [39259] [INFO] Worker exiting (pid: 39259)
+[2026-01-06 11:06:19 +0300] [39260] [INFO] Worker exiting (pid: 39260)
+[2026-01-06 11:06:20 +0300] [39256] [INFO] Shutting down: Master
+[2026-01-06 11:06:20 +0300] [118842] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:06:20 +0300] [118842] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (118842)
+[2026-01-06 11:06:20 +0300] [118842] [INFO] Using worker: gthread
+[2026-01-06 11:06:20 +0300] [118843] [INFO] Booting worker with pid: 118843
+[2026-01-06 11:06:20 +0300] [118845] [INFO] Booting worker with pid: 118845
+[2026-01-06 11:06:20 +0300] [118846] [INFO] Booting worker with pid: 118846
+[2026-01-06 11:06:20 +0300] [118854] [INFO] Booting worker with pid: 118854
+[2026-01-06 11:06:20 +0300] [118855] [INFO] Booting worker with pid: 118855
+[2026-01-06 11:08:51,226] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:09:54 +0300] [118842] [INFO] Handling signal: term
+[2026-01-06 11:09:55 +0300] [118843] [INFO] Worker exiting (pid: 118843)
+[2026-01-06 11:09:55 +0300] [118854] [INFO] Worker exiting (pid: 118854)
+[2026-01-06 11:09:55 +0300] [118846] [INFO] Worker exiting (pid: 118846)
+[2026-01-06 11:09:55 +0300] [118855] [INFO] Worker exiting (pid: 118855)
+[2026-01-06 11:09:55 +0300] [118845] [INFO] Worker exiting (pid: 118845)
+[2026-01-06 11:09:56 +0300] [118842] [INFO] Shutting down: Master
+[2026-01-06 11:09:56 +0300] [120081] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:09:56 +0300] [120081] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (120081)
+[2026-01-06 11:09:56 +0300] [120081] [INFO] Using worker: gthread
+[2026-01-06 11:09:56 +0300] [120082] [INFO] Booting worker with pid: 120082
+[2026-01-06 11:09:56 +0300] [120084] [INFO] Booting worker with pid: 120084
+[2026-01-06 11:09:56 +0300] [120085] [INFO] Booting worker with pid: 120085
+[2026-01-06 11:09:56 +0300] [120086] [INFO] Booting worker with pid: 120086
+[2026-01-06 11:09:56 +0300] [120087] [INFO] Booting worker with pid: 120087
+[2026-01-06 11:11:14,268] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:11:34 +0300] [120081] [INFO] Handling signal: term
+[2026-01-06 11:11:35 +0300] [120086] [INFO] Worker exiting (pid: 120086)
+[2026-01-06 11:11:35 +0300] [120087] [INFO] Worker exiting (pid: 120087)
+[2026-01-06 11:11:35 +0300] [120085] [INFO] Worker exiting (pid: 120085)
+[2026-01-06 11:11:35 +0300] [120084] [INFO] Worker exiting (pid: 120084)
+[2026-01-06 11:11:35 +0300] [120082] [INFO] Worker exiting (pid: 120082)
+[2026-01-06 11:11:36 +0300] [120081] [INFO] Shutting down: Master
+[2026-01-06 11:11:36 +0300] [120866] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:11:36 +0300] [120866] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (120866)
+[2026-01-06 11:11:36 +0300] [120866] [INFO] Using worker: gthread
+[2026-01-06 11:11:36 +0300] [120867] [INFO] Booting worker with pid: 120867
+[2026-01-06 11:11:36 +0300] [120869] [INFO] Booting worker with pid: 120869
+[2026-01-06 11:11:36 +0300] [120870] [INFO] Booting worker with pid: 120870
+[2026-01-06 11:11:36 +0300] [120871] [INFO] Booting worker with pid: 120871
+[2026-01-06 11:11:36 +0300] [120872] [INFO] Booting worker with pid: 120872
+[2026-01-06 11:11:40,854] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:13:21,948] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:13:41,428] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:14:03,715] ERROR in app: Exception on /liste/694cff17257d1ef84b7c06ab/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:14:29,410] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:16:56 +0300] [120866] [INFO] Handling signal: term
+[2026-01-06 11:16:56 +0300] [120867] [INFO] Worker exiting (pid: 120867)
+[2026-01-06 11:16:57 +0300] [120871] [INFO] Worker exiting (pid: 120871)
+[2026-01-06 11:16:57 +0300] [120872] [INFO] Worker exiting (pid: 120872)
+[2026-01-06 11:16:57 +0300] [120869] [INFO] Worker exiting (pid: 120869)
+[2026-01-06 11:16:57 +0300] [120870] [INFO] Worker exiting (pid: 120870)
+[2026-01-06 11:16:57 +0300] [120866] [INFO] Shutting down: Master
+[2026-01-06 11:16:57 +0300] [121872] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:16:57 +0300] [121872] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (121872)
+[2026-01-06 11:16:57 +0300] [121872] [INFO] Using worker: gthread
+[2026-01-06 11:16:57 +0300] [121874] [INFO] Booting worker with pid: 121874
+[2026-01-06 11:16:57 +0300] [121876] [INFO] Booting worker with pid: 121876
+[2026-01-06 11:16:57 +0300] [121877] [INFO] Booting worker with pid: 121877
+[2026-01-06 11:16:57 +0300] [121878] [INFO] Booting worker with pid: 121878
+[2026-01-06 11:16:57 +0300] [121879] [INFO] Booting worker with pid: 121879
+[2026-01-06 11:16:59,103] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:16:59,667] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:16:59,870] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:00,051] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:00,243] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:00,428] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:00,617] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:00,799] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:00,997] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:13,901] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:17:18,399] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1111, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 2996, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:18:59 +0300] [121872] [INFO] Handling signal: term
+[2026-01-06 11:18:59 +0300] [121876] [INFO] Worker exiting (pid: 121876)
+[2026-01-06 11:18:59 +0300] [121877] [INFO] Worker exiting (pid: 121877)
+[2026-01-06 11:18:59 +0300] [121878] [INFO] Worker exiting (pid: 121878)
+[2026-01-06 11:18:59 +0300] [121879] [INFO] Worker exiting (pid: 121879)
+[2026-01-06 11:19:00 +0300] [121874] [INFO] Worker exiting (pid: 121874)
+[2026-01-06 11:19:00 +0300] [121872] [INFO] Shutting down: Master
+[2026-01-06 11:19:00 +0300] [122528] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:19:00 +0300] [122528] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (122528)
+[2026-01-06 11:19:00 +0300] [122528] [INFO] Using worker: gthread
+[2026-01-06 11:19:00 +0300] [122532] [INFO] Booting worker with pid: 122532
+[2026-01-06 11:19:00 +0300] [122535] [INFO] Booting worker with pid: 122535
+[2026-01-06 11:19:00 +0300] [122536] [INFO] Booting worker with pid: 122536
+[2026-01-06 11:19:01 +0300] [122537] [INFO] Booting worker with pid: 122537
+[2026-01-06 11:19:01 +0300] [122538] [INFO] Booting worker with pid: 122538
+[2026-01-06 11:19:02,928] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1129, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 3014, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:19:03,404] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1129, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 3014, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:19:03,599] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1129, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 3014, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:19:03,749] ERROR in app: Exception on /liste/695921bd801c73c97f266372/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1129, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 3014, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:20:37 +0300] [122528] [INFO] Handling signal: term
+[2026-01-06 11:20:37 +0300] [122535] [INFO] Worker exiting (pid: 122535)
+[2026-01-06 11:20:37 +0300] [122537] [INFO] Worker exiting (pid: 122537)
+[2026-01-06 11:20:37 +0300] [122536] [INFO] Worker exiting (pid: 122536)
+[2026-01-06 11:20:37 +0300] [122538] [INFO] Worker exiting (pid: 122538)
+[2026-01-06 11:20:37 +0300] [122532] [INFO] Worker exiting (pid: 122532)
+[2026-01-06 11:20:38 +0300] [122528] [INFO] Shutting down: Master
+[2026-01-06 11:20:38 +0300] [123199] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:20:38 +0300] [123199] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (123199)
+[2026-01-06 11:20:38 +0300] [123199] [INFO] Using worker: gthread
+[2026-01-06 11:20:38 +0300] [123200] [INFO] Booting worker with pid: 123200
+[2026-01-06 11:20:38 +0300] [123202] [INFO] Booting worker with pid: 123202
+[2026-01-06 11:20:38 +0300] [123203] [INFO] Booting worker with pid: 123203
+[2026-01-06 11:20:38 +0300] [123204] [INFO] Booting worker with pid: 123204
+[2026-01-06 11:20:38 +0300] [123205] [INFO] Booting worker with pid: 123205
+[2026-01-06 11:20:56,472] ERROR in app: Exception on /liste/694681b50976f0fe882cd43e/edit [GET]
+Traceback (most recent call last):
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/venv/lib64/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 1129, in wrapper
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/sisteknik/app.py", line 3014, in edit_entry
+    if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+           ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
+[2026-01-06 11:24:03 +0300] [123199] [INFO] Handling signal: term
+[2026-01-06 11:24:04 +0300] [123200] [INFO] Worker exiting (pid: 123200)
+[2026-01-06 11:24:04 +0300] [123202] [INFO] Worker exiting (pid: 123202)
+[2026-01-06 11:24:04 +0300] [123203] [INFO] Worker exiting (pid: 123203)
+[2026-01-06 11:24:04 +0300] [123205] [INFO] Worker exiting (pid: 123205)
+[2026-01-06 11:24:04 +0300] [123204] [INFO] Worker exiting (pid: 123204)
+[2026-01-06 11:24:05 +0300] [123199] [INFO] Shutting down: Master
+[2026-01-06 11:24:05 +0300] [124034] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:24:05 +0300] [124034] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (124034)
+[2026-01-06 11:24:05 +0300] [124034] [INFO] Using worker: gthread
+[2026-01-06 11:24:05 +0300] [124036] [INFO] Booting worker with pid: 124036
+[2026-01-06 11:24:05 +0300] [124038] [INFO] Booting worker with pid: 124038
+[2026-01-06 11:24:05 +0300] [124039] [INFO] Booting worker with pid: 124039
+[2026-01-06 11:24:05 +0300] [124040] [INFO] Booting worker with pid: 124040
+[2026-01-06 11:24:05 +0300] [124041] [INFO] Booting worker with pid: 124041
+[2026-01-06 11:24:58 +0300] [124034] [INFO] Handling signal: term
+[2026-01-06 11:24:59 +0300] [124040] [INFO] Worker exiting (pid: 124040)
+[2026-01-06 11:24:59 +0300] [124039] [INFO] Worker exiting (pid: 124039)
+[2026-01-06 11:24:59 +0300] [124041] [INFO] Worker exiting (pid: 124041)
+[2026-01-06 11:24:59 +0300] [124038] [INFO] Worker exiting (pid: 124038)
+[2026-01-06 11:24:59 +0300] [124036] [INFO] Worker exiting (pid: 124036)
+[2026-01-06 11:24:59 +0300] [124034] [INFO] Shutting down: Master
+[2026-01-06 11:25:00 +0300] [124502] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:25:00 +0300] [124502] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (124502)
+[2026-01-06 11:25:00 +0300] [124502] [INFO] Using worker: gthread
+[2026-01-06 11:25:00 +0300] [124509] [INFO] Booting worker with pid: 124509
+[2026-01-06 11:25:00 +0300] [124511] [INFO] Booting worker with pid: 124511
+[2026-01-06 11:25:00 +0300] [124512] [INFO] Booting worker with pid: 124512
+[2026-01-06 11:25:00 +0300] [124513] [INFO] Booting worker with pid: 124513
+[2026-01-06 11:25:00 +0300] [124514] [INFO] Booting worker with pid: 124514
+[2026-01-06 11:26:28 +0300] [124502] [INFO] Handling signal: term
+[2026-01-06 11:26:28 +0300] [124512] [INFO] Worker exiting (pid: 124512)
+[2026-01-06 11:26:28 +0300] [124513] [INFO] Worker exiting (pid: 124513)
+[2026-01-06 11:26:28 +0300] [124509] [INFO] Worker exiting (pid: 124509)
+[2026-01-06 11:26:28 +0300] [124511] [INFO] Worker exiting (pid: 124511)
+[2026-01-06 11:26:28 +0300] [124514] [INFO] Worker exiting (pid: 124514)
+[2026-01-06 11:26:29 +0300] [124502] [INFO] Shutting down: Master
+[2026-01-06 11:26:29 +0300] [125047] [INFO] Starting gunicorn 23.0.0
+[2026-01-06 11:26:29 +0300] [125047] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (125047)
+[2026-01-06 11:26:29 +0300] [125047] [INFO] Using worker: gthread
+[2026-01-06 11:26:29 +0300] [125049] [INFO] Booting worker with pid: 125049
+[2026-01-06 11:26:29 +0300] [125051] [INFO] Booting worker with pid: 125051
+[2026-01-06 11:26:29 +0300] [125052] [INFO] Booting worker with pid: 125052
+[2026-01-06 11:26:29 +0300] [125053] [INFO] Booting worker with pid: 125053
+[2026-01-06 11:26:29 +0300] [125054] [INFO] Booting worker with pid: 125054

@@ -908,12 +908,24 @@
     askiModal?.addEventListener("click", (event) => {
       if (event.target === askiModal) closeAskiModal();
     });
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+      }
+    });
+
     askiForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!askiSize || !askiQty) return;
       const qty = parseInt(askiQty.value || "0", 10);
       if (!qty || qty <= 0) {
-        Swal.fire({icon: "warning", title: "Adet girin", text: "Adet en az 1 olmalı", confirmButtonText: "Tamam"});
+        Toast.fire({icon: "warning", title: "Adet girin", text: "Adet en az 1 olmalı"});
         return;
       }
       const formData = new FormData();
@@ -929,7 +941,7 @@
         askiQty.value = "1";
         fetchAski();
       } catch (err) {
-        Swal.fire({icon: "error", title: "Kaydedilemedi", text: "Lütfen tekrar deneyin.", confirmButtonText: "Tamam"});
+        Toast.fire({icon: "error", title: "Kaydedilemedi", text: "Lütfen tekrar deneyin."});
       }
     });
     askiClearBtn?.addEventListener("click", async () => {
@@ -951,7 +963,7 @@
         if (!response.ok) throw new Error("Silinemedi");
         fetchAski();
       } catch (err) {
-        Swal.fire({icon: "error", title: "Silinemedi", text: "Lütfen tekrar deneyin.", confirmButtonText: "Tamam"});
+        Toast.fire({icon: "error", title: "Silinemedi", text: "Lütfen tekrar deneyin."});
       }
     });
   });

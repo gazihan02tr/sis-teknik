@@ -6,18 +6,23 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        Swal.fire({
-          icon: "success",
-          title: "Kayıt güncellendi",
-          timer: 1500,
+        const Toast = Swal.mixin({
+          toast: true,
+          position: 'top-end',
           showConfirmButton: false,
-          background: getComputedStyle(document.documentElement).getPropertyValue('--md3-surface').trim() || '#fff',
-          color: getComputedStyle(document.documentElement).getPropertyValue('--md3-on-surface').trim() || '#111',
-          iconColor: getComputedStyle(document.documentElement).getPropertyValue('--md3-primary').trim() || '#0288D1',
-          customClass: {
-            popup: 'rounded-3xl border border-[var(--md3-outline)]/40 shadow-lg shadow-[var(--md3-primary)]/10 px-6 py-5'
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
           }
         });
+
+        Toast.fire({
+          icon: "success",
+          title: "Kayıt güncellendi"
+        });
+
         const url = new URL(window.location.href);
         url.searchParams.delete("updated");
         window.history.replaceState({}, document.title, url.pathname + url.search);

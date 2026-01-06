@@ -518,6 +518,8 @@ def encrypt_value(value: Optional[str]):
 def decrypt_value(value: Optional[str]):
     if value in (None, ""):
         return value
+    if not isinstance(value, str):
+        return str(value)
     try:
         return fernet.decrypt(value.encode()).decode()
     except InvalidToken:
@@ -687,9 +689,25 @@ def import_copy_asset(filename: str) -> Optional[str]:
 def calculate_business_days(start_date: Optional[datetime], end_date: Optional[datetime] = None) -> Optional[int]:
     if not start_date:
         return None
+    
+    if hasattr(start_date, "date"):
+        start = start_date.date()
+    # Handle string cases just in case
+    elif isinstance(start_date, str):
+        try:
+            # Attempt to parse common formats
+            try:
+                dt = datetime.fromisoformat(start_date)
+            except ValueError:
+                dt = datetime.strptime(start_date, "%Y-%m-%d %H:%M:%S")
+            start = dt.date()
+        except (ValueError, TypeError):
+            return None
+    else:
+        return None
+
     if end_date is None:
         end_date = get_local_now()
-    start = start_date.date()
     end = end_date.date()
     if start > end:
         start, end = end, start
@@ -2257,15 +2275,26 @@ def _parse_date_param(raw: str) -> Optional[datetime.date]:
 def aski_aparat_list():
     start_param = (request.args.get("start") or request.args.get("baslangic") or "").strip()
     end_param = (request.args.get("end") or request.args.get("bitis") or request.args.get("tarih") or "").strip()
-    today = get_local_now().date()
-    start_date = _parse_date_param(start_param) or today.replace(day=1)
-    end_date = _parse_date_param(end_param) or today
-    if start_date > end_date:
-        start_date, end_date = end_date, start_date
-    start_dt = datetime.combine(start_date, datetime.min.time())
-    end_dt = datetime.combine(end_date, datetime.max.time()).replace(microsecond=0)
+    
+    query = {}
+    range_info = {"label": "Tüm Zamanlar", "start": None, "end": None}
 
-    query = {"created_at": {"$gte": start_dt, "$lte": end_dt}}
+    if start_param or end_param:
+        today = get_local_now().date()
+        start_date = _parse_date_param(start_param) or today.replace(day=1)
+        end_date = _parse_date_param(end_param) or today
+        if start_date > end_date:
+            start_date, end_date = end_date, start_date
+        start_dt = datetime.combine(start_date, datetime.min.time())
+        end_dt = datetime.combine(end_date, datetime.max.time()).replace(microsecond=0)
+
+        query["created_at"] = {"$gte": start_dt, "$lte": end_dt}
+        range_info = {
+            "start": start_dt.isoformat(),
+            "end": end_dt.isoformat(),
+            "label": f"{start_date.strftime('%d.%m.%Y')} - {end_date.strftime('%d.%m.%Y')}",
+        }
+
     cursor = aski_aparat_collection.find(query).sort("created_at", -1)
 
     counts = {"buyuk": 0, "kucuk": 0}
@@ -2305,11 +2334,7 @@ def aski_aparat_list():
             "counts": counts,
             "total": len(items),
             "items": items,
-            "range": {
-                "start": start_dt.isoformat(),
-                "end": end_dt.isoformat(),
-                "label": f"{start_date.strftime('%d.%m.%Y')} - {end_date.strftime('%d.%m.%Y')}",
-            },
+            "range": range_info,
         }
     )
 
@@ -2972,154 +2997,161 @@ def _names_from_object_ids(id_list):
 @login_required
 def edit_entry(entry_id):
     try:
-        obj_id = ObjectId(entry_id)
-    except Exception:
-        return render_template("edit_entry.html", entry=None, statuses=get_visible_statuses(), audit_logs=[], error="Kayıt bulunamadı."), 404
-
-    entry = entries_collection.find_one({"_id": obj_id})
-    if not entry:
-        return render_template("edit_entry.html", entry=None, statuses=get_visible_statuses(), audit_logs=[], error="Kayıt bulunamadı."), 404
-
-    entry_view = decrypt_entry(entry)
-    if is_technician() and entry_view.get("status") in RESTRICTED_TECHNICIAN_STATUSES:
-        return redirect(url_for("liste"))
-    if is_level_3_user():
-        if entry_view.get("status") not in LEVEL_3_ALLOWED_STATUSES:
-            return redirect(url_for("liste"))
-        if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
-            return redirect(url_for("liste"))
-    if is_iron_technician() and not brand_matches_iron_scope(entry_view.get("brand_model")):
-        return redirect(url_for("liste"))
-    message = None
-    error = None
-    audit_logs = list(audit_collection.find({"entry_id": str(obj_id)}).sort("created_at", -1))
-
-    previous_repairs = []
-    if entry_view.get("full_name") and entry_view.get("brand_model"):
-        # Regex ile büyük/küçük harf duyarsız arama yap
-        import re
-        name_pattern = re.escape(entry_view["full_name"])
-        brand_pattern = re.escape(entry_view["brand_model"])
-        
-        potential_matches = entries_collection.find({
-            "full_name": {"$regex": f"^{name_pattern}$", "$options": "i"},
-            "brand_model": {"$regex": f"^{brand_pattern}$", "$options": "i"},
-            "_id": {"$ne": obj_id}
-        }).sort("created_at", -1)
-
-        # Telefonu normalize et (sadece rakamları al)
-        current_phone = re.sub(r'\D', '', entry_view.get("phone", "") or "")
-        
-        for match in potential_matches:
-            decrypted_match = decrypt_entry(match)
-            match_phone = re.sub(r'\D', '', decrypted_match.get("phone", "") or "")
-            
-            # Telefonlar eşleşiyorsa (ve boş değilse) listeye ekle
-            if current_phone and match_phone and current_phone == match_phone:
-                previous_repairs.append(decrypted_match)
-
-    if request.method == "POST":
         try:
-            full_name = to_turkish_upper(request.form.get("full_name", entry_view.get("full_name", "")).strip())
-            phone = request.form.get("phone", entry_view.get("phone", "")).strip()
-            brand_model = to_turkish_upper(request.form.get("brand_model", entry_view.get("brand_model", "")).strip())
-            accessories = to_turkish_upper(request.form.get("accessories", entry_view.get("accessories", "")).strip())
-            customer_issue = to_turkish_upper(request.form.get("customer_issue", entry_view.get("customer_issue", "")).strip())
-            extra_notes = to_turkish_upper(request.form.get("extra_notes", entry_view.get("extra_notes", "")).strip())
-            repair_ticket_no = request.form.get("repair_ticket_no", entry_view.get("repair_ticket_no", "")).strip()
-            status = request.form.get("status", entry_view.get("status", "teknisyene_verildi"))
-            installation_status = request.form.get("installation_status", entry_view.get("installation_status", INSTALLATION_STATUSES[-1]))
-            assigned_technicians_values = request.form.getlist("assigned_technicians")
+            obj_id = ObjectId(entry_id)
+        except Exception:
+            return render_template("edit_entry.html", entry=None, statuses=get_visible_statuses(), audit_logs=[], error="Kayıt bulunamadı."), 404
 
-            now = get_local_now()
-            update_doc = {
-                "full_name": full_name,
-                "phone": encrypt_value(phone),
-                "brand_model": brand_model,
-                "accessories": accessories,
-                "customer_issue": customer_issue,
-                "extra_notes": extra_notes,
-                "repair_ticket_no": repair_ticket_no,
-                "status": status,
-                "installation_status": installation_status,
-                "updated_at": now,
-            }
-            # Persist `rnu` only when it's provided (do not create empty rnu fields).
-            rnu_value = request.form.get("rnu", "").strip()
-            if rnu_value:
-                update_doc["rnu"] = rnu_value
-            status_changed = status != entry_view.get("status")
-            if status_changed:
-                history = entry.get("status_history", [])
-                history.append({"status": status, "changed_at": now})
-                update_doc["status_history"] = history[-50:]
-                update_doc["last_status_change_at"] = now
+        entry = entries_collection.find_one({"_id": obj_id})
+        if not entry:
+            return render_template("edit_entry.html", entry=None, statuses=get_visible_statuses(), audit_logs=[], error="Kayıt bulunamadı."), 404
 
-            file_fields = {
-                "invoice_image": ("invoice_image_path", "invoice_image_mime"),
-                "warranty_image": ("warranty_image_path", None),
-                "production_image": ("production_image_path", None),
-                "fault_image": ("fault_image_path", None),
-            }
-            identifier = full_name or entry_view.get("full_name") or "musteri"
-            change_notes = []
-            field_labels = [
-                ("full_name", "Ad Soyad", full_name),
-                ("phone", "Telefon", phone),
-                ("brand_model", "Marka/Model", brand_model),
-                ("accessories", "Aksesuar", accessories),
-                ("customer_issue", "Müşteri Şikayeti", customer_issue),
-                ("extra_notes", "Teknisyen Notu", extra_notes),
-                ("repair_ticket_no", "Tamir Fişi", repair_ticket_no),
-            ]
-            for field, label, new_value in field_labels:
-                old_value = entry_view.get(field) or ""
-                if (new_value or "") != (old_value or ""):
-                    change_notes.append(f"{label}: {old_value or '-'} → {new_value or '-'}")
+        entry_view = decrypt_entry(entry)
+        if is_technician() and entry_view.get("status") in RESTRICTED_TECHNICIAN_STATUSES:
+            return redirect(url_for("liste"))
+        if is_level_3_user():
+            if entry_view.get("status") not in LEVEL_3_ALLOWED_STATUSES:
+                return redirect(url_for("liste"))
+            if not re.search(LEVEL_3_BRAND_PATTERN, entry_view.get("brand_model") or "", re.IGNORECASE):
+                return redirect(url_for("liste"))
+        if is_iron_technician() and not brand_matches_iron_scope(entry_view.get("brand_model")):
+            return redirect(url_for("liste"))
+        message = None
+        error = None
+        audit_logs = list(audit_collection.find({"entry_id": str(obj_id)}).sort("created_at", -1))
 
-            old_assigned = entry_view.get("assigned_technicians") or []
-            old_ids = [str(_id) for _id in old_assigned if _id]
-            old_names = _names_from_object_ids(old_assigned)
-            new_assigned_objs, new_names = _normalize_assigned_technicians(assigned_technicians_values)
-            new_ids = [str(_id) for _id in new_assigned_objs]
-            if new_ids != old_ids:
-                update_doc["assigned_technicians"] = new_assigned_objs
-                old_label = ", ".join(old_names) if old_names else "-"
-                new_label = ", ".join(new_names) if new_names else "-"
-                change_notes.append(f"Teknisyen: {old_label} → {new_label}")
-            file_field_labels = {
-                "invoice_image": "Fatura",
-                "warranty_image": "Garanti Belgesi",
-                "production_image": "Üretim Etiketi",
-                "fault_image": "Arıza Fotoğrafı",
-            }
-            for form_field, (path_key, mime_key) in file_fields.items():
-                file_obj = request.files.get(form_field)
-                if file_obj and file_obj.filename:
-                    saved_path, saved_mime = save_invoice_file(file_obj, identifier)
-                    update_doc[path_key] = saved_path
-                    if mime_key:
-                        update_doc[mime_key] = saved_mime
-                    label = file_field_labels.get(form_field, form_field.replace("_", " ").title())
-                    change_notes.append(f"{label} güncellendi")
+        previous_repairs = []
+        try:
+            if entry_view.get("full_name") and entry_view.get("brand_model"):
+                # Regex ile büyük/küçük harf duyarsız arama yap
+                name_pattern = re.escape(entry_view["full_name"])
+                brand_pattern = re.escape(entry_view["brand_model"])
+                
+                potential_matches = entries_collection.find({
+                    "full_name": {"$regex": f"^{name_pattern}$", "$options": "i"},
+                    "brand_model": {"$regex": f"^{brand_pattern}$", "$options": "i"},
+                    "_id": {"$ne": obj_id}
+                }).sort("created_at", -1)
 
-            entries_collection.update_one({"_id": obj_id}, {"$set": update_doc})
-            if status_changed:
-                old_status_title = STATUS_TITLE_MAP.get(entry_view.get("status"), entry_view.get("status"))
-                new_status_title = STATUS_TITLE_MAP.get(status, status)
-                change_notes.append(f"Durum: {old_status_title or '-'} → {new_status_title or '-'}")
-            if change_notes:
-                log_audit(entry_id, "entry_updated", "; ".join(change_notes))
-            target = request.form.get("return_target")
-            endpoint_map = {"kurulum": "kurulum_listesi", "admin": "admin_montaj_ekip"}
-            return redirect(url_for(endpoint_map.get(target, "home"), updated="true"))
-        except Exception as exc:
-            error = f"Güncelleme sırasında bir hata oluştu: {exc}"
+                # Telefonu normalize et (sadece rakamları al)
+                current_phone = re.sub(r'\D', '', entry_view.get("phone", "") or "")
+                
+                for match in potential_matches:
+                    decrypted_match = decrypt_entry(match)
+                    match_phone = re.sub(r'\D', '', decrypted_match.get("phone", "") or "")
+                    
+                    # Telefonlar eşleşiyorsa (ve boş değilse) listeye ekle
+                    if current_phone and match_phone and current_phone == match_phone:
+                        previous_repairs.append(decrypted_match)
+        except Exception:
+            # Eski kayıtları getirme sırasında hata oluşursa sessizce geç
+            previous_repairs = []
 
-            return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message, previous_repairs=previous_repairs)
+        if request.method == "POST":
+            try:
+                full_name = to_turkish_upper(request.form.get("full_name", entry_view.get("full_name", "")).strip())
+                phone = request.form.get("phone", entry_view.get("phone", "")).strip()
+                brand_model = to_turkish_upper(request.form.get("brand_model", entry_view.get("brand_model", "")).strip())
+                accessories = to_turkish_upper(request.form.get("accessories", entry_view.get("accessories", "")).strip())
+                customer_issue = to_turkish_upper(request.form.get("customer_issue", entry_view.get("customer_issue", "")).strip())
+                extra_notes = to_turkish_upper(request.form.get("extra_notes", entry_view.get("extra_notes", "")).strip())
+                repair_ticket_no = request.form.get("repair_ticket_no", entry_view.get("repair_ticket_no", "")).strip()
+                status = request.form.get("status", entry_view.get("status", "teknisyene_verildi"))
+                installation_status = request.form.get("installation_status", entry_view.get("installation_status", INSTALLATION_STATUSES[-1]))
+                assigned_technicians_values = request.form.getlist("assigned_technicians")
 
-    audit_logs = list(audit_collection.find({"entry_id": str(obj_id)}).sort("created_at", -1))
-    return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message, previous_repairs=previous_repairs)
+                now = get_local_now()
+                update_doc = {
+                    "full_name": full_name,
+                    "phone": encrypt_value(phone),
+                    "brand_model": brand_model,
+                    "accessories": accessories,
+                    "customer_issue": customer_issue,
+                    "extra_notes": extra_notes,
+                    "repair_ticket_no": repair_ticket_no,
+                    "status": status,
+                    "installation_status": installation_status,
+                    "updated_at": now,
+                }
+                # Persist `rnu` only when it's provided (do not create empty rnu fields).
+                rnu_value = request.form.get("rnu", "").strip()
+                if rnu_value:
+                    update_doc["rnu"] = rnu_value
+                status_changed = status != entry_view.get("status")
+                if status_changed:
+                    history = entry.get("status_history", [])
+                    history.append({"status": status, "changed_at": now})
+                    update_doc["status_history"] = history[-50:]
+                    update_doc["last_status_change_at"] = now
+
+                file_fields = {
+                    "invoice_image": ("invoice_image_path", "invoice_image_mime"),
+                    "warranty_image": ("warranty_image_path", None),
+                    "production_image": ("production_image_path", None),
+                    "fault_image": ("fault_image_path", None),
+                }
+                identifier = full_name or entry_view.get("full_name") or "musteri"
+                change_notes = []
+                field_labels = [
+                    ("full_name", "Ad Soyad", full_name),
+                    ("phone", "Telefon", phone),
+                    ("brand_model", "Marka/Model", brand_model),
+                    ("accessories", "Aksesuar", accessories),
+                    ("customer_issue", "Müşteri Şikayeti", customer_issue),
+                    ("extra_notes", "Teknisyen Notu", extra_notes),
+                    ("repair_ticket_no", "Tamir Fişi", repair_ticket_no),
+                ]
+                for field, label, new_value in field_labels:
+                    old_value = entry_view.get(field) or ""
+                    if (new_value or "") != (old_value or ""):
+                        change_notes.append(f"{label}: {old_value or '-'} → {new_value or '-'}")
+
+                old_assigned = entry_view.get("assigned_technicians") or []
+                old_ids = [str(_id) for _id in old_assigned if _id]
+                old_names = _names_from_object_ids(old_assigned)
+                new_assigned_objs, new_names = _normalize_assigned_technicians(assigned_technicians_values)
+                new_ids = [str(_id) for _id in new_assigned_objs]
+                if new_ids != old_ids:
+                    update_doc["assigned_technicians"] = new_assigned_objs
+                    old_label = ", ".join(old_names) if old_names else "-"
+                    new_label = ", ".join(new_names) if new_names else "-"
+                    change_notes.append(f"Teknisyen: {old_label} → {new_label}")
+                file_field_labels = {
+                    "invoice_image": "Fatura",
+                    "warranty_image": "Garanti Belgesi",
+                    "production_image": "Üretim Etiketi",
+                    "fault_image": "Arıza Fotoğrafı",
+                }
+                for form_field, (path_key, mime_key) in file_fields.items():
+                    file_obj = request.files.get(form_field)
+                    if file_obj and file_obj.filename:
+                        saved_path, saved_mime = save_invoice_file(file_obj, identifier)
+                        update_doc[path_key] = saved_path
+                        if mime_key:
+                            update_doc[mime_key] = saved_mime
+                        label = file_field_labels.get(form_field, form_field.replace("_", " ").title())
+                        change_notes.append(f"{label} güncellendi")
+
+                entries_collection.update_one({"_id": obj_id}, {"$set": update_doc})
+                if status_changed:
+                    old_status_title = STATUS_TITLE_MAP.get(entry_view.get("status"), entry_view.get("status"))
+                    new_status_title = STATUS_TITLE_MAP.get(status, status)
+                    change_notes.append(f"Durum: {old_status_title or '-'} → {new_status_title or '-'}")
+                if change_notes:
+                    log_audit(entry_id, "entry_updated", "; ".join(change_notes))
+                target = request.form.get("return_target")
+                endpoint_map = {"kurulum": "kurulum_listesi", "admin": "admin_montaj_ekip"}
+                return redirect(url_for(endpoint_map.get(target, "home"), updated="true"))
+            except Exception as exc:
+                error = f"Güncelleme sırasında bir hata oluştu: {exc}"
+
+                return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message, previous_repairs=previous_repairs)
+
+        audit_logs = list(audit_collection.find({"entry_id": str(obj_id)}).sort("created_at", -1))
+        return render_template("edit_entry.html", entry=entry_view, statuses=get_visible_statuses(), audit_logs=audit_logs, error=error, message=message, previous_repairs=previous_repairs)
+    except Exception as e:
+        import traceback
+        return f"<h1>Sistem Hatası</h1><p>{e}</p><pre>{traceback.format_exc()}</pre>", 500
 
 
 @app.route('/kurulum/<entry_id>/edit', methods=['POST'])
@@ -3885,10 +3917,19 @@ def system_status_api():
     except:
         mem_percent = 0
 
+    # Temperature
+    try:
+        with open('/sys/class/thermal/thermal_zone0/temp', 'r') as f:
+            temp_str = f.read().strip()
+        temp_c = int(temp_str) / 1000.0
+    except:
+        temp_c = 0
+
     return jsonify({
         "cpu": round(cpu_percent, 1),
         "memory": round(mem_percent, 1),
-        "load_avg": round(load1, 2)
+        "load_avg": round(load1, 2),
+        "temp": round(temp_c, 1)
     })
 
 

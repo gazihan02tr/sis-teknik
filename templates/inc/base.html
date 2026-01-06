@@ -102,134 +102,56 @@
             if (!flashAlerts.length || typeof Swal === "undefined") {
                 return;
             }
-            const nextPopup = function (index) {
-                const [category, payload] = flashAlerts[index];
-                const normalized = {
-                    title: "",
-                    text: "",
-                    icon: category === "success" ? "success" : category === "error" ? "error" : "info",
-                    confirmButtonText: "Tamam",
-                    redirect: "",
-                };
-                if (payload && typeof payload === "object") {
-                    normalized.title = payload.title || normalized.title;
-                    normalized.text = payload.text || payload.message || normalized.text;
-                    if (payload.icon) {
-                        normalized.icon = payload.icon;
-                    }
-                    normalized.confirmButtonText = payload.confirmButtonText || normalized.confirmButtonText;
-                    normalized.redirect = payload.redirect || payload.url || "";
-                    if (payload.timer && Number(payload.timer) > 0) {
-                        normalized.timer = Number(payload.timer);
-                    }
-                } else {
-                    normalized.text = payload || normalized.text;
+
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
                 }
-                const swalConfig = {
-                    title: normalized.title || (category === "success" ? "Başarılı" : "Bilgi"),
-                    text: normalized.text,
-                    icon: normalized.icon,
-                    confirmButtonText: normalized.confirmButtonText,
-                    allowOutsideClick: false,
-                    allowEscapeKey: false,
-                };
-                if (normalized.timer) {
-                    swalConfig.timer = normalized.timer;
-                    swalConfig.timerProgressBar = true;
-                }
-                Swal.fire(swalConfig).then(function () {
-                    if (normalized.redirect) {
-                        window.location.href = normalized.redirect;
-                        return;
+            });
+
+            // Process alerts sequentially
+            let chain = Promise.resolve();
+
+            flashAlerts.forEach(([category, payload]) => {
+                chain = chain.then(() => {
+                    let icon = category === "success" ? "success" : category === "error" ? "error" : "info";
+                    let title = "";
+                    let text = "";
+                    let redirect = "";
+
+                    if (payload && typeof payload === "object") {
+                        title = payload.title || (category === "success" ? "Başarılı" : "Bilgi");
+                        text = payload.text || payload.message || "";
+                        if (payload.icon) icon = payload.icon;
+                        redirect = payload.redirect || payload.url || "";
+                    } else {
+                        // If payload is just a string, use it as title
+                        title = payload;
                     }
-                    const nextIndex = index + 1;
-                    if (nextIndex < flashAlerts.length) {
-                        nextPopup(nextIndex);
-                    }
+
+                    return Toast.fire({
+                        icon: icon,
+                        title: title,
+                        text: text
+                    }).then(() => {
+                        if (redirect) {
+                            window.location.href = redirect;
+                        }
+                    });
                 });
-            };
-            nextPopup(0);
+            });
         });
     </script>
     {% endif %}
 
-<!-- System Status Footer (Terminal Style) -->
-<div id="system-status-bar" class="fixed bottom-0 left-0 w-full bg-black/95 text-green-500 font-mono text-[10px] py-1 px-3 z-[9999] flex items-center justify-between border-t border-green-900/30 shadow-lg backdrop-blur-sm opacity-90 hover:opacity-100 transition-opacity">
-    <div class="flex items-center gap-4">
-        <!-- CPU -->
-        <div class="flex items-center gap-2">
-            <span class="text-green-700 font-bold">></span>
-            <span class="text-green-700">CPU:</span>
-            <span id="cpu-bar" class="text-green-500 font-bold tracking-tighter"></span>
-            <span id="cpu-text" class="text-green-400 w-8 text-right">0%</span>
-        </div>
-        
-        <!-- RAM -->
-        <div class="flex items-center gap-2">
-            <span class="text-green-700">RAM:</span>
-            <span id="ram-bar" class="text-green-500 font-bold tracking-tighter"></span>
-            <span id="ram-text" class="text-green-400 w-8 text-right">0%</span>
-        </div>
-
-        <!-- LOAD -->
-        <div class="hidden md:flex items-center gap-2">
-            <span class="text-green-700">LOAD:</span>
-            <span id="load-text" class="text-green-400">0.00</span>
-        </div>
-    </div>
-
-    <div class="flex items-center gap-2">
-        <span id="status-indicator" class="w-1.5 h-1.5 bg-green-500 rounded-none animate-pulse"></span>
-        <span id="system-health" class="uppercase tracking-wider text-green-500">SİSTEM AKTİF</span>
-    </div>
-</div>
-
-<script>
-    function generateBar(percent) {
-        const totalChars = 10;
-        const filledChars = Math.round((percent / 100) * totalChars);
-        const emptyChars = totalChars - filledChars;
-        return '[' + '|'.repeat(filledChars) + '.'.repeat(emptyChars) + ']';
-    }
-
-    function updateSystemStatus() {
-        fetch('/api/system-status')
-            .then(response => response.json())
-            .then(data => {
-                // Update Text
-                document.getElementById('cpu-text').innerText = Math.round(data.cpu) + '%';
-                document.getElementById('ram-text').innerText = Math.round(data.memory) + '%';
-                document.getElementById('load-text').innerText = data.load_avg;
-
-                // Update Bars (Text Based)
-                document.getElementById('cpu-bar').innerText = generateBar(data.cpu);
-                document.getElementById('ram-bar').innerText = generateBar(data.memory);
-
-                // Health Logic
-                const healthText = document.getElementById('system-health');
-                const statusDot = document.getElementById('status-indicator');
-                
-                if(data.cpu > 90 || data.memory > 90) {
-                    healthText.innerText = 'SİSTEM KRİTİK';
-                    healthText.className = 'uppercase tracking-wider text-red-500 font-bold blink';
-                    statusDot.className = 'w-1.5 h-1.5 bg-red-500 rounded-none animate-ping';
-                } else if(data.cpu > 70 || data.memory > 80) {
-                    healthText.innerText = 'SİSTEM YÜKSEK';
-                    healthText.className = 'uppercase tracking-wider text-yellow-500 font-bold';
-                    statusDot.className = 'w-1.5 h-1.5 bg-yellow-500 rounded-none animate-pulse';
-                } else {
-                    healthText.innerText = 'SİSTEM AKTİF';
-                    healthText.className = 'uppercase tracking-wider text-green-500';
-                    statusDot.className = 'w-1.5 h-1.5 bg-green-500 rounded-none animate-pulse';
-                }
-            })
-            .catch(err => console.log('Status fetch error', err));
-    }
-
-    // Update every 2 seconds
-    setInterval(updateSystemStatus, 2000);
-    updateSystemStatus(); // Initial call
-</script>
+{% if request.endpoint != 'login' %}
+{% endif %}
 
 </body>
 </html>

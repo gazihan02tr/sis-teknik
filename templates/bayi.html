@@ -175,31 +175,41 @@ document.addEventListener('DOMContentLoaded', function(){
   const msg = {{ (message is not none) | tojson }};
   const error = {{ (error is not none) | tojson }};
   const invoiceUploaded = {{ invoice_uploaded | tojson }};
+
+  const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+      toast.addEventListener('mouseenter', Swal.stopTimer)
+      toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+  });
+
   // If server indicated a successful creation (message) and no invoice uploaded, show SweetAlert2
   if(msg && !error && !invoiceUploaded){
-    Swal.fire({
+    Toast.fire({
       icon: 'success',
       title: 'Kayıt Oluşturuldu',
-      text: 'Kaydınız oluşturuldu. Fatura yüklenmedi.',
-      confirmButtonText: 'Tamam'
+      text: 'Kaydınız oluşturuldu. Fatura yüklenmedi.'
     });
   }
   // If message and invoice uploaded, show a different notice
   if(msg && !error && invoiceUploaded){
-    Swal.fire({
+    Toast.fire({
       icon: 'success',
       title: 'Kayıt ve Fatura Yüklendi',
-      text: 'Kaydınız oluşturuldu ve fatura yüklendi.',
-      confirmButtonText: 'Tamam'
+      text: 'Kaydınız oluşturuldu ve fatura yüklendi.'
     });
   }
   // If there was a file error, show it
   if(error){
-    Swal.fire({
+    Toast.fire({
       icon: 'error',
       title: 'Hata',
-      text: {{ error|tojson }} || 'Bir hata oluştu.',
-      confirmButtonText: 'Tamam'
+      text: {{ error|tojson }} || 'Bir hata oluştu.'
     });
   }
 });

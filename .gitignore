@@ -1,0 +1,8 @@
+venv/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+static/invoices/
+static/montaj_uploads/
+mongofull/
