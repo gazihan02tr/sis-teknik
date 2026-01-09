@@ -1,0 +1,12 @@
+{
+    "mappings": {
+        "ornek_islem": {
+            "description": "Örnek İşlem Tanımı",
+            "steps": [
+                {"action": "click", "selector": "#menu_service"},
+                {"action": "fill", "selector": "#input_serial", "value_key": "serial_no"},
+                {"action": "click", "selector": "#btn_search"}
+            ]
+        }
+    }
+}

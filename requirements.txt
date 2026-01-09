@@ -10,3 +10,4 @@ Flask-Caching
 redis
 Flask-Session
 Flask-Minify
+playwright

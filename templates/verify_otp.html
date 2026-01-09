@@ -1,0 +1,69 @@
+{% extends "inc/base.html" %}
+{% block title %}Doğrulama{% endblock %}
+{% block content %}
+<section class="flex min-h-[70vh] items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-3xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)] px-8 py-10 shadow-lg shadow-[var(--md3-primary)]/15">
+        <div class="flex flex-col items-center gap-2 text-center">
+            <span class="material-symbols-rounded text-5xl text-[var(--md3-primary)]">lock</span>
+            <h1 class="text-2xl font-semibold text-[var(--md3-on-surface)]">Doğrulama Kodu</h1>
+            <p class="text-sm text-[var(--md3-on-surface-variant)]">
+               {{ masked_phone }} numaralı telefonunuza gönderilen 6 haneli kodu giriniz.
+            </p>
+        </div>
+        {% if error %}
+        <div class="mt-4 rounded-2xl border border-[var(--md3-error)]/70 bg-[var(--md3-error-container)]/50 px-4 py-2 text-sm text-[var(--md3-on-error-container)]">
+            {{ error }}
+        </div>
+        {% endif %}
+        <form method="post" class="mt-6 space-y-6">
+            <div class="flex flex-col gap-2">
+                <label class="text-sm font-semibold text-[var(--md3-on-surface)] text-center">SMS Kodu</label>
+                <input type="text" name="otp_code" id="otp_input" inputmode="numeric" pattern="[0-9]*" maxlength="6" 
+                    class="w-full rounded-2xl border border-[var(--md3-outline)]/60 bg-transparent px-4 py-3 text-center text-2xl tracking-[0.5em] text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none" 
+                    placeholder="______" autofocus required>
+            </div>
+            
+             <div class="text-center">
+                <p class="text-xs text-[var(--md3-on-surface-variant)]">Kalan Süre</p>
+                <div id="otp-timer" class="text-xl font-bold text-[var(--md3-primary)]">--:--</div>
+            </div>
+
+            <button type="submit" id="verify-btn" class="w-full rounded-full bg-[var(--md3-primary)] px-6 py-3 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/30 transition hover:bg-[var(--md3-primary-container)] hover:text-[var(--md3-on-primary-container)]">
+                Doğrula
+            </button>
+            <div class="text-center">
+                <a href="{{ url_for('login') }}" class="text-sm font-medium text-[var(--md3-primary)] hover:underline">Giriş'e Dön</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    let timeLeft = {{ remaining_seconds | default(120) }};
+    const timerElement = document.getElementById('otp-timer');
+    const inputElement = document.getElementById('otp_input');
+    const btnElement = document.getElementById('verify-btn');
+    
+    function updateTimer() {
+        if (timeLeft <= 0) {
+            timerElement.innerText = "Süre Doldu";
+            timerElement.classList.remove('text-[var(--md3-primary)]');
+            timerElement.classList.add('text-[var(--md3-error)]');
+            inputElement.disabled = true;
+            btnElement.disabled = true;
+            btnElement.classList.add('opacity-50', 'cursor-not-allowed');
+            return;
+        }
+        
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerElement.innerText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        timeLeft--;
+    }
+
+    // Initial call
+    updateTimer();
+    // Update every second
+    setInterval(updateTimer, 1000);
+</script>
+{% endblock %}

@@ -1,4 +1,0 @@
-○ fail2ban.service - Fail2Ban Service
-     Loaded: loaded (]8;;file://localhost.localdomain/usr/lib/systemd/system/fail2ban.service\/usr/lib/systemd/system/fail2ban.service]8;;\; [0;1;38:5:185mdisabled[0m; preset: [0;1;38:5:185mdisabled[0m)
-     Active: inactive (dead)
-       Docs: ]8;;man:fail2ban(1)\man:fail2ban(1)]8;;\

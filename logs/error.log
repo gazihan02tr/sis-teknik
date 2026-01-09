@@ -27276,3 +27276,108 @@ UnboundLocalError: cannot access local variable 're' where it is not associated 
 [2026-01-06 11:26:29 +0300] [125052] [INFO] Booting worker with pid: 125052
 [2026-01-06 11:26:29 +0300] [125053] [INFO] Booting worker with pid: 125053
 [2026-01-06 11:26:29 +0300] [125054] [INFO] Booting worker with pid: 125054
+[2026-01-09 09:22:42 +0300] [125047] [INFO] Handling signal: term
+[2026-01-09 09:22:43 +0300] [125054] [INFO] Worker exiting (pid: 125054)
+[2026-01-09 09:22:43 +0300] [125053] [INFO] Worker exiting (pid: 125053)
+[2026-01-09 09:22:43 +0300] [125051] [INFO] Worker exiting (pid: 125051)
+[2026-01-09 09:22:43 +0300] [125052] [INFO] Worker exiting (pid: 125052)
+[2026-01-09 09:22:43 +0300] [125049] [INFO] Worker exiting (pid: 125049)
+[2026-01-09 09:22:43 +0300] [125047] [INFO] Shutting down: Master
+[2026-01-09 09:22:44 +0300] [441301] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 09:22:44 +0300] [441301] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (441301)
+[2026-01-09 09:22:44 +0300] [441301] [INFO] Using worker: gthread
+[2026-01-09 09:22:44 +0300] [441303] [INFO] Booting worker with pid: 441303
+[2026-01-09 09:22:44 +0300] [441305] [INFO] Booting worker with pid: 441305
+[2026-01-09 09:22:44 +0300] [441306] [INFO] Booting worker with pid: 441306
+[2026-01-09 09:22:44 +0300] [441307] [INFO] Booting worker with pid: 441307
+[2026-01-09 09:22:44 +0300] [441308] [INFO] Booting worker with pid: 441308
+[2026-01-09 09:42:22 +0300] [441301] [INFO] Handling signal: term
+[2026-01-09 09:42:23 +0300] [441308] [INFO] Worker exiting (pid: 441308)
+[2026-01-09 09:42:23 +0300] [441303] [INFO] Worker exiting (pid: 441303)
+[2026-01-09 09:42:23 +0300] [441306] [INFO] Worker exiting (pid: 441306)
+[2026-01-09 09:42:23 +0300] [441305] [INFO] Worker exiting (pid: 441305)
+[2026-01-09 09:42:23 +0300] [441307] [INFO] Worker exiting (pid: 441307)
+[2026-01-09 09:42:24 +0300] [441301] [INFO] Shutting down: Master
+[2026-01-09 09:42:24 +0300] [443435] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 09:42:24 +0300] [443435] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (443435)
+[2026-01-09 09:42:24 +0300] [443435] [INFO] Using worker: gthread
+[2026-01-09 09:42:24 +0300] [443439] [INFO] Booting worker with pid: 443439
+[2026-01-09 09:42:24 +0300] [443440] [INFO] Booting worker with pid: 443440
+[2026-01-09 09:42:24 +0300] [443441] [INFO] Booting worker with pid: 443441
+[2026-01-09 09:42:24 +0300] [443442] [INFO] Booting worker with pid: 443442
+[2026-01-09 09:42:24 +0300] [443443] [INFO] Booting worker with pid: 443443
+[2026-01-09 11:17:29 +0300] [443435] [INFO] Handling signal: term
+[2026-01-09 11:17:30 +0300] [443439] [INFO] Worker exiting (pid: 443439)
+[2026-01-09 11:17:30 +0300] [443441] [INFO] Worker exiting (pid: 443441)
+[2026-01-09 11:17:30 +0300] [443440] [INFO] Worker exiting (pid: 443440)
+[2026-01-09 11:17:30 +0300] [443442] [INFO] Worker exiting (pid: 443442)
+[2026-01-09 11:17:30 +0300] [443443] [INFO] Worker exiting (pid: 443443)
+[2026-01-09 11:17:31 +0300] [443435] [INFO] Shutting down: Master
+[2026-01-09 11:17:31 +0300] [452139] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 11:17:31 +0300] [452139] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (452139)
+[2026-01-09 11:17:31 +0300] [452139] [INFO] Using worker: gthread
+[2026-01-09 11:17:31 +0300] [452140] [INFO] Booting worker with pid: 452140
+[2026-01-09 11:17:31 +0300] [452142] [INFO] Booting worker with pid: 452142
+[2026-01-09 11:17:31 +0300] [452143] [INFO] Booting worker with pid: 452143
+[2026-01-09 11:17:31 +0300] [452144] [INFO] Booting worker with pid: 452144
+[2026-01-09 11:17:31 +0300] [452145] [INFO] Booting worker with pid: 452145
+[2026-01-09 11:21:27 +0300] [452139] [INFO] Handling signal: term
+[2026-01-09 11:21:27 +0300] [452142] [INFO] Worker exiting (pid: 452142)
+[2026-01-09 11:21:28 +0300] [452144] [INFO] Worker exiting (pid: 452144)
+[2026-01-09 11:21:28 +0300] [452143] [INFO] Worker exiting (pid: 452143)
+[2026-01-09 11:21:28 +0300] [452140] [INFO] Worker exiting (pid: 452140)
+[2026-01-09 11:21:28 +0300] [452145] [INFO] Worker exiting (pid: 452145)
+[2026-01-09 11:21:28 +0300] [452139] [INFO] Shutting down: Master
+[2026-01-09 11:21:28 +0300] [453219] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 11:21:28 +0300] [453219] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (453219)
+[2026-01-09 11:21:28 +0300] [453219] [INFO] Using worker: gthread
+[2026-01-09 11:21:28 +0300] [453220] [INFO] Booting worker with pid: 453220
+[2026-01-09 11:21:28 +0300] [453221] [INFO] Booting worker with pid: 453221
+[2026-01-09 11:21:28 +0300] [453222] [INFO] Booting worker with pid: 453222
+[2026-01-09 11:21:28 +0300] [453223] [INFO] Booting worker with pid: 453223
+[2026-01-09 11:21:28 +0300] [453224] [INFO] Booting worker with pid: 453224
+[2026-01-09 11:29:53 +0300] [453219] [INFO] Handling signal: term
+[2026-01-09 11:29:54 +0300] [453222] [INFO] Worker exiting (pid: 453222)
+[2026-01-09 11:29:54 +0300] [453220] [INFO] Worker exiting (pid: 453220)
+[2026-01-09 11:29:54 +0300] [453221] [INFO] Worker exiting (pid: 453221)
+[2026-01-09 11:29:54 +0300] [453224] [INFO] Worker exiting (pid: 453224)
+[2026-01-09 11:29:54 +0300] [453223] [INFO] Worker exiting (pid: 453223)
+[2026-01-09 11:29:54 +0300] [453219] [INFO] Shutting down: Master
+[2026-01-09 11:29:55 +0300] [454631] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 11:29:55 +0300] [454631] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (454631)
+[2026-01-09 11:29:55 +0300] [454631] [INFO] Using worker: gthread
+[2026-01-09 11:29:55 +0300] [454632] [INFO] Booting worker with pid: 454632
+[2026-01-09 11:29:55 +0300] [454634] [INFO] Booting worker with pid: 454634
+[2026-01-09 11:29:55 +0300] [454635] [INFO] Booting worker with pid: 454635
+[2026-01-09 11:29:55 +0300] [454636] [INFO] Booting worker with pid: 454636
+[2026-01-09 11:29:55 +0300] [454637] [INFO] Booting worker with pid: 454637
+[2026-01-09 11:34:29 +0300] [454631] [INFO] Handling signal: term
+[2026-01-09 11:34:29 +0300] [454637] [INFO] Worker exiting (pid: 454637)
+[2026-01-09 11:34:29 +0300] [454635] [INFO] Worker exiting (pid: 454635)
+[2026-01-09 11:34:29 +0300] [454636] [INFO] Worker exiting (pid: 454636)
+[2026-01-09 11:34:30 +0300] [454632] [INFO] Worker exiting (pid: 454632)
+[2026-01-09 11:34:30 +0300] [454634] [INFO] Worker exiting (pid: 454634)
+[2026-01-09 11:34:30 +0300] [454631] [INFO] Shutting down: Master
+[2026-01-09 11:34:30 +0300] [455527] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 11:34:30 +0300] [455527] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (455527)
+[2026-01-09 11:34:30 +0300] [455527] [INFO] Using worker: gthread
+[2026-01-09 11:34:30 +0300] [455529] [INFO] Booting worker with pid: 455529
+[2026-01-09 11:34:30 +0300] [455531] [INFO] Booting worker with pid: 455531
+[2026-01-09 11:34:31 +0300] [455532] [INFO] Booting worker with pid: 455532
+[2026-01-09 11:34:31 +0300] [455533] [INFO] Booting worker with pid: 455533
+[2026-01-09 11:34:31 +0300] [455534] [INFO] Booting worker with pid: 455534
+[2026-01-09 11:37:30 +0300] [455527] [INFO] Handling signal: term
+[2026-01-09 11:37:30 +0300] [455533] [INFO] Worker exiting (pid: 455533)
+[2026-01-09 11:37:30 +0300] [455531] [INFO] Worker exiting (pid: 455531)
+[2026-01-09 11:37:30 +0300] [455534] [INFO] Worker exiting (pid: 455534)
+[2026-01-09 11:37:30 +0300] [455532] [INFO] Worker exiting (pid: 455532)
+[2026-01-09 11:37:31 +0300] [455529] [INFO] Worker exiting (pid: 455529)
+[2026-01-09 11:37:31 +0300] [455527] [INFO] Shutting down: Master
+[2026-01-09 11:37:31 +0300] [456347] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 11:37:31 +0300] [456347] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (456347)
+[2026-01-09 11:37:31 +0300] [456347] [INFO] Using worker: gthread
+[2026-01-09 11:37:31 +0300] [456349] [INFO] Booting worker with pid: 456349
+[2026-01-09 11:37:31 +0300] [456351] [INFO] Booting worker with pid: 456351
+[2026-01-09 11:37:31 +0300] [456352] [INFO] Booting worker with pid: 456352
+[2026-01-09 11:37:31 +0300] [456353] [INFO] Booting worker with pid: 456353
+[2026-01-09 11:37:31 +0300] [456354] [INFO] Booting worker with pid: 456354
