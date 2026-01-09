@@ -85,7 +85,7 @@
     })();
 </script>
     {% set flash_messages = get_flashed_messages(with_categories=True) %}
-    {% if request.endpoint not in ('login', 'track_status', 'upload_invoice', 'bayi', 'verify_otp') %}
+    {% if request.endpoint not in ('login', 'track_status', 'upload_invoice', 'bayi') %}
     {% include "inc/menu.html" %}
     {% endif %}
     <div id="content">{% block content %}{% endblock %}</div>

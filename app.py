@@ -1259,8 +1259,6 @@ def login():
         
         # If not found, check hardcoded admin
         if not target_user and username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
-             # Hardcoded admin bypasses OTP for now unless we want to lock them out
-             # But let's keep it simple: Hardcoded admin is a fallback and logs in directly
             session["logged_in"] = True
             session["user_level"] = 1
             session["user_name"] = "Administrator"
@@ -1282,161 +1280,28 @@ def login():
                     target_user = kurulum_user
                     user_type = 'kurulum'
 
-        # Process Login with OTP if user found
+        # Direct login without OTP
         if target_user:
-            phone = target_user.get("phone_number")
-            
-            # Allow fallback for standard users without phone? 
-            # User said "bu sisteme giren herkes için montaj ekipleri dışındada olsun"
-            # So we enforce it. But if they don't have a phone, they are stuck.
-            # We should probably allow login if NO phone is set for legacy standard users,
-            # BUT the request implies we want security. 
-            # However, blocking access immediately might be bad.
-            # Let's enforce it: If you want to login, you need a phone.
-            # But wait, existing users (admins) don't have phones. They will be locked out.
-            # Exception: If I am level 1 (Admin) and no phone, maybe allow?
-            # Or better: "Hesabınızda tanımlı telefon numarası bulunamadı. Yönetici ile görüşün." 
-            # This forces them to ask another admin (or hardcoded admin) to add a phone.
-            
-            if not phone:
-                 # If it is a standard user (level 1 or 2) and has NO phone,
-                 # we might temporarily allow them to login to ADD a phone?
-                 # No, better stick to the requested strictness. 
-                 # The Hardcoded ADMIN is the backup key.
-                 error = "Hesabınızda tanımlı telefon numarası bulunamadı. Yönetici ile görüşün."
+            session["logged_in"] = True
+            session["user_id"] = str(target_user.get("_id"))
+            if user_type == "standard":
+                session["user_level"] = target_user.get("level", 2)
+                session["user_name"] = target_user.get("full_name", target_user.get("username"))
             else:
-                 otp_code = "".join([str(random.randint(0, 9)) for _ in range(6)])
-                 if _send_otp_sms(phone, otp_code):
-                    session["pre_auth_user_id"] = str(target_user.get("_id"))
-                    session["pre_auth_type"] = user_type
-                    session["pre_auth_next"] = next_url
-                    session["pre_auth_remember"] = bool(request.form.get("remember_me"))
-                    session["otp_code"] = otp_code
-                    # CHANGE: 2 minutes (120 seconds) expiry
-                    session["otp_expiry"] = (datetime.now() + timedelta(seconds=120)).timestamp()
-                    
-                    masked = phone
-                    if len(phone) > 4:
-                        masked = phone[:3] + "*" * (len(phone)-5) + phone[-2:]
-                    session["otp_masked_phone"] = masked
-                    
-                    return redirect(url_for("verify_otp"))
-                 else:
-                    error = "Doğrulama kodu gönderilemedi (SMS Hatası)."
+                session["user_level"] = 4
+                session["user_name"] = target_user.get("full_name") or target_user.get("username")
+                session["kurulum_id"] = str(target_user.get("_id"))
+            
+            session["theme"] = target_user.get("theme", "theme-blue") if user_type == "standard" else "theme-blue"
+            session.permanent = True
+            
+            if user_type == "kurulum":
+                return redirect(next_url if next_url not in (None, url_for("login")) else url_for("montaj_kapama"))
+            else:
+                return redirect(next_url)
         
-        if not error:
-            error = "Kullanıcı adı veya şifre hatalı."
+        error = "Kullanıcı adı veya şifre hatalı."
     return render_template("login.html", error=error, next_url=next_url)
-
-
-@app.route('/verify-otp', methods=['GET', 'POST'])
-def verify_otp():
-    if "pre_auth_user_id" not in session or "otp_code" not in session:
-        return redirect(url_for("login"))
-        
-    error = None
-    # Calculate remaining time for initial load
-    expiry = session.get("otp_expiry", 0)
-    remaining = int(expiry - datetime.now().timestamp())
-    
-    if remaining < 0 and request.method == "GET":
-         # If already expired on GET, maybe we shouldn't redirect immediately but let them see "Expired"
-         # But the loop below handles POST expiry. 
-         pass
-
-    if request.method == "POST":
-        code = request.form.get("otp_code", "").strip()
-        stored_code = session.get("otp_code")
-        
-        if datetime.now().timestamp() > expiry:
-            error = "Kodun süresi dolmuş. Lütfen tekrar giriş yapın."
-            session.clear()
-        elif code == stored_code:
-            # Login Success
-            user_id = session["pre_auth_user_id"]
-            auth_type = session.get("pre_auth_type", "kurulum") # standard or kurulum
-            
-            target_user = None
-            if auth_type == "standard":
-                target_user = users_collection.find_one({"_id": ObjectId(user_id)})
-            else:
-                target_user = kurulum_ekip_collection.find_one({"_id": ObjectId(user_id)})
-            
-            if target_user:
-                next_url = session.get("pre_auth_next")
-                remember = session.get("pre_auth_remember")
-                
-                # Clear OTP session vars
-                session.pop("pre_auth_user_id", None)
-                session.pop("pre_auth_type", None)
-                session.pop("pre_auth_next", None)
-                session.pop("pre_auth_remember", None)
-                session.pop("otp_code", None)
-                session.pop("otp_expiry", None)
-                session.pop("otp_masked_phone", None)
-                
-                # Set Login Session
-                session["logged_in"] = True
-                session["user_id"] = str(target_user.get("_id"))
-                if auth_type == "standard":
-                     session["user_level"] = target_user.get("level", 2)
-                     session["user_name"] = target_user.get("full_name", target_user.get("username"))
-                else:
-                     session["user_level"] = 4
-                     session["user_name"] = target_user.get("full_name") or target_user.get("username")
-                     session["kurulum_id"] = str(target_user.get("_id"))
-                
-                session["theme"] = target_user.get("theme", "theme-blue") if auth_type == "standard" else "theme-blue"
-                session.permanent = True
-                
-                if auth_type == "kurulum":
-                     return redirect(next_url if next_url not in (None, url_for("login")) else url_for("montaj_kapama"))
-                else:
-                     return redirect(next_url)
-            else:
-                error = "Kullanıcı bulunamadı."
-        else:
-            error = "Hatalı kod."
-
-    return render_template("verify_otp.html", error=error, masked_phone=session.get("otp_masked_phone", ""), remaining_seconds=remaining)
-
-
-def _send_otp_sms(phone, code):
-    try:
-        clean_phone = normalize_phone(phone)
-        if not clean_phone: 
-            return False
-            
-        content = f"Giris Kodu: {code}. Guvenliginiz icin kimseyle paylasmayin."
-        
-        payload = {
-            "type": 1,
-            "sendingType": 0,
-            "title": "Giris Kodu",
-            "content": content,
-            "number": clean_phone,
-            "encoding": 0,
-            "sender": SMS_SENDER,
-            "sendingDate": "",
-            "validity": 60,
-            "commercial": False,
-            "skipAhsQuery": True,
-            "recipientType": 0,
-            "customID": f"otp_{int(datetime.now().timestamp())}",
-        }
-        
-        # Use a timeout to prevent hanging
-        resp = requests.post(
-            SMS_API_URL,
-            headers={"Content-Type": "application/json"},
-            json=payload,
-            auth=(SMS_USERNAME, SMS_PASSWORD),
-            timeout=10,
-        )
-        return resp.status_code == 200
-    except Exception as e:
-        print(f"SMS Send Error: {e}")
-        return False
 
 
 @app.route('/logout')

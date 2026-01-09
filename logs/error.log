@@ -27381,3 +27381,18 @@ UnboundLocalError: cannot access local variable 're' where it is not associated 
 [2026-01-09 11:37:31 +0300] [456352] [INFO] Booting worker with pid: 456352
 [2026-01-09 11:37:31 +0300] [456353] [INFO] Booting worker with pid: 456353
 [2026-01-09 11:37:31 +0300] [456354] [INFO] Booting worker with pid: 456354
+[2026-01-09 16:20:53 +0300] [456347] [INFO] Handling signal: term
+[2026-01-09 16:20:53 +0300] [456351] [INFO] Worker exiting (pid: 456351)
+[2026-01-09 16:20:53 +0300] [456354] [INFO] Worker exiting (pid: 456354)
+[2026-01-09 16:20:53 +0300] [456353] [INFO] Worker exiting (pid: 456353)
+[2026-01-09 16:20:53 +0300] [456349] [INFO] Worker exiting (pid: 456349)
+[2026-01-09 16:20:53 +0300] [456352] [INFO] Worker exiting (pid: 456352)
+[2026-01-09 16:20:54 +0300] [456347] [INFO] Shutting down: Master
+[2026-01-09 16:20:54 +0300] [480618] [INFO] Starting gunicorn 23.0.0
+[2026-01-09 16:20:54 +0300] [480618] [INFO] Listening at: unix:/var/www/sisteknik/sisteknik.sock (480618)
+[2026-01-09 16:20:54 +0300] [480618] [INFO] Using worker: gthread
+[2026-01-09 16:20:54 +0300] [480621] [INFO] Booting worker with pid: 480621
+[2026-01-09 16:20:54 +0300] [480623] [INFO] Booting worker with pid: 480623
+[2026-01-09 16:20:54 +0300] [480624] [INFO] Booting worker with pid: 480624
+[2026-01-09 16:20:54 +0300] [480625] [INFO] Booting worker with pid: 480625
+[2026-01-09 16:20:54 +0300] [480626] [INFO] Booting worker with pid: 480626
