@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Etiket Yazdır</title>
+    <style>
+        @page {
+            size: 58mm 40mm;
+            margin: 0;
+        }
+        body {
+            margin: 0;
+            padding: 2mm;
+            width: 58mm;
+            height: 40mm;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-color: white;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .header {
+            font-weight: bold;
+            border-bottom: 1px solid black;
+            padding-bottom: 2px;
+            margin-bottom: 2px;
+            font-size: 10px;
+        }
+        .row {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            width: 45px;
+        }
+        .ariza {
+            font-size: 10px;
+            margin-top: 3px;
+            max-height: 25px;
+            overflow: hidden;
+            line-height: 1.1;
+        }
+        .print-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            body {
+                width: 58mm;
+                height: 40mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">Yazdır</button>
+    <div class="container">
+        <div class="header">{{ tarih }} - Fiş No: {{ ad|truncate(20) }}</div>
+        
+        <div class="row">
+            <span class="label">Müşteri:</span> {{ ad }}
+        </div>
+        
+        <div class="row">
+            <span class="label">Tel:</span> {{ tel }}
+        </div>
+        
+        <div class="row">
+            <span class="label">Cihaz:</span> {{ cihaz }}
+        </div>
+        
+        <div class="ariza">
+            <strong>Arıza:</strong> {{ ariza }}
+        </div>
+    </div>
+    
+    <script>
+        // Sayfa yüklendiğinde otomatik yazdır
+        window.onload = function() {
+             window.focus();
+             window.print();
+        }
+        
+        // Yazdırma işlemi bittikten (veya iptal edildikten) sonra:
+        window.onafterprint = function() {
+            // Kullanım senaryonuza göre sekme kapatılabilir veya geri gidilebilir.
+            // window.close(); 
+            // history.back();
+        };
+    </script>
+</body>
+</html>

@@ -34,14 +34,10 @@ from pymongo import MongoClient
 from pymongo.collation import Collation
 from werkzeug.exceptions import RequestEntityTooLarge
 try:
-    from yazdir import barkod_bas
-except Exception:
-    barkod_bas = None
-
-try:
     from malzeme_eskisi import etiket_bas as malzeme_etiket_bas
-except Exception:
+except Exception as e:
     malzeme_etiket_bas = None
+    print(f"MALZEME_ESKISI IMPORT PRELOAD ERROR: {e}")
 
 try:
     from pillow_heif import register_heif
@@ -3368,15 +3364,9 @@ def delete_montaj_entry(entry_id):
     return redirect(url_for(endpoint_map.get(target, "kurulum_listesi")))
 
 
-@app.route('/liste/<entry_id>/print', methods=['POST'])
+@app.route('/liste/<entry_id>/print', methods=['POST', 'GET'])
 @login_required
 def print_entry(entry_id):
-    if not PRINTER_NAME:
-        flash("Yazıcı adı tanımlanmadı.", "error")
-        return redirect(url_for("liste"))
-    if not barkod_bas:
-        flash("Yazdırma modülü yüklenemedi.", "error")
-        return redirect(url_for("liste"))
     try:
         obj_id = ObjectId(entry_id)
     except Exception:
@@ -3387,15 +3377,10 @@ def print_entry(entry_id):
         flash("Kayıt bulunamadı.", "error")
         return redirect(url_for("liste"))
     entry_view = decrypt_entry(entry)
-    if is_iron_technician() and not brand_matches_iron_scope(entry_view.get("brand_model")):
-        flash("Bu kayıt için yetkiniz yok.", "error")
-        return redirect(url_for("liste"))
-    try:
-        barkod_bas(_build_label_payload(entry_view))
-        flash("Etiket yazıcıya gönderildi.", "success")
-    except Exception as exc:
-        flash(f"Yazdırma başarısız: {exc}", "error")
-    return redirect(request.referrer or url_for("liste"))
+
+    # Otomatik baskı yerine önizleme sayfası (yazdir.html) gösterilir
+    payload = _build_label_payload(entry_view)
+    return render_template("yazdir.html", **payload)
 
 
 @app.route('/liste/<entry_id>/upload_invoice', methods=['POST'])
@@ -3632,11 +3617,12 @@ def musteri_kabul():
         log_audit(result.inserted_id, "entry_created", f"Yeni kayıt oluşturuldu: {full_name or 'İsimsiz'}")
         receipt_data = plain_data.copy()
         receipt_data["created_at"] = now
-        if barkod_bas:
-            try:
-                barkod_bas(_build_label_payload(receipt_data))
-            except Exception:
-                pass
+        # Otomatik yazdırma kaldırıldı
+        # if barkod_bas:
+        #     try:
+        #         barkod_bas(_build_label_payload(receipt_data))
+        #     except Exception:
+        #         pass
         base_url = request.url_root.rstrip('/')
         sms_result = send_sms_notification(result.inserted_id, plain_data, base_url)
         if sms_result.get("status") == "success":
