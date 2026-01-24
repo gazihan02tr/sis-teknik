@@ -1,0 +1,99 @@
+# SIS Teknik - SSL Configuration
+# HTTP to HTTPS redirect (except Let's Encrypt validation)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name sis-teknik.com.tr www.sis-teknik.com.tr;
+
+    # Let's Encrypt doğrulama için
+    location /.well-known/acme-challenge/ {
+        root /var/www/sis-teknik;
+    }
+
+    # Diğer tüm istekleri HTTPS'e yönlendir
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# HTTPS Server
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name sis-teknik.com.tr www.sis-teknik.com.tr;
+
+    # SSL Sertifikaları (Certbot tarafından otomatik eklenecek)
+    ssl_certificate /etc/letsencrypt/live/sis-teknik.com.tr/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/sis-teknik.com.tr/privkey.pem;
+
+    # SSL Ayarları
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    # Client ayarları
+    client_max_body_size 3G;
+    client_body_buffer_size 128k;
+    client_body_timeout 180s;
+    client_header_timeout 180s;
+
+    # Güvenlik başlıkları
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Static dosyalar
+    location /static/ {
+        alias /var/www/sis-teknik/static/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # Fatura yükleme - Özel timeout
+    location ~ ^/(f/|upload-invoice/|liste/.*/upload_invoice|kurulum/.*/upload_invoice) {
+        proxy_pass http://127.0.0.1:8001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+
+        # Uzun timeout
+        proxy_connect_timeout 180s;
+        proxy_send_timeout 180s;
+        proxy_read_timeout 180s;
+        send_timeout 180s;
+
+        # Streaming upload
+        proxy_request_buffering off;
+        proxy_buffering off;
+    }
+
+    # Ana uygulama
+    location / {
+        proxy_pass http://127.0.0.1:8001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_redirect off;
+
+        # Normal timeout
+        proxy_connect_timeout 120s;
+        proxy_send_timeout 120s;
+        proxy_read_timeout 120s;
+        send_timeout 120s;
+
+        # Buffer ayarları
+        proxy_buffer_size 4k;
+        proxy_buffers 8 4k;
+        proxy_busy_buffers_size 8k;
+    }
+
+    # Access log
+    access_log /var/log/nginx/sis-tekniktr-access.log;
+    error_log /var/log/nginx/sis-tekniktr-error.log warn;
+}

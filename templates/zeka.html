@@ -1,0 +1,282 @@
+{% extends "inc/base.html" %}
+
+{% block title %}AI Asistan - Qwen3{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-robot"></i> AI Kod Asistanı - Qwen3:14b
+                    </h4>
+                    <small>Lokal Ollama destekli - Türkçe/İngilizce kod yazma asistanı</small>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Chat Container -->
+                    <div id="chat-container" style="height: 60vh; overflow-y: auto; background: #f8f9fa;">
+                        <div class="p-4">
+                            <div class="alert alert-info">
+                                <strong>Hoş geldiniz!</strong> Ben Qwen3:14b kod asistanınızım. Python, Flask, MongoDB ve web geliştirme konularında size yardımcı olabilirim.
+                                <br><small>Örnek: "Flask'ta MongoDB bağlantısı nasıl yapılır?"</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="border-top p-3 bg-white">
+                        <form id="chat-form" class="d-flex gap-2">
+                            <textarea
+                                id="user-input"
+                                class="form-control"
+                                rows="2"
+                                placeholder="Sorunuzu yazın... (Enter ile gönder, Shift+Enter ile yeni satır)"
+                                required
+                            ></textarea>
+                            <div class="d-flex flex-column gap-2">
+                                <button type="submit" class="btn btn-primary" id="send-btn">
+                                    <i class="fas fa-paper-plane"></i> Gönder
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="clear-btn">
+                                    <i class="fas fa-trash"></i> Temizle
+                                </button>
+                            </div>
+                        </form>
+                        <div class="mt-2">
+                            <small class="text-muted">
+                                Model: <span class="badge bg-success">Qwen3:14b</span> |
+                                Durum: <span id="model-status" class="badge bg-info">Hazır</span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.chat-message {
+    margin-bottom: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message {
+    background: #007bff;
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem 1rem 0 1rem;
+    margin-left: 20%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.ai-message {
+    background: white;
+    border: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem 1rem 1rem 0;
+    margin-right: 20%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.ai-message pre {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0.5rem 0;
+}
+
+.ai-message code {
+    background: #e9ecef;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.loading-dots {
+    display: inline-block;
+}
+
+.loading-dots span {
+    animation: blink 1.4s infinite;
+    font-size: 1.5rem;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% { opacity: 0; }
+    40% { opacity: 1; }
+}
+</style>
+
+<script>
+const chatContainer = document.getElementById('chat-container');
+const chatForm = document.getElementById('chat-form');
+const userInput = document.getElementById('user-input');
+const sendBtn = document.getElementById('send-btn');
+const clearBtn = document.getElementById('clear-btn');
+const modelStatus = document.getElementById('model-status');
+
+let conversationHistory = [];
+
+// Enter tuşu ile gönder, Shift+Enter ile yeni satır
+userInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.dispatchEvent(new Event('submit'));
+    }
+});
+
+chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const message = userInput.value.trim();
+    if (!message) return;
+
+    // Kullanıcı mesajını göster
+    addMessage(message, 'user');
+    userInput.value = '';
+    userInput.focus();
+
+    // Loading göster
+    const loadingId = showLoading();
+
+    // Butonu devre dışı bırak
+    sendBtn.disabled = true;
+    modelStatus.textContent = 'Düşünüyor...';
+    modelStatus.className = 'badge bg-warning';
+
+    try {
+        const response = await fetch('/zeka/api', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({
+                message: message,
+                history: conversationHistory
+            })
+        });
+
+        const data = await response.json();
+
+        // Loading'i kaldır
+        removeLoading(loadingId);
+
+        if (data.success) {
+            addMessage(data.response, 'ai');
+            conversationHistory.push({
+                role: 'user',
+                content: message
+            });
+            conversationHistory.push({
+                role: 'assistant',
+                content: data.response
+            });
+
+            // Son 10 mesajı tut (bellek yönetimi)
+            if (conversationHistory.length > 20) {
+                conversationHistory = conversationHistory.slice(-20);
+            }
+        } else {
+            addMessage('Hata: ' + data.error, 'ai');
+        }
+
+    } catch (error) {
+        removeLoading(loadingId);
+        addMessage('Bağlantı hatası: ' + error.message, 'ai');
+    } finally {
+        sendBtn.disabled = false;
+        modelStatus.textContent = 'Hazır';
+        modelStatus.className = 'badge bg-success';
+    }
+});
+
+clearBtn.addEventListener('click', () => {
+    if (confirm('Tüm sohbet geçmişini temizlemek istediğinize emin misiniz?')) {
+        conversationHistory = [];
+        chatContainer.innerHTML = `
+            <div class="p-4">
+                <div class="alert alert-info">
+                    <strong>Hoş geldiniz!</strong> Ben Qwen3:14b kod asistanınızım. Python, Flask, MongoDB ve web geliştirme konularında size yardımcı olabilirim.
+                    <br><small>Örnek: "Flask'ta MongoDB bağlantısı nasıl yapılır?"</small>
+                </div>
+            </div>
+        `;
+    }
+});
+
+function addMessage(text, type) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'chat-message px-4';
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = type === 'user' ? 'user-message' : 'ai-message';
+
+    if (type === 'ai') {
+        // Basit markdown rendering (kod blokları için)
+        text = text.replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+        text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+        text = text.replace(/\n/g, '<br>');
+    }
+
+    contentDiv.innerHTML = text;
+    messageDiv.appendChild(contentDiv);
+    chatContainer.appendChild(messageDiv);
+
+    // Scroll to bottom
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+function showLoading() {
+    const loadingId = 'loading-' + Date.now();
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = loadingId;
+    loadingDiv.className = 'chat-message px-4';
+    loadingDiv.innerHTML = `
+        <div class="ai-message">
+            <span class="loading-dots">
+                <span>.</span><span>.</span><span>.</span>
+            </span>
+        </div>
+    `;
+    chatContainer.appendChild(loadingDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    return loadingId;
+}
+
+function removeLoading(loadingId) {
+    const loadingDiv = document.getElementById(loadingId);
+    if (loadingDiv) {
+        loadingDiv.remove();
+    }
+}
+
+// Sayfa yüklendiğinde input'a focus
+window.addEventListener('load', () => {
+    userInput.focus();
+});
+</script>
+{% endblock %}

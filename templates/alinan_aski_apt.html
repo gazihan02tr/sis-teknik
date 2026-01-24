@@ -1,0 +1,84 @@
+{% extends "inc/base.html" %}
+{% block title %}Askı Aparat Takibi{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-4xl px-4 py-6">
+  <div class="rounded-3xl border border-[var(--md3-outline)]/60 bg-[var(--md3-surface)] p-6 shadow-2xl shadow-[var(--md3-secondary)]/25">
+    <div class="flex flex-col md:flex-row items-start justify-between gap-3 mb-6">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--md3-on-surface-variant)]">Alınan Askı Aparatları</p>
+        <h3 class="text-lg font-semibold text-[var(--md3-on-surface)]">Tarafımızdan alınan aparat listesi</h3>
+      </div>
+      <a href="{{ url_for('kurulum_listesi') }}" class="rounded-full border border-[var(--md3-outline)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)] transition hover:bg-[var(--md3-surface-variant)]/50">
+        &larr; Kurulum Listesine Dön
+      </a>
+    </div>
+
+    <!-- Counts -->
+    <div class="mt-4 grid gap-3 md:grid-cols-3">
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-primary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-primary-container)]">Büyük Aparat</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-primary-container)]" data-aski-count-buyuk>{{ counts.buyuk }}</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-secondary-container)]">Küçük Aparat</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-secondary-container)]" data-aski-count-kucuk>{{ counts.kucuk }}</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface-variant)]/60 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--md3-on-surface-variant)]">Toplam</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-surface)]" data-aski-count-toplam>{{ counts.buyuk + counts.kucuk }}</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form class="mt-8 grid gap-3 md:grid-cols-3 items-end" method="POST" action="{{ url_for('aski_takip') }}">
+      <label class="flex flex-col gap-1 text-sm font-semibold text-[var(--md3-on-surface)]">
+        Aparat Tipi
+        <select name="size" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+          <option value="buyuk">Büyük Aparat</option>
+          <option value="kucuk" selected>Küçük Aparat</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-sm font-semibold text-[var(--md3-on-surface)]">
+        Adet
+        <input type="number" name="quantity" min="1" value="1" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+      </label>
+      <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md3-primary)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition hover:-translate-y-0.5">
+        <span class="material-symbols-rounded text-base">add</span>
+        Ekle
+      </button>
+    </form>
+
+    <!-- List -->
+    <div class="mt-8">
+      <h4 class="text-sm font-semibold text-[var(--md3-on-surface)] mb-4">Son İşlemler</h4>
+      <ul class="space-y-2">
+        {% if items %}
+          {% for item in items %}
+          <li class="flex items-center justify-between gap-3 rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/70 px-4 py-3 shadow-sm shadow-[var(--md3-secondary)]/10">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-[var(--md3-on-surface)]">{{ item.text }}</p>
+              <p class="truncate text-xs text-[var(--md3-on-surface-variant)]">{{ item.created_display }}</p>
+            </div>
+            <span class="inline-flex items-center rounded-full border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/60 px-3 py-1 text-[0.75rem] font-semibold text-[var(--md3-on-secondary-container)]">
+              {{ item.quantity }} adet
+            </span>
+          </li>
+          {% endfor %}
+        {% else %}
+          <li class="rounded-2xl border border-dashed border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/60 px-4 py-3 text-sm text-[var(--md3-on-surface-variant)]">
+            Henüz kayıt yok.
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div class="mt-8 flex justify-end">
+       <form method="POST" action="{{ url_for('aski_takip_clear') }}" onsubmit="return confirm('Bu listedeki tüm askı aparat kayıtları silinecek. Emin misiniz?');">
+          <button type="submit" class="inline-flex items-center gap-2 rounded-full border border-[var(--md3-error)] px-4 py-2 text-sm font-semibold text-[var(--md3-error)] hover:bg-[var(--md3-error)]/10">
+            Tümünü Sil
+          </button>
+       </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

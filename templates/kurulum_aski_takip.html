@@ -1,0 +1,106 @@
+{% extends "inc/base.html" %}
+{% block title %}Askı Aparat Takibi{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-xl px-4 py-6 pb-20">
+
+  <div class="flex items-center justify-between mb-6">
+    <a href="{{ url_for('kurulum_listesi') }}" class="inline-flex items-center gap-2 rounded-full border border-[var(--md3-outline)]/40 bg-[var(--md3-surface)] px-4 py-2 text-sm font-semibold text-[var(--md3-on-surface)] shadow-sm transition hover:border-[var(--md3-primary)]/40 hover:text-[var(--md3-primary)] focus:outline-none">
+      <span class="material-symbols-rounded text-base">arrow_back</span>
+      Geri
+    </a>
+  </div>
+
+  <div class="rounded-3xl border border-[var(--md3-outline)]/30 bg-[var(--md3-surface)] p-6 shadow-xl">
+    <div class="border-b border-[var(--md3-outline)]/10 pb-4 mb-4">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--md3-on-surface-variant)]">Alınan Askı Aparatları</p>
+      <h3 class="text-lg font-bold text-[var(--md3-on-surface)]">Tarafınızdan alınan aparat listesi</h3>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="mb-4 rounded-xl px-4 py-3 text-sm font-medium {% if category == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">
+          {{ message }}
+        </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Counts -->
+    <div class="grid gap-3 grid-cols-3">
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-primary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--md3-on-primary-container)]">Büyük</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-primary-container)]">{{ counts.buyuk }}</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/40 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--md3-on-secondary-container)]">Küçük</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-secondary-container)]">{{ counts.kucuk }}</p>
+      </div>
+      <div class="rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface-variant)]/60 px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--md3-on-surface-variant)]">Toplam</p>
+        <p class="mt-1 text-2xl font-bold text-[var(--md3-on-surface)]">{{ counts.buyuk + counts.kucuk }}</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form method="POST" action="{{ url_for('kurulum_aski_takip_create') }}" class="mt-6 space-y-4">
+      <div class="grid gap-3 grid-cols-2">
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[var(--md3-on-surface)]">
+          Aparat Tipi
+          <select name="size" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+            <option value="buyuk">Büyük Aparat</option>
+            <option value="kucuk" selected>Küçük Aparat</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-semibold text-[var(--md3-on-surface)]">
+          Adet
+          <input type="number" name="quantity" min="1" value="1" class="rounded-xl border border-[var(--md3-outline)]/60 bg-transparent px-3 py-2.5 text-sm text-[var(--md3-on-surface)] focus:border-[var(--md3-primary)] focus:outline-none">
+        </label>
+      </div>
+      <button type="submit" class="w-full flex items-center justify-center gap-2 rounded-full bg-[var(--md3-primary)] px-4 py-2.5 text-sm font-bold text-[var(--md3-on-primary)] shadow-md shadow-[var(--md3-primary)]/20 transition hover:bg-[var(--md3-primary)]/90">
+        <span class="material-symbols-rounded text-base">add</span>
+        Ekle
+      </button>
+    </form>
+
+    <!-- List -->
+    <div class="mt-6 pt-6 border-t border-[var(--md3-outline)]/10">
+      <h4 class="text-sm font-semibold text-[var(--md3-on-surface)] mb-4">Son İşlemler</h4>
+      <ul class="space-y-2 max-h-64 overflow-y-auto">
+        {% if items %}
+          {% for item in items %}
+          <li class="flex items-center justify-between gap-3 rounded-2xl border border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/70 px-4 py-3">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-[var(--md3-on-surface)]">{{ item.text }}</p>
+              <p class="truncate text-xs text-[var(--md3-on-surface-variant)]">
+                {{ item.created_display }}{% if item.kurulum_name %} - {{ item.kurulum_name }}{% endif %}
+              </p>
+            </div>
+            <span class="inline-flex items-center rounded-full border border-[var(--md3-outline)]/50 bg-[var(--md3-secondary-container)]/60 px-3 py-1 text-[0.75rem] font-semibold text-[var(--md3-on-secondary-container)]">
+              {{ item.quantity }} adet
+            </span>
+          </li>
+          {% endfor %}
+        {% else %}
+          <li class="rounded-2xl border border-dashed border-[var(--md3-outline)]/50 bg-[var(--md3-surface)]/60 px-4 py-6 text-center">
+            <span class="material-symbols-rounded text-3xl text-[var(--md3-on-surface-variant)]/50 mb-2">inventory_2</span>
+            <p class="text-sm text-[var(--md3-on-surface-variant)]">Henüz kayıt yok.</p>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+
+    {% if items %}
+    <div class="mt-6 pt-4 border-t border-[var(--md3-outline)]/10">
+      <form method="POST" action="{{ url_for('kurulum_aski_takip_clear') }}" onsubmit="return confirm('Tüm askı aparat kayıtlarınız silinecek. Emin misiniz?');">
+        <button type="submit" class="w-full flex items-center justify-center gap-2 rounded-full border border-[var(--md3-error)] px-4 py-2.5 text-sm font-semibold text-[var(--md3-error)] hover:bg-[var(--md3-error)]/10 transition">
+          <span class="material-symbols-rounded text-base">delete</span>
+          Tümünü Sil
+        </button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

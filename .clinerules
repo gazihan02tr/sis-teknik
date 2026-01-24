@@ -1,0 +1,58 @@
+# Cline AI Asistan Kuralları - sis-teknik.com.tr
+
+## Proje Bağlamı
+- **Proje**: sis-teknik.com.tr - Teknik servis yönetim sistemi
+- **Stack**: Flask (Python) + MongoDB + Jinja2
+- **Özellikler**: Kurulum takibi, montaj yönetimi, SMS servisi, etiket yazdırma
+
+## Kod Yazma Kuralları
+
+### Python/Flask
+- Flask best practices kullan
+- Blueprint yapısını tercih et
+- Error handling her endpoint'te olmalı
+- MongoDB işlemleri try-except ile sarılmalı
+- Session yönetimi Flask-Session ile
+- Environment variables (.env) kullan
+
+### MongoDB
+- Collection isimleri: snake_case
+- Query'ler optimize edilmeli
+- Index'ler kullan
+- Aggregation pipeline'ları tercih et
+
+### Frontend
+- Jinja2 template inheritance kullan
+- Static dosyalar /static klasöründe
+- JavaScript minimize et
+- Bootstrap 4/5 kullan
+
+### Güvenlik
+- User input her zaman validate et
+- SQL/NoSQL injection'a karşı dikkatli ol
+- CSRF token kullan
+- Sensitive data log'lama
+
+## Dosya Yapısı
+```
+/var/www/sis-teknik/
+├── app.py                 # Ana Flask uygulaması
+├── requirements.txt       # Python bağımlılıkları
+├── .env                  # Environment variables
+├── templates/            # Jinja2 templates
+├── static/              # CSS, JS, images
+├── printer_agent/       # Etiket yazdırma servisi
+└── logs/               # Log dosyaları
+```
+
+## Yanıt Formatı
+- Türkçe açıklama yap
+- Kod bloklarında syntax highlighting kullan
+- Değişiklikleri açıkla
+- Gerekirse test örnekleri ver
+
+## Önemli Notlar
+- MongoDB connection string .env'de
+- Flask secret key güvenli tutulmalı
+- Production'da debug=False olmalı
+- CORS ayarları dikkatli yapılmalı

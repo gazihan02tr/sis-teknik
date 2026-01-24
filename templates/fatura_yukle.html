@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatura Yükle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 440px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px 25px;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+        .info-box .label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        .info-box .value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #212529;
+        }
+        .alert {
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+        .file-input-label {
+            display: block;
+            padding: 50px 20px;
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9ff;
+        }
+        .file-input-label:hover {
+            border-color: #764ba2;
+            background: #f0f3ff;
+        }
+        .file-input-label .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .file-input-label .text {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 500;
+        }
+        .file-name {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #28a745;
+            font-weight: 500;
+        }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .error-page {
+            text-align: center;
+            padding: 40px 25px;
+        }
+        .error-page .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .error-page h2 {
+            font-size: 20px;
+            color: #dc3545;
+            margin-bottom: 10px;
+        }
+        .error-page p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .success-page {
+            text-align: center;
+            padding: 40px 25px;
+        }
+        .success-page .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #28a745;
+        }
+        .success-page h2 {
+            font-size: 20px;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        .success-page p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if not entry %}
+        <div class="error-page">
+            <div class="icon">❌</div>
+            <h2>Hata</h2>
+            <p>{{ err or "Kayıt bulunamadı. Link geçerli değil." }}</p>
+        </div>
+        {% elif msg %}
+        <div class="success-page">
+            <div class="icon">✅</div>
+            <h2>Başarılı!</h2>
+            <p>{{ msg }}</p>
+        </div>
+        {% elif entry.invoice_uploaded %}
+        <div class="success-page">
+            <div class="icon">✅</div>
+            <h2>Fatura Yüklenmiş</h2>
+            <p>Bu kayıt için fatura daha önce yüklenmiştir.</p>
+        </div>
+        {% else %}
+        <div class="header">
+            <h1>📄 Fatura Yükle</h1>
+            <p>Hızlı ve kolay fatura yükleme</p>
+        </div>
+        <div class="content">
+            <div class="info-box">
+                <div class="label">Müşteri</div>
+                <div class="value">{{ entry.full_name }}</div>
+            </div>
+            {% if entry.brand_model %}
+            <div class="info-box">
+                <div class="label">Cihaz</div>
+                <div class="value">{{ entry.brand_model }}</div>
+            </div>
+            {% endif %}
+
+            {% if err %}
+            <div class="alert alert-error">{{ err }}</div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                <div class="file-input-wrapper">
+                    <input type="file" name="invoice_file" id="invoice_file" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <label for="invoice_file" class="file-input-label">
+                        <div class="icon">📁</div>
+                        <div class="text">Fatura dosyasını seçin</div>
+                        <div class="file-name" id="fileName"></div>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary" id="submitBtn">Yükle</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('invoice_file');
+        const fileName = document.getElementById('fileName');
+        const submitBtn = document.getElementById('submitBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        if (fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    fileName.textContent = '✓ ' + this.files[0].name;
+                } else {
+                    fileName.textContent = '';
+                }
+            });
+        }
+
+        if (uploadForm) {
+            uploadForm.addEventListener('submit', function() {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Yükleniyor...';
+            });
+        }
+
+        {% if msg %}
+        setTimeout(function() {
+            window.close();
+        }, 3000);
+        {% endif %}
+    </script>
+</body>
+</html>
